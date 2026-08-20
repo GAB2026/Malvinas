@@ -56,3 +56,10 @@ The GitHub Actions secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_PASSWORD
 **Why:** A keystore and credentials from different key pairs either produce an AAB Google Play rejects for an unexpected certificate or fail during Gradle packaging.
 
 **How to apply:** Before distributing a new Play bundle after any signing-secret change, verify the release AAB certificate with `keytool -printcert -jarfile` and compare its SHA-1 to the upload certificate shown by Play Console. Never replace the Google-managed app-signing key.
+
+## Version-code retries
+Google Play consumes an Android `versionCode` when a bundle upload is attempted, including an upload that is later rejected for signing or another validation error.
+
+**Why:** Rebuilding the same source with the same version code produces the Play Console error that the version code has already been used.
+
+**How to apply:** Increment `versionCode` before every retry after an attempted Play upload, and keep `versionName` aligned with the new release tag.
