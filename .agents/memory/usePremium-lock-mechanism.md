@@ -31,3 +31,16 @@ binary is the only reliable evidence of the behavior users actually received.
 the current source, restore all meaningful differences together, and keep only
 the Android version metadata newer for Play upload eligibility.
 
+## Clean-install diagnosis
+When investigating a reported Premium-lock regression, do not attribute it
+solely to stale WebView storage if it reproduces after app data and cache are
+cleared and the app is reinstalled.
+
+**Why:** A clean installation rules out the local cache and points instead to
+the Google Play entitlement response or the in-memory duration-consumption
+flow.
+
+**How to apply:** Surface the last Billing response, the current Premium state,
+and the recorded free durations together so the device test can identify which
+branch failed.
+
