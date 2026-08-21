@@ -3,7 +3,22 @@ name: usePremium lock mechanism
 description: How the duration-button lock works — final confirmed model
 ---
 
-## Rule — v3.34+ (confirmed working)
+## Android entitlement rule
+
+On native Android, Premium must always begin as **not granted** after a fresh
+WebView launch. Only a current `PURCHASES_QUERIED` or `PURCHASE_SUCCESS` result
+from Google Play may unlock the paid tier; a `localStorage` value must never do
+so.
+
+**Why:** A purchase can be refunded while Warm is closed. Reusing an old cached
+Premium value would keep all duration buttons unlocked if the next Play result
+is delayed or missed.
+
+**How to apply:** Keep the browser/dev fallback separate from Android. It may
+persist its local shortcut for development, but native Android must query Play
+on every launch and resume and treat the query result as the sole authority.
+
+## Duration-lock rule
 `isLocked(mins)` = `!_isPremium && _usedDurations.has(mins)`
 
 All three buttons (5, 10, 15 min) follow the same model:
@@ -15,35 +30,7 @@ All three buttons (5, 10, 15 min) follow the same model:
 `isLocked()` reads it directly — zero stale-closure or batching risk.
 v3.33 confirmed working on real device.
 
-**Premium key:** `warm_premium_v2` (NOT v1). The v1 key had stale `'1'` from
-test builds on device, causing all locks to disappear. Never revert to v1.
-
-**How to apply:**
-```ts
-const PREMIUM_KEY        = 'warm_premium_v2';
-const USED_DURATIONS_KEY = 'warm_used_durations_v1';
-
-let _isPremium = false;
-const _usedDurations = new Set<number>();
-// init both from localStorage in IIFE at module load
-
-const isLocked = (mins: number) => !_isPremium && _usedDurations.has(mins);
-
-const consumeDuration = (mins: number) => {
-  if (_isPremium || _usedDurations.has(mins)) return;
-  _usedDurations.add(mins);
-  persistUsed();   // writes to USED_DURATIONS_KEY
-  forceUpdate();   // setTick(t => t+1)
-};
-```
-
 ## Testing
 `__resetForTests()` clears `_isPremium` and `_usedDurations`.
 Call with `localStorage.clear()` in `beforeEach`.
 
-## Version history
-- v3.7: lock on HIGH intensity (Alta). Worked. Used isPremium from localStorage.
-- v3.28–v3.31: "one free use per duration" — broke on device (stale premium key).
-- v3.32: permanent lock for 10/15 — wrong model.
-- v3.33: combined (10/15 always locked, 5 one free) — confirmed working on device.
-- v3.34: all three buttons equal (one free use each). Same mechanism as v3.33.
