@@ -1,6 +1,6 @@
 ---
 name: usePremium lock mechanism
-description: How the duration-button lock works — final confirmed model
+description: How the duration-button lock works — final confirmed model, including Google Play refund behavior
 ---
 
 ## Rule — one free use per duration
