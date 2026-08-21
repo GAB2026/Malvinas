@@ -3,22 +3,7 @@ name: usePremium lock mechanism
 description: How the duration-button lock works — final confirmed model
 ---
 
-## Android entitlement rule
-
-On native Android, Premium must always begin as **not granted** after a fresh
-WebView launch. Only a current `PURCHASES_QUERIED` or `PURCHASE_SUCCESS` result
-from Google Play may unlock the paid tier; a `localStorage` value must never do
-so.
-
-**Why:** A purchase can be refunded while Warm is closed. Reusing an old cached
-Premium value would keep all duration buttons unlocked if the next Play result
-is delayed or missed.
-
-**How to apply:** Keep the browser/dev fallback separate from Android. It may
-persist its local shortcut for development, but native Android must query Play
-on every launch and resume and treat the query result as the sole authority.
-
-## Duration-lock rule
+## Rule — one free use per duration
 `isLocked(mins)` = `!_isPremium && _usedDurations.has(mins)`
 
 All three buttons (5, 10, 15 min) follow the same model:
@@ -33,4 +18,16 @@ v3.33 confirmed working on real device.
 ## Testing
 `__resetForTests()` clears `_isPremium` and `_usedDurations`.
 Call with `localStorage.clear()` in `beforeEach`.
+
+## Regression recovery
+When a real-device lock regression is reported, use the user-confirmed
+functional AAB as the behavioral baseline and rebuild that app source with a
+new Play version code.
+
+**Why:** Source history can contain several plausible changes, while the tested
+binary is the only reliable evidence of the behavior users actually received.
+
+**How to apply:** Compare the app-source files embedded by that baseline with
+the current source, restore all meaningful differences together, and keep only
+the Android version metadata newer for Play upload eligibility.
 
