@@ -3,3 +3,4 @@
 - [usePremium lock mechanism](usePremium-lock-mechanism.md) — consumeDuration MUST use functional setState; isLocked reads React state not localStorage.
 - [Warm screen-off behavior](warm-screen-off-detection.md) — GPU recovery was unreliable; sessions are foreground-only and relaunch on a fresh WebView.
 - [Warm Play Store](warm-play-store.md) — package com.funapp.warm, app name Warmie, contact sasfunapp@gmail.com, privacy policy at gab2026.github.io/Malvinas/warm-privacy.html.
+- [Warm layout insets](warm-layout-insets.md) — controles inferiores usan margen universal + safe-area para no depender de cálculos distintos entre Android/WebView.
