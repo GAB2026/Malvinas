@@ -246,7 +246,12 @@ async function generateStoryImage(
   ctx.restore();
 
   // Lossless PNG — no quality argument (PNG is always lossless)
-  return new Promise((resolve) => canvas.toBlob(resolve!, 'image/png'));
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((result) => {
+      if (result) resolve(result);
+      else reject(new Error('No se pudo exportar la historia'));
+    }, 'image/png');
+  });
 }
 
 async function shareStoryImage(blob: Blob, distanceKm: number) {
@@ -272,6 +277,55 @@ async function shareStoryImage(blob: Blob, distanceKm: number) {
     a.download = 'malvinas-historia.jpg';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+}
+
+/**
+ * Instagram Feed accepts portrait images up to a 4:5 aspect ratio.
+ * Keep the complete 9:16 story visible instead of letting Instagram crop
+ * its top and bottom when the user chooses Feed.
+ */
+async function prepareInstagramFeedImage(blob: Blob): Promise<Blob> {
+  const sourceUrl = URL.createObjectURL(blob);
+  const image = new Image();
+
+  try {
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error('No se pudo preparar la imagen para Instagram'));
+      image.src = sourceUrl;
+    });
+
+    const width = 1080;
+    const height = 1350;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) throw new Error('No se pudo crear el lienzo para Instagram');
+
+    ctx.fillStyle = '#00143c';
+    ctx.fillRect(0, 0, width, height);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    // Contain the story inside the 4:5 canvas so no text or footer is lost.
+    const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
+    const drawnWidth = image.naturalWidth * scale;
+    const drawnHeight = image.naturalHeight * scale;
+    const left = (width - drawnWidth) / 2;
+    const top = (height - drawnHeight) / 2;
+    ctx.drawImage(image, left, top, drawnWidth, drawnHeight);
+
+    return await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((result) => {
+        if (result) resolve(result);
+        else reject(new Error('No se pudo exportar la imagen para Instagram'));
+      }, 'image/jpeg', 0.95);
+    });
+  } finally {
+    URL.revokeObjectURL(sourceUrl);
   }
 }
 
@@ -570,32 +624,46 @@ function MainScreen() {
       ? Math.round(distanceKm).toLocaleString('es-AR')
       : Math.round(distanceKm).toString();
     const shareText = `Estoy a ${distText} km de Puerto Argentino. Las Malvinas son Argentinas.`;
+    const isInstagram = pkg === 'com.instagram.android';
+    let blobToShare = storyBlob;
+    let shareMimeType = 'image/png';
+    let shareExtension = 'png';
+
+    if (isInstagram) {
+      try {
+        blobToShare = await prepareInstagramFeedImage(storyBlob);
+        shareMimeType = 'image/jpeg';
+        shareExtension = 'jpg';
+      } catch (error) {
+        console.error('No se pudo adaptar la imagen para Instagram:', error);
+      }
+    }
 
     if (Capacitor.isNativePlatform()) {
       try {
-        const base64 = await blobToBase64(storyBlob);
-        // ShareDirect plugin: writes file, wraps in FileProvider URI, opens the specific app
-        await ShareDirect.share({ pkg, base64, mimeType: 'image/png', text: shareText });
+        const base64 = await blobToBase64(blobToShare);
+        // ShareDirect writes the file, wraps it in a FileProvider URI, and opens the app.
+        await ShareDirect.share({ pkg, base64, mimeType: shareMimeType, text: shareText });
       } catch {
         // Fallback: generic share sheet
         try {
-          const base64 = await blobToBase64(storyBlob);
-          const fileName = `malvinas-historia-${Date.now()}.png`;
+          const base64 = await blobToBase64(blobToShare);
+          const fileName = `malvinas-historia-${Date.now()}.${shareExtension}`;
           await Filesystem.writeFile({ path: fileName, data: base64, directory: Directory.Cache });
           const { uri } = await Filesystem.getUri({ path: fileName, directory: Directory.Cache });
           await Share.share({ title: 'Las Malvinas son Argentinas', text: shareText, url: uri });
         } catch { /* cancelado */ }
       }
     } else {
-      const file = new File([storyBlob], 'malvinas-historia.png', { type: 'image/png' });
+      const file = new File([blobToShare], `malvinas-historia.${shareExtension}`, { type: shareMimeType });
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({ files: [file], title: 'Las Malvinas son Argentinas', text: shareText });
         } catch { /* cancelado */ }
       } else {
-        const url = URL.createObjectURL(storyBlob);
+        const url = URL.createObjectURL(blobToShare);
         const a = document.createElement('a');
-        a.href = url; a.download = 'malvinas-historia.png'; a.click();
+        a.href = url; a.download = 'malvinas-historia.jpg'; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 5000);
       }
     }

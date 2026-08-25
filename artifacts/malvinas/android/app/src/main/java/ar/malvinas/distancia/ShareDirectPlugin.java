@@ -29,10 +29,11 @@ public class ShareDirectPlugin extends Plugin {
         String text     = call.getString("text", "");
 
         try {
-            // 1. Decode & write PNG to app cache
+            // 1. Decode & write the image to app cache
             byte[] bytes  = Base64.decode(base64, Base64.DEFAULT);
             File cacheDir = getActivity().getCacheDir();
-            File imgFile  = new File(cacheDir, "malvinas-" + System.currentTimeMillis() + ".png");
+            String extension = mimeType.contains("jpeg") || mimeType.contains("jpg") ? ".jpg" : ".png";
+            File imgFile  = new File(cacheDir, "malvinas-" + System.currentTimeMillis() + extension);
             try (FileOutputStream fos = new FileOutputStream(imgFile)) {
                 fos.write(bytes);
             }
