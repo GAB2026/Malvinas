@@ -830,3 +830,10 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/apk/debug/app-debug.a
 type = "unspecified"
 title = "Distancia a Las Malvinas — APK de prueba"
 description = "APK debug para probar la corrección de Instagram Feed 4:5 antes de generar el AAB. Paquete ar.malvinas.distancia, versión 1.2.1 (versionCode 14)."
+
+[[outputs]]
+id = "1qr4OHsI5e_Q48BUdpKOO"
+uri = "file://artifacts/malvinas/distancia-malvinas-feed-test-qr.png"
+type = "image"
+title = "QR para descargar Distancia a Las Malvinas"
+description = "Escaneá este código para descargar la APK de prueba con la corrección de Instagram Feed 4:5. El enlace apunta a un release público de prueba."
