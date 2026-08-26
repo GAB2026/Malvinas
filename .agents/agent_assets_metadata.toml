@@ -823,3 +823,10 @@ uri = "file://attached_assets/warmie-premium-icon.png"
 type = "image"
 title = "Ícono Warmie Premium — PNG 1024×1024"
 description = "Ícono cuadrado en PNG RGBA de 32 bits, sin texto ni promociones, listo para subir como ícono del producto único en Google Play."
+
+[[outputs]]
+id = "6dVyWDnNHt6Mak48KrPFS"
+uri = "file://artifacts/malvinas/android/app/build/outputs/apk/debug/app-debug.apk"
+type = "unspecified"
+title = "Distancia a Las Malvinas — APK de prueba"
+description = "APK debug para probar la corrección de Instagram Feed 4:5 antes de generar el AAB. Paquete ar.malvinas.distancia, versión 1.2.1 (versionCode 14)."
