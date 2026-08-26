@@ -1,0 +1,10 @@
+---
+name: Android APK builds
+description: Requisitos del SDK temporal de Nix para compilar Distancia a Las Malvinas en este entorno.
+---
+
+Al compilar la APK con el SDK temporal de Nix, incluir las plataformas y build-tools de Android 35 y 36, y usar como `ANDROID_HOME` la raíz `libexec/android-sdk` del paquete.
+
+**Why:** aunque la app usa compile SDK 36, una dependencia Android aún requiere build-tools 35; la raíz exterior del paquete Nix provoca advertencias de ubicación inconsistente y puede impedir que Gradle detecte los componentes.
+
+**How to apply:** si no hay SDK configurado en una sesión, construir un SDK Nix reducido con ambas versiones (sin emulador, imágenes de sistema ni NDK) y exportar la raíz interna solo para el comando de Gradle.

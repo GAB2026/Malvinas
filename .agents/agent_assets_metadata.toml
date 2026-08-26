@@ -828,8 +828,8 @@ description = "Ícono cuadrado en PNG RGBA de 32 bits, sin texto ni promociones,
 id = "6dVyWDnNHt6Mak48KrPFS"
 uri = "file://artifacts/malvinas/android/app/build/outputs/apk/debug/app-debug.apk"
 type = "unspecified"
-title = "Distancia a Las Malvinas — APK de prueba"
-description = "APK debug para probar la corrección de Instagram Feed 4:5 antes de generar el AAB. Paquete ar.malvinas.distancia, versión 1.2.1 (versionCode 14)."
+title = "Distancia a Las Malvinas 1.2.2 — APK"
+description = "APK debug con el botón principal actualizado de “Crear historia” a “Compartir”. Paquete ar.malvinas.distancia, versionCode 15."
 
 [[outputs]]
 id = "1qr4OHsI5e_Q48BUdpKOO"

@@ -773,7 +773,7 @@ function MainScreen() {
             ) : (
               <Share2 className="w-5 h-5 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
             )}
-            {generatingStory ? 'Generando...' : 'Crear historia'}
+            {generatingStory ? 'Generando...' : 'Compartir'}
           </button>
 
         </div>
