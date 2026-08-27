@@ -837,3 +837,10 @@ uri = "file://artifacts/malvinas/distancia-malvinas-feed-test-qr.png"
 type = "image"
 title = "QR para descargar Distancia a Las Malvinas"
 description = "Escaneá este código para descargar la APK de prueba con la corrección de Instagram Feed 4:5. El enlace apunta a un release público de prueba."
+
+[[outputs]]
+id = "Fe6847aIjmApZZ5xUh4hO"
+uri = "file://attached_assets/image_1787786282789.png"
+type = "image"
+title = "Captura de Firma de apps"
+description = "Captura de Google Play Console donde se muestra la sección Firma de apps."
