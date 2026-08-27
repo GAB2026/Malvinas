@@ -858,3 +858,10 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distan
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.2 — AAB release"
 description = "Android App Bundle release firmado con la nueva upload key. Versión 1.2.2, versionCode 15. Google Play indicó que la nueva clave entra en vigencia el 29 de agosto de 2026 a las 00:39 UTC; subí este AAB después de ese momento."
+
+[[outputs]]
+id = "0DiqrD8IoI077-Wdh7i-m"
+uri = "file://artifacts/warm/android/app/build/outputs/bundle/release/warm-v3.54.22-release.aab"
+type = "unspecified"
+title = "Warmie 3.54.22 — AAB optimizado"
+description = "AAB release firmado con R8 y reducción de recursos habilitados. versionCode 92. Preparado para subir a la prueba cerrada y revisar los insights DEX y Android Vitals en Play Console."
