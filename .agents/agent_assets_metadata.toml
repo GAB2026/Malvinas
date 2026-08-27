@@ -844,3 +844,10 @@ uri = "file://attached_assets/image_1787786282789.png"
 type = "image"
 title = "Captura de Firma de apps"
 description = "Captura de Google Play Console donde se muestra la sección Firma de apps."
+
+[[outputs]]
+id = "LZ3EdkS85MQoMCu3uWHPH"
+uri = "file://artifacts/malvinas/android/malvinas-upload-certificate.pem"
+type = "unspecified"
+title = "Certificado PEM de la nueva upload key de Malvinas"
+description = "Subí este archivo .pem en Google Play Console al solicitar el restablecimiento de la clave de carga. No es la clave privada ni reemplaza la clave de firma de la aplicación."
