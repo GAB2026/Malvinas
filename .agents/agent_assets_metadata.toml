@@ -851,3 +851,10 @@ uri = "file://artifacts/malvinas/android/malvinas-upload-certificate.pem"
 type = "unspecified"
 title = "Certificado PEM de la nueva upload key de Malvinas"
 description = "Subí este archivo .pem en Google Play Console al solicitar el restablecimiento de la clave de carga. No es la clave privada ni reemplaza la clave de firma de la aplicación."
+
+[[outputs]]
+id = "CAsWwXPNZM7vs4u4B9ySD"
+uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distancia-malvinas-v1.2.2-release.aab"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.2 — AAB release"
+description = "Android App Bundle release firmado con la nueva upload key. Versión 1.2.2, versionCode 15. Google Play indicó que la nueva clave entra en vigencia el 29 de agosto de 2026 a las 00:39 UTC; subí este AAB después de ese momento."
