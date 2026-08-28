@@ -879,3 +879,10 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distan
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.3 — AAB optimizada"
 description = "AAB firmada con la nueva upload key, versionCode 16, AGP 9.0.1, R8, ofuscación y reducción de recursos activas. Preparada para subir a Google Play Console."
+
+[[outputs]]
+id = "9BUKybckS8NOeindYNJrE"
+uri = "file://artifacts/malvinas/android/app/build/outputs/apk/release/distancia-malvinas-v1.2.3-release.apk"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.3 — APK para probar"
+description = "APK release firmada, versionCode 16 / versionName 1.2.3, con R8 y reducción de recursos activas. Tamaño aproximado: 1,9 MB."
