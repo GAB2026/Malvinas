@@ -872,3 +872,10 @@ uri = "file://artifacts/warm/android/app/build/outputs/bundle/release/warm-v3.54
 type = "unspecified"
 title = "Warmie 3.54.23 — aviso restaurado"
 description = "AAB release firmado, versionCode 93, con R8 activo. El aviso de bienvenida y seguridad vuelve a mostrarse una vez a quienes actualizan desde la versión anterior."
+
+[[outputs]]
+id = "HS9YJHWYmy-8XLO0z0NX2"
+uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distancia-malvinas-v1.2.3-release.aab"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.3 — AAB optimizada"
+description = "AAB firmada con la nueva upload key, versionCode 16, AGP 9.0.1, R8, ofuscación y reducción de recursos activas. Preparada para subir a Google Play Console."

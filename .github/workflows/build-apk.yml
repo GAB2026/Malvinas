@@ -45,12 +45,12 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install platform 36
-        run: sdkmanager "platforms;android-36" --sdk_root=$ANDROID_SDK_ROOT
+      - name: Install Android SDK 36 build tools
+        run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0" --sdk_root=$ANDROID_SDK_ROOT
 
       - name: Sync Capacitor
         working-directory: artifacts/malvinas
-        run: npx cap sync android
+        run: pnpm cap:sync
 
       - name: Decode keystore
         run: |

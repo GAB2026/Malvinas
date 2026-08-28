@@ -5,5 +5,5 @@
 - [Warm Play Store](warm-play-store.md) — package com.funapp.warm, app name Warmie, contact sasfunapp@gmail.com, privacy policy at gab2026.github.io/Malvinas/warm-privacy.html.
 - [Warm layout insets](warm-layout-insets.md) — controles inferiores usan margen universal + safe-area para no depender de cálculos distintos entre Android/WebView.
 - [Instagram Feed export](instagram-feed-export.md) — conservar la historia completa en un lienzo 4:5 separado para Feed; los demás destinos mantienen 9:16.
-- [Android APK builds](android-apk-build-environment.md) — el SDK temporal de Nix debe incluir build-tools 35 y 36; Gradle usa la raíz libexec del SDK.
+- [Android APK builds](android-apk-build-environment.md) — SDK temporal con build-tools 35/36; Malvinas usa compatibilidad AGP 9 para plugins Capacitor.
 - [Malvinas upload key](malvinas-upload-key.md) — usar la nueva clave de carga generada para Play; no regenerarla después de solicitar el reset.
