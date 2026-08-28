@@ -8,7 +8,9 @@ interface Props {
   onDismiss: () => void;
 }
 
-const STORAGE_KEY = 'warm_welcome_v1';
+// Bump this key when the release needs to show updated safety/use guidance
+// once to users who already dismissed an older version of the welcome sheet.
+const STORAGE_KEY = 'warm_welcome_v2';
 
 export function useWelcomeSheet() {
   const [open, setOpen] = React.useState<boolean>(() => {

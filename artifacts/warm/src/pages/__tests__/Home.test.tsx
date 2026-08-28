@@ -120,6 +120,8 @@ function renderWithStopReason(stopReason: StopReason) {
 describe('Home — auto-stop toast', () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    localStorage.removeItem('warm_welcome_v1');
+    localStorage.removeItem('warm_welcome_v2');
     _usedDurations.clear();
     _isPremium = false;
     premiumMocks.purchase.mockResolvedValue(true);
@@ -154,6 +156,14 @@ describe('Home — auto-stop toast', () => {
   it('shows no toast when stopReason is null', () => {
     renderWithStopReason(null);
     expect(screen.queryByText(/session complete|too low/)).not.toBeInTheDocument();
+  });
+
+  it('shows the welcome guidance again after upgrading from the previous welcome version', () => {
+    localStorage.setItem('warm_welcome_v1', '1');
+    render(<Home />);
+
+    expect(screen.getByRole('heading', { name: /Welcome to Warmie|Bienvenido a Warmie/ })).toBeInTheDocument();
+    expect(screen.getByText(/100% of the CPU|100% del CPU/)).toBeInTheDocument();
   });
 
   it('toast disappears after AUTO_DISMISS_MS', () => {
