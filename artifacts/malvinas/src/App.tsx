@@ -61,21 +61,6 @@ function formatDegrees(value: number, posLabel: string, negLabel: string): strin
 
 /** Try GPS geolocation. Resolves with coordinates or rejects on failure. */
 async function fetchByGPS(): Promise<{ lat: number; lon: number }> {
-  if (Capacitor.isNativePlatform()) {
-    try {
-      const { enabled } = await LocationSettings.isLocationEnabled();
-      if (!enabled) {
-        throw new Error('location-disabled');
-      }
-    } catch (error) {
-      if (error instanceof Error && error.message === 'location-disabled') {
-        throw error;
-      }
-      // Keep compatibility with older native builds that do not contain the
-      // helper yet; the geolocation error below still prevents IP fallback.
-    }
-  }
-
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
       reject(new Error('no-geolocation'));
@@ -549,13 +534,14 @@ function MainScreen() {
   const [locationCity, setLocationCity] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string>('Obteniendo ubicacion GPS...');
   const [loading, setLoading] = useState(false);
-  const [locationDisabled, setLocationDisabled] = useState(false);
   const [showManualForm, setShowManualForm] = useState(false);
   const [backgroundUrl, setBackgroundUrl] = useState<string | null>(null);
   const [backgroundImg, setBackgroundImage] = useState<HTMLImageElement | null>(null);
   const [generatingStory, setGeneratingStory] = useState(false);
   const [storyBlob, setStoryBlob] = useState<Blob | null>(null);
   const [storyPreviewUrl, setStoryPreviewUrl] = useState<string | null>(null);
+  const retryAfterSettingsRef = useRef(false);
+  const fetchLocationRef = useRef<() => void>(() => {});
 
   /**
    * Fetch location with platform-specific fallbacks:
@@ -568,7 +554,6 @@ function MainScreen() {
     setLocation(null);
     setLocationSource(null);
     setLocationCity(null);
-    setLocationDisabled(false);
     setShowManualForm(false);
     setStatusMessage('Obteniendo ubicacion GPS...');
 
@@ -588,14 +573,24 @@ function MainScreen() {
     } catch (error) {
       if (Capacitor.isNativePlatform()) {
         const isDisabled = error instanceof Error && error.message === 'location-disabled';
-        setLocationDisabled(isDisabled);
-        setStatusMessage(
-          isDisabled
-            ? 'La ubicacion del dispositivo esta desactivada.'
-            : 'No se pudo obtener tu ubicacion precisa.'
-        );
         setLoading(false);
-        setShowManualForm(true);
+        if (isDisabled) {
+          // Android's permission dialog grants access but cannot enable the
+          // device-wide Location switch. Open the system screen instead of
+          // silently replacing precise GPS with an IP-based approximation.
+          setStatusMessage('');
+          retryAfterSettingsRef.current = true;
+          try {
+            await LocationSettings.openSettings();
+          } catch (settingsError) {
+            retryAfterSettingsRef.current = false;
+            console.error('No se pudieron abrir los ajustes de ubicacion:', settingsError);
+            setShowManualForm(true);
+          }
+        } else {
+          setStatusMessage('');
+          setShowManualForm(true);
+        }
         return;
       }
 
@@ -629,14 +624,6 @@ function MainScreen() {
     setShowManualForm(false);
   };
 
-  const openLocationSettings = async () => {
-    try {
-      await LocationSettings.openSettings();
-    } catch (error) {
-      console.error('No se pudieron abrir los ajustes de ubicacion:', error);
-    }
-  };
-
   useEffect(() => {
     const savedBg = localStorage.getItem('malvinas-bg');
     const bgSrc = savedBg ?? defaultBgUrl;
@@ -645,6 +632,30 @@ function MainScreen() {
     img.src = bgSrc;
     img.onload = () => setBackgroundImage(img);
     fetchLocation();
+  }, []);
+
+  // Returning from Android's Location settings should resume the same GPS
+  // flow automatically, without requiring a second in-app dialog or button.
+  fetchLocationRef.current = fetchLocation;
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+
+    const retryWhenVisible = () => {
+      if (
+        retryAfterSettingsRef.current &&
+        document.visibilityState === 'visible'
+      ) {
+        retryAfterSettingsRef.current = false;
+        fetchLocationRef.current();
+      }
+    };
+
+    window.addEventListener('focus', retryWhenVisible);
+    document.addEventListener('visibilitychange', retryWhenVisible);
+    return () => {
+      window.removeEventListener('focus', retryWhenVisible);
+      document.removeEventListener('visibilitychange', retryWhenVisible);
+    };
   }, []);
 
   const distanceKm = location
@@ -802,26 +813,9 @@ function MainScreen() {
             <div className="w-full flex flex-col items-center gap-4 animate-in fade-in duration-500">
               <div className="flex flex-col items-center gap-2 text-center" data-testid="status-location">
                 <MapPin className="w-7 h-7 text-amber-400" />
-                <p className="text-white font-semibold text-sm">
-                  {locationDisabled
-                    ? 'La ubicacion del dispositivo esta desactivada'
-                    : 'No se pudo detectar tu ubicacion'}
-                </p>
-                <p className="text-white/60 text-xs">
-                  {locationDisabled
-                    ? 'Activala en Ajustes o ingresala manualmente'
-                    : 'Ingresala manualmente para continuar'}
-                </p>
+                <p className="text-white font-semibold text-sm">No se pudo detectar tu ubicacion</p>
+                <p className="text-white/60 text-xs">Ingresala manualmente para continuar</p>
               </div>
-              {locationDisabled && (
-                <button
-                  onClick={openLocationSettings}
-                  data-testid="button-open-location-settings"
-                  className="w-full bg-[#74ACDF] text-[#00143c] px-5 py-3 rounded-xl font-bold text-sm"
-                >
-                  Activar ubicación del dispositivo
-                </button>
-              )}
               <ManualForm onConfirm={handleManualConfirm} />
             </div>
           )}
