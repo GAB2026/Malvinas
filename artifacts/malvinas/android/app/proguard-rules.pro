@@ -4,6 +4,7 @@
 
 # Capacitor discovers custom plugins and their methods through annotations.
 -keep @com.getcapacitor.annotation.CapacitorPlugin class ar.malvinas.distancia.ShareDirectPlugin { *; }
+-keep @com.getcapacitor.annotation.CapacitorPlugin class ar.malvinas.distancia.LocationSettingsPlugin { *; }
 -keep class ar.malvinas.distancia.MainActivity { *; }
 
 # Preserve any WebView bridge methods exposed to JavaScript.

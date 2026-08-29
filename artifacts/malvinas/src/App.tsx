@@ -16,6 +16,12 @@ interface ShareDirectPlugin {
 }
 const ShareDirect = registerPlugin<ShareDirectPlugin>('ShareDirect');
 
+interface LocationSettingsPlugin {
+  isLocationEnabled(): Promise<{ enabled: boolean }>;
+  openSettings(): Promise<void>;
+}
+const LocationSettings = registerPlugin<LocationSettingsPlugin>('LocationSettings');
+
 function blobToBase64(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -54,7 +60,22 @@ function formatDegrees(value: number, posLabel: string, negLabel: string): strin
 }
 
 /** Try GPS geolocation. Resolves with coordinates or rejects on failure. */
-function fetchByGPS(): Promise<{ lat: number; lon: number }> {
+async function fetchByGPS(): Promise<{ lat: number; lon: number }> {
+  if (Capacitor.isNativePlatform()) {
+    try {
+      const { enabled } = await LocationSettings.isLocationEnabled();
+      if (!enabled) {
+        throw new Error('location-disabled');
+      }
+    } catch (error) {
+      if (error instanceof Error && error.message === 'location-disabled') {
+        throw error;
+      }
+      // Keep compatibility with older native builds that do not contain the
+      // helper yet; the geolocation error below still prevents IP fallback.
+    }
+  }
+
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
       reject(new Error('no-geolocation'));
@@ -62,7 +83,20 @@ function fetchByGPS(): Promise<{ lat: number; lon: number }> {
     }
     navigator.geolocation.getCurrentPosition(
       (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
-      (err) => reject(err),
+      async (err) => {
+        if (Capacitor.isNativePlatform()) {
+          try {
+            const { enabled } = await LocationSettings.isLocationEnabled();
+            if (!enabled) {
+              reject(new Error('location-disabled'));
+              return;
+            }
+          } catch {
+            // Fall through and preserve the original geolocation error.
+          }
+        }
+        reject(err);
+      },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
     );
   });
@@ -515,6 +549,7 @@ function MainScreen() {
   const [locationCity, setLocationCity] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string>('Obteniendo ubicacion GPS...');
   const [loading, setLoading] = useState(false);
+  const [locationDisabled, setLocationDisabled] = useState(false);
   const [showManualForm, setShowManualForm] = useState(false);
   const [backgroundUrl, setBackgroundUrl] = useState<string | null>(null);
   const [backgroundImg, setBackgroundImage] = useState<HTMLImageElement | null>(null);
@@ -523,13 +558,17 @@ function MainScreen() {
   const [storyPreviewUrl, setStoryPreviewUrl] = useState<string | null>(null);
 
   /**
-   * Fetch location with three-tier fallback:
-   * 1. Browser GPS
-   * 2. IP-based geolocation (ipapi.co)
-   * 3. Manual form (shown to the user)
+   * Fetch location with platform-specific fallbacks:
+   * - Native Android: GPS only, then manual form. Never use IP because it is
+   *   not precise enough for the distance displayed by this app.
+   * - Web: browser GPS, IP-based geolocation, then manual form.
    */
   const fetchLocation = async () => {
     setLoading(true);
+    setLocation(null);
+    setLocationSource(null);
+    setLocationCity(null);
+    setLocationDisabled(false);
     setShowManualForm(false);
     setStatusMessage('Obteniendo ubicacion GPS...');
 
@@ -546,7 +585,20 @@ function MainScreen() {
         if (city) setLocationCity(city);
       });
       return;
-    } catch {
+    } catch (error) {
+      if (Capacitor.isNativePlatform()) {
+        const isDisabled = error instanceof Error && error.message === 'location-disabled';
+        setLocationDisabled(isDisabled);
+        setStatusMessage(
+          isDisabled
+            ? 'La ubicacion del dispositivo esta desactivada.'
+            : 'No se pudo obtener tu ubicacion precisa.'
+        );
+        setLoading(false);
+        setShowManualForm(true);
+        return;
+      }
+
       // GPS failed — try IP next
       setStatusMessage('GPS no disponible. Buscando por IP...');
     }
@@ -575,6 +627,14 @@ function MainScreen() {
     setLocationSource('manual');
     setLocationCity(label);
     setShowManualForm(false);
+  };
+
+  const openLocationSettings = async () => {
+    try {
+      await LocationSettings.openSettings();
+    } catch (error) {
+      console.error('No se pudieron abrir los ajustes de ubicacion:', error);
+    }
   };
 
   useEffect(() => {
@@ -742,9 +802,26 @@ function MainScreen() {
             <div className="w-full flex flex-col items-center gap-4 animate-in fade-in duration-500">
               <div className="flex flex-col items-center gap-2 text-center" data-testid="status-location">
                 <MapPin className="w-7 h-7 text-amber-400" />
-                <p className="text-white font-semibold text-sm">No se pudo detectar tu ubicacion</p>
-                <p className="text-white/60 text-xs">Ingresala manualmente para continuar</p>
+                <p className="text-white font-semibold text-sm">
+                  {locationDisabled
+                    ? 'La ubicacion del dispositivo esta desactivada'
+                    : 'No se pudo detectar tu ubicacion'}
+                </p>
+                <p className="text-white/60 text-xs">
+                  {locationDisabled
+                    ? 'Activala en Ajustes o ingresala manualmente'
+                    : 'Ingresala manualmente para continuar'}
+                </p>
               </div>
+              {locationDisabled && (
+                <button
+                  onClick={openLocationSettings}
+                  data-testid="button-open-location-settings"
+                  className="w-full bg-[#74ACDF] text-[#00143c] px-5 py-3 rounded-xl font-bold text-sm"
+                >
+                  Activar ubicación del dispositivo
+                </button>
+              )}
               <ManualForm onConfirm={handleManualConfirm} />
             </div>
           )}

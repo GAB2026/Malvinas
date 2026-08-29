@@ -886,3 +886,17 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/apk/release/distancia
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.3 — APK para probar"
 description = "APK release firmada, versionCode 16 / versionName 1.2.3, con R8 y reducción de recursos activas. Tamaño aproximado: 1,9 MB."
+
+[[outputs]]
+id = "z9pZBUQH_mXzO0nGw1O5Y"
+uri = "file://artifacts/malvinas/android/app/build/outputs/apk/release/distancia-malvinas-v1.2.4-release.apk"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.4 — APK de prueba"
+description = "APK release firmada para probar la corrección del GPS. Si la Ubicación del dispositivo está apagada, ya no calcula por IP: muestra un botón para abrir Ajustes."
+
+[[outputs]]
+id = "ZyatfNRxFXqPJKItuBsxP"
+uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distancia-malvinas-v1.2.4-release.aab"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.4 — AAB"
+description = "AAB firmada, versionCode 17, R8 y reducción de recursos activas. Usar en Play Console después de validar la APK en Android."
