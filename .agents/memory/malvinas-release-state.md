@@ -6,7 +6,7 @@ description: Estado actual de publicación de Distancia a Las Malvinas en Play C
 ## Estado al 29/08/2026
 
 ### versionCode actual en repo
-- `versionCode 20`, `versionName "1.2.7"` — flujo de compartir Instagram mediante selector implícito de Android
+- `versionCode 21`, `versionName "1.2.8"` — base GPS de 1.2.6 con selector implícito de Instagram
 
 ### Flujo restante para producción
 1. Google aprueba → aparece link de opt-in en Play Console → Prueba cerrada → Testers

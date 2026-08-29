@@ -942,3 +942,17 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distan
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.7 — AAB"
 description = "AAB firmada y verificada, versionCode 20, lista para Play Console después de probar la APK en Android."
+
+[[outputs]]
+id = "trZ9sb3lT66zxsW9uVpZ_"
+uri = "file://artifacts/malvinas/android/app/build/outputs/apk/release/distancia-malvinas-v1.2.8-release.apk"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.8 — APK de prueba"
+description = "Base GPS idéntica a la 1.2.6. Único cambio funcional: Instagram usa el selector implícito de Android en cada envío. versionCode 21."
+
+[[outputs]]
+id = "pv3ZHrQyVDeq89nRoF_NF"
+uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distancia-malvinas-v1.2.8-release.aab"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.8 — AAB"
+description = "AAB firmada y verificada para Play Console. Base GPS idéntica a la 1.2.6; solo cambia el flujo de Instagram."
