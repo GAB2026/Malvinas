@@ -42,6 +42,11 @@ const PUERTO_ARGENTINO_LON = -57.8483;
 
 type LocationSource = 'gps' | 'ip' | 'manual' | null;
 
+function isPermissionDeniedError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  return 'code' in error && (error as { code?: number }).code === 1;
+}
+
 function haversineDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371;
   const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -69,7 +74,11 @@ async function fetchByGPS(): Promise<{ lat: number; lon: number }> {
     navigator.geolocation.getCurrentPosition(
       (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
       async (err) => {
-        if (Capacitor.isNativePlatform()) {
+        // Keep an explicit "No permitir" decision separate from the global
+        // Location switch. In that case the user asked not to grant GPS and
+        // the app should continue with the approximate IP location instead
+        // of opening Android Settings.
+        if (Capacitor.isNativePlatform() && err.code !== 1) {
           try {
             const { enabled } = await LocationSettings.isLocationEnabled();
             if (!enabled) {
@@ -545,8 +554,9 @@ function MainScreen() {
 
   /**
    * Fetch location with platform-specific fallbacks:
-   * - Native Android: GPS only, then manual form. Never use IP because it is
-   *   not precise enough for the distance displayed by this app.
+   * - Native Android: GPS first. If the user denies the permission, use the
+   *   approximate IP location. If Android's global Location switch is off,
+   *   open its system settings because an ordinary app cannot enable it.
    * - Web: browser GPS, IP-based geolocation, then manual form.
    */
   const fetchLocation = async () => {
@@ -573,11 +583,11 @@ function MainScreen() {
     } catch (error) {
       if (Capacitor.isNativePlatform()) {
         const isDisabled = error instanceof Error && error.message === 'location-disabled';
-        setLoading(false);
         if (isDisabled) {
           // Android's permission dialog grants access but cannot enable the
-          // device-wide Location switch. Open the system screen instead of
-          // silently replacing precise GPS with an IP-based approximation.
+          // device-wide Location switch. Only Android can change this switch,
+          // so open the system screen and retry when the app becomes visible.
+          setLoading(false);
           setStatusMessage('');
           retryAfterSettingsRef.current = true;
           try {
@@ -587,7 +597,24 @@ function MainScreen() {
             console.error('No se pudieron abrir los ajustes de ubicacion:', settingsError);
             setShowManualForm(true);
           }
+        } else if (isPermissionDeniedError(error)) {
+          // The user selected "No permitir": close the permission flow and
+          // continue automatically with the less precise IP approximation.
+          setStatusMessage('Buscando ubicacion aproximada...');
+          try {
+            const ipData = await fetchByIP();
+            setLocation({ lat: ipData.lat, lon: ipData.lon });
+            setLocationSource('ip');
+            setLocationCity(ipData.city || ipData.country || null);
+            setStatusMessage('');
+            setLoading(false);
+          } catch {
+            setStatusMessage('');
+            setLoading(false);
+            setShowManualForm(true);
+          }
         } else {
+          setLoading(false);
           setStatusMessage('');
           setShowManualForm(true);
         }

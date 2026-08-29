@@ -3,11 +3,10 @@ name: Malvinas release state
 description: Estado actual de publicación de Distancia a Las Malvinas en Play Console
 ---
 
-## Estado al 28/07/2026
+## Estado al 29/08/2026
 
 ### versionCode actual en repo
-- `versionCode 12`, `versionName "1.1.0"` — subido a **Prueba Cerrada (Alpha)**
-- Esperando aprobación de Google (llega por mail)
+- `versionCode 19`, `versionName "1.2.6"` — corrección del flujo de ubicación pendiente de probar en Android
 
 ### Flujo restante para producción
 1. Google aprueba → aparece link de opt-in en Play Console → Prueba cerrada → Testers
@@ -24,3 +23,8 @@ description: Estado actual de publicación de Distancia a Las Malvinas en Play C
 Cada push que dispara un build en CI **debe tener el versionCode incrementado** en `artifacts/malvinas/android/app/build.gradle` ANTES del commit. Play Console rechaza versionCodes repetidos o menores al último subido.
 
 **Why:** ya perdimos builds por olvidar incrementar el code antes de pushear.
+
+### Ubicación cuando se rechaza el permiso
+Si el usuario elige **No permitir**, la app continúa con ubicación aproximada por IP. Si el permiso fue concedido pero el interruptor global de Ubicación está apagado, se abren los ajustes del sistema y se reintenta al regresar.
+
+**Why:** Android no permite a una app normal activar silenciosamente el interruptor global; el rechazo explícito del permiso sí debe permitir continuar sin llevar al usuario a Ajustes.
