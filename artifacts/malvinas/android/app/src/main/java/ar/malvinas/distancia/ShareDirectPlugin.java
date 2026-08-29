@@ -45,6 +45,13 @@ public class ShareDirectPlugin extends Plugin {
             Intent sendIntent = new Intent(Intent.ACTION_SEND);
             sendIntent.setType(mimeType);
             sendIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
+            boolean isInstagram = "com.instagram.android".equals(pkg);
+            if (isInstagram) {
+                // Use the official implicit image-sharing flow so Android and
+                // Instagram can present their available destinations instead
+                // of reusing a package-targeted Feed flow.
+                sendIntent.setType("image/*");
+            }
 
             // CRITICAL FIX for Android 10+ (strictly enforced on Android 16):
             // FLAG_GRANT_READ_URI_PERMISSION over EXTRA_STREAM alone does NOT
@@ -63,13 +70,20 @@ public class ShareDirectPlugin extends Plugin {
                 sendIntent.putExtra(Intent.EXTRA_TEXT, text);
             }
 
-            if (pkg != null && !pkg.isEmpty()) {
+            // Keep direct launching for WhatsApp/TikTok. Instagram must remain
+            // implicit: setPackage() skips Android's chooser and leaves
+            // Instagram free to show its available sharing destinations.
+            if (pkg != null && !pkg.isEmpty() && !isInstagram) {
                 sendIntent.setPackage(pkg);
             }
 
-            // 4. Try to open the specific app directly
+            // 4. Open Instagram through the chooser on every request.
             try {
-                getActivity().startActivity(sendIntent);
+                Intent launchIntent = isInstagram
+                    ? Intent.createChooser(sendIntent, "Compartir en Instagram")
+                    : sendIntent;
+                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getActivity().startActivity(launchIntent);
                 call.resolve();
             } catch (ActivityNotFoundException | SecurityException e) {
                 // Fallback 1: para WhatsApp, intentar deep link de texto sin imagen.

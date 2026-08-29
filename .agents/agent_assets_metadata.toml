@@ -928,3 +928,17 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distan
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.6 — AAB"
 description = "AAB firmada y verificada, versionCode 19, lista para Play Console después de probar la APK en un teléfono Android."
+
+[[outputs]]
+id = "FzHWawEzENbxGqSNIgWiC"
+uri = "file://artifacts/malvinas/android/app/build/outputs/apk/release/distancia-malvinas-v1.2.7-release.apk"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.7 — APK de prueba"
+description = "APK firmada, versionCode 20. Instagram se abre mediante el selector implícito de Android en cada envío, sin fijar Feed desde la aplicación."
+
+[[outputs]]
+id = "MICw6LdaKPDif8DGkDuih"
+uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distancia-malvinas-v1.2.7-release.aab"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.7 — AAB"
+description = "AAB firmada y verificada, versionCode 20, lista para Play Console después de probar la APK en Android."

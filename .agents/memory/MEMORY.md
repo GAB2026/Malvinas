@@ -1,4 +1,4 @@
-- [Malvinas release state](malvinas-release-state.md) — versionCode 19 para 1.2.6; incrementar versionCode ANTES de cada push que dispara build.
+- [Malvinas release state](malvinas-release-state.md) — versionCode 20 para 1.2.7; incrementar versionCode ANTES de cada push que dispara build.
 - [Warm thermal calibration](warm-thermal-calibration.md) — calibration skips to defaults instantly on web (non-native); full 60-sec run only on real Android.
 - [usePremium lock mechanism](usePremium-lock-mechanism.md) — consumeDuration MUST use functional setState; isLocked reads React state not localStorage.
 - [Warm screen-off behavior](warm-screen-off-detection.md) — GPU recovery was unreliable; sessions are foreground-only and relaunch on a fresh WebView.
