@@ -6,270 +6,315 @@ id = "FpIy0t6B2FNI44tw-xspq"
 uri = "file://app-debug.apk"
 type = "unspecified"
 title = "Distancia a Las Malvinas — app-debug.apk"
+logical_id = "b8bbdc40-4d5e-48b1-bda4-a10b002c070e"
 
 [[outputs]]
 id = "ehiy2p_IiEzxBcX--cx7V"
 uri = "file://qr-apk.png"
 type = "image"
 title = "QR — Descargar APK desde el teléfono"
+logical_id = "a17d670d-572b-48f3-bbc8-d36d62de6969"
 
 [[outputs]]
 id = "I-cUNrnN1HTZWKq3_5Rpi"
 uri = "file://qr-apk-v2.png"
 type = "image"
 title = "QR — Descargar APK v1.0.1 (con bandera)"
+logical_id = "c45f7c03-37c3-4b88-8633-2ad8a4419a15"
 
 [[outputs]]
 id = "WYmMgG-siTdzsKj818Dxu"
 uri = "file://qr-apk-v3.png"
 type = "image"
 title = "QR — Descargar APK v1.0.2"
+logical_id = "6b42effb-f6e7-469f-b703-77a1fc8a38a6"
 
 [[outputs]]
 id = "EtZ81IMdnSn5LfuOBGo6U"
 uri = "file://qr-apk-v4.png"
 type = "image"
 title = "QR — Descargar APK v1.0.3"
+logical_id = "76bce559-bdf8-4f87-a9cf-c984f46509e9"
 
 [[outputs]]
 id = "oUcLsH1fbkeQL012XTIES"
 uri = "file://qr-apk-v5.png"
 type = "image"
 title = "QR — Descargar APK v1.0.4 (release firmado)"
+logical_id = "9b43dd20-aaf7-4a48-be1e-1b4aeea65d0f"
 
 [[outputs]]
 id = "Fj_RDQPlgPhJefkqguQUZ"
 uri = "file://qr-apk-v6.png"
 type = "image"
 title = "QR — Descargar APK v1.0.5"
+logical_id = "e17c8902-5102-45de-8bf6-46f71665c5b5"
 
 [[outputs]]
 id = "-bEn0AVtk3pFpsmGf4Uqk"
 uri = "file://qr-apk-v7.png"
 type = "image"
 title = "QR — Descargar APK v1.0.6"
+logical_id = "5b848274-72f9-4dab-9b15-13b55ab32ac9"
 
 [[outputs]]
 id = "rB6Nm-sFZmosYnfwGGXJ4"
 uri = "file://qr-apk-v107.png"
 type = "image"
 title = "QR — Descargar APK v1.0.7"
+logical_id = "0b789dd8-49fb-4a2f-aae7-6ef7b015a5a4"
 
 [[outputs]]
 id = "Q0lW66PFZ_Z1jspx3MHHA"
 uri = "file://qr-apk-v108.png"
 type = "image"
 title = "QR — Descargar APK v1.0.8"
+logical_id = "8dc80fcd-d8a1-49c7-8ec8-3f7c614aabfd"
 
 [[outputs]]
 id = "1xx1E79iXtF2G5YQeqslu"
 uri = "file://qr-apk-v109.png"
 type = "image"
 title = "QR — Descargar APK v1.0.9"
+logical_id = "9eeef6ab-179a-49fe-a701-0ccc00cadaf4"
 
 [[outputs]]
 id = "Rrcpq1oI56sHeyJZULV6p"
 uri = "file://qr-v110.png"
 type = "image"
 title = "QR — Descargar APK v1.0.10"
+logical_id = "6fa4fab8-1e8c-4282-9c49-07e704133cdb"
 
 [[outputs]]
 id = "Mx5lp-nVyEdHtD01AHJZq"
 uri = "file://qr-v111.png"
 type = "image"
 title = "QR — Descargar APK v1.0.11"
+logical_id = "a5859dc6-802d-44aa-b8f3-7caa66f1bac9"
 
 [[outputs]]
 id = "yKrV79oxkggIsEOgRm5At"
 uri = "file://qr-v112.png"
 type = "image"
 title = "QR — Descargar APK v1.0.12"
+logical_id = "2a09f985-7e0b-4cdf-aac2-4793b5b88ced"
 
 [[outputs]]
 id = "L457DGnM7UqqAiugejxct"
 uri = "file://qr-warm-v100.png"
 type = "image"
 title = "QR — Descargar Warm v1.0.0 APK"
+logical_id = "9c00e1f7-63f4-4eb6-8597-aaf67b91a9f6"
 
 [[outputs]]
 id = "0RED976QotJjjJbvvD5Gp"
 uri = "file://qr-warm-v110.png"
 type = "image"
 title = "QR — Descargar Warm v1.1.0 APK"
+logical_id = "6c0a1003-525e-43bd-88d2-b835de5ec1bb"
 
 [[outputs]]
 id = "U2bgTkwTJeJmeKLvpcqeg"
 uri = "file://qr-warm-v120.png"
 type = "image"
 title = "QR — Descargar Warm v1.2.0 APK"
+logical_id = "175c01fe-2713-4bcc-9b44-c3756cbb072e"
 
 [[outputs]]
 id = "d-Kv4QdKiez4xFJZyykmz"
 uri = "file://qr-warm-v121.png"
 type = "image"
 title = "QR — Descargar Warm v1.2.1 APK"
+logical_id = "abd4a1c8-d3cd-422c-8eb1-caff23c3e2fe"
 
 [[outputs]]
 id = "rpLP5bBE3yeTGC3gxipqo"
 uri = "file://qr-warm-v122.png"
 type = "image"
 title = "QR — Descargar Warm v1.2.2 APK"
+logical_id = "1bbc3046-d6b1-4f4a-b323-8874aea6f1db"
 
 [[outputs]]
 id = "0QBLYv1Jjr42SKiEs30F1"
 uri = "file://qr-warm-v130.png"
 type = "image"
 title = "QR — Descargar Warm v1.3.0 APK"
+logical_id = "c8802bb1-b8a9-49e2-8da7-f45955995470"
 
 [[outputs]]
 id = "afH75FDuOioJm_lMNGq9e"
 uri = "file://qr-warm-v140.png"
 type = "image"
 title = "QR — Descargar Warm v1.4.0 APK"
+logical_id = "20487718-a3f4-4887-92c1-08587688d673"
 
 [[outputs]]
 id = "l5iupIliQduZ6d7M-eMRL"
 uri = "file://qr-warm-v150.png"
 type = "image"
 title = "QR — Descargar Warm v1.5.0 APK"
+logical_id = "ecbf5860-9ef7-402d-a08c-e02c1b36f9d1"
 
 [[outputs]]
 id = "-LEO2RdSroASWUrpyz8ZO"
 uri = "file://qr-malvinas-v100.png"
 type = "image"
 title = "QR — Descargar Distancia a Las Malvinas v1.0.0 APK"
+logical_id = "cbb45b93-71ca-472c-bd74-94bdde4306d3"
 
 [[outputs]]
 id = "Jhalb8oHx53r55lNtPj2I"
 uri = "file://screenshots/malvinas-screen1.jpg"
 type = "image"
 title = "Screenshot 1 — Pantalla principal"
+logical_id = "3eea358a-3a57-476f-8e69-1766f847c153"
 
 [[outputs]]
 id = "ldvTKHRe567-b-NSeOT1V"
 uri = "file://screenshots/malvinas-screen2.jpg"
 type = "image"
 title = "Screenshot 2 — Crear historia"
+logical_id = "7344bec1-522e-4300-9294-98ea948fe9f4"
 
 [[outputs]]
 id = "hZ4Jr3m6VlXnCXzj2lwYC"
 uri = "file://screenshots/malvinas-feature.jpg"
 type = "image"
 title = "Feature Graphic — Banner Play Store"
+logical_id = "1c0a4ac1-8481-4210-abb8-3d90733dcaa2"
 
 [[outputs]]
 id = "4EoZZBuSCg3wsa00Kem2v"
 uri = "file://artifacts/malvinas/public/icon-512.png"
 type = "image"
 title = "Ícono nuevo — Islas Malvinas"
+logical_id = "bb2b74dd-80d7-4167-bfb3-02731634378f"
 
 [[outputs]]
 id = "LoF3DgOn0PmRwqQkNoz8U"
 uri = "file://screenshots/warm-apk-qr.png"
 type = "image"
 title = "Warm v1.1 APK — QR de descarga"
+logical_id = "6f45f4b5-89f8-4563-88b4-99710de44b87"
 
 [[outputs]]
 id = "0en9NA2NSPJ9Ktyr51_3o"
 uri = "file://screenshots/thermal-pad-v12-qr.png"
 type = "image"
 title = "Thermal Pad v1.2 — QR de descarga"
+logical_id = "55f3668f-e908-4672-9462-b3170f959723"
 
 [[outputs]]
 id = "Bon0fJcWG4W7ZVj-KK80w"
 uri = "file://screenshots/thermal-pad-v15-qr2.png"
 type = "image"
 title = "Thermal Pad v1.5 — QR de descarga"
+logical_id = "eb3a823e-211b-4b27-8c0a-747d6481a6fe"
 
 [[outputs]]
 id = "Xi7jKguJWX6fp4Uwj3Roq"
 uri = "file://screenshots/v16-qr-fresh.png"
 type = "image"
 title = "Thermal Pad v1.6 — QR de descarga"
+logical_id = "391ff099-e661-4dbe-b995-d5f85e1aec44"
 
 [[outputs]]
 id = "4UxbosCrRDZc9Cc_chh7r"
 uri = "file://screenshots/thermal-pad-v17-qr-final.png"
 type = "image"
 title = "Thermal Pad v1.7 — QR de descarga"
+logical_id = "a01cb5d6-6ba3-46c0-9207-eb44b570de8b"
 
 [[outputs]]
 id = "3cYNC1pZVk1Zc_4Y3s2Vu"
 uri = "file://screenshots/thermal-pad-v18-qr.png"
 type = "image"
 title = "Thermal Pad v1.8 — QR de descarga"
+logical_id = "16dcd5ce-699f-4c16-a6b0-8b0ed4523f1d"
 
 [[outputs]]
 id = "kzEPsjE2T-IqiXK5e5kW7"
 uri = "file://screenshots/thermal-pad-v19-qr.png"
 type = "image"
 title = "Thermal Pad v1.9 — QR de descarga"
+logical_id = "4bec1c95-fab8-471e-884f-100865a3427e"
 
 [[outputs]]
 id = "9_or6wSrfity7lRZZeSLZ"
 uri = "file://screenshots/thermal-pad-v20-qr.png"
 type = "image"
 title = "Thermal Pad v2.0 — QR de descarga"
+logical_id = "16416fe2-b378-44ee-90f1-9aed83c573b6"
 
 [[outputs]]
 id = "4Jlh_rmNvFCSmHRpen7Pq"
 uri = "file://screenshots/thermal-pad-v21-qr.png"
 type = "image"
 title = "Thermal Pad v2.1 — QR de descarga"
+logical_id = "2192fcb9-642b-4036-8698-ccc3ffd92787"
 
 [[outputs]]
 id = "yQepKp8aV9RmcwpxUhdNe"
 uri = "file://screenshots/thermal-pad-v22-qr.png"
 type = "image"
 title = "Thermal Pad v2.2 — QR de descarga"
+logical_id = "afab5e15-a134-4048-ae7c-66a83b54299f"
 
 [[outputs]]
 id = "AF6Vkl5MZ8bHeB0-1aXB3"
 uri = "file://qr-v2.3.png"
 type = "image"
 title = "QR — Thermal Pad v2.3"
+logical_id = "e0d061f1-d8a7-4ae5-a6f6-e9fbc78ddb6f"
 
 [[outputs]]
 id = "Lqszio2-J0nWPsHdFusu6"
 uri = "file://screenshots/qr-v2.3.png"
 type = "image"
 title = "QR — Thermal Pad v2.3"
+logical_id = "8ffa5de1-e471-4736-9af4-08373f7a2e74"
 
 [[outputs]]
 id = "YJ7lf3gx_Y3gKHNjq1-7Q"
 uri = "file://screenshots/qr-v2.4.png"
 type = "image"
 title = "QR — Thermal Pad v2.4"
+logical_id = "0650bf84-2e56-49a0-95e1-4a0f92eeb6a5"
 
 [[outputs]]
 id = "2_qLMyBCBGGApfRAsM0wH"
 uri = "file://screenshots/qr-v2.5.png"
 type = "image"
 title = "QR — Thermal Pad v2.5"
+logical_id = "1356b9b3-19ef-4cc0-8ebe-80258d1d1941"
 
 [[outputs]]
 id = "QAlTigkt4AySJbKmcaaeY"
 uri = "file://screenshots/qr-v2.6.png"
 type = "image"
 title = "QR — Thermal Pad v2.6 (debug overlay)"
+logical_id = "c1e5165e-eb62-4ec4-9fca-9bdfd8e9e51e"
 
 [[outputs]]
 id = "xdwv3P1pitUh151MzHLf1"
 uri = "file://screenshots/qr-v2.7.png"
 type = "image"
 title = "QR — Thermal Pad v2.7"
+logical_id = "2d09f720-6d51-4c68-94d0-3465a16039c2"
 
 [[outputs]]
 id = "WrOxc9RzO4Z0hJFvjyAs2"
 uri = "file://screenshots/qr-v2.8.png"
 type = "image"
 title = "QR — Thermal Pad v2.8"
+logical_id = "3845a41e-b096-4a0f-9c85-aebea71f9032"
 
 [[outputs]]
 id = "_r-91JrSpLqIRmJhRf5vY"
 uri = "file://screenshots/qr-v2.9.png"
 type = "image"
 title = "QR — Thermal Pad v2.9 (test 95°C)"
+logical_id = "206d655c-a3d9-434e-a84f-574a16f15818"
 
 [[outputs]]
 id = "E3EZHkaLJtT605cG5b2ym"
@@ -277,6 +322,7 @@ uri = "file://screenshots/qr-v3.1.png"
 type = "image"
 title = "QR — Thermal Pad v3.1"
 description = "Sin debug, con paywall activo. APK listo para instalar."
+logical_id = "8235dd09-3b9e-4a50-a6d3-b3db18d34c47"
 
 [[outputs]]
 id = "JlaV2t9Kk40armONnSA7A"
@@ -284,6 +330,7 @@ uri = "file://screenshots/qr-v2.9-retry.png"
 type = "image"
 title = "QR — Thermal Pad v2.9"
 description = "Último APK disponible mientras CI compila v3.1"
+logical_id = "56b08f9c-b7ba-49ec-8eb7-6c9aa30ea984"
 
 [[outputs]]
 id = "nYZOapa4R0CuuDcjIMUKq"
@@ -291,6 +338,7 @@ uri = "file://screenshots/qr-v3.1-final.png"
 type = "image"
 title = "QR — Thermal Pad v3.1"
 description = "Sin debug, con paywall activo."
+logical_id = "6f5cca7f-e0c6-4a43-b9f7-516492ce5341"
 
 [[outputs]]
 id = "PLcsvz3k8Td3jhVCs7c9Q"
@@ -298,6 +346,7 @@ uri = "file://screenshots/qr-v3.2.png"
 type = "image"
 title = "QR — Thermal Pad v3.2"
 description = "Recalibración forzada · 2 intensidades · sin fast-track"
+logical_id = "fa846095-d19b-40b8-8acf-ea586043f251"
 
 [[outputs]]
 id = "ftfqRtJHdKV_akIbrrAOh"
@@ -305,6 +354,7 @@ uri = "file://qr-warm-v3.3.png"
 type = "image"
 title = "Warm v3.3 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.3/app-release.apk"
+logical_id = "1277ce4f-eba4-4da4-8ac8-6bc8b80e6649"
 
 [[outputs]]
 id = "IHzp18KVZzpkXR6MpomhA"
@@ -312,6 +362,7 @@ uri = "file://qr-warm-v3.4.png"
 type = "image"
 title = "Warm v3.4 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.4/app-release.apk"
+logical_id = "b8ddd643-4f5f-440d-ba04-45d6074702e0"
 
 [[outputs]]
 id = "EwlzuGO5TZ0zdg4AH2u5i"
@@ -319,6 +370,7 @@ uri = "file://qr-warm-v3.5.png"
 type = "image"
 title = "Warm v3.5 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.5/app-release.apk"
+logical_id = "a7b3c344-5396-40ce-b8c0-6ef3c8e46392"
 
 [[outputs]]
 id = "n1hTJuQm4u1S6SXmOVk5R"
@@ -326,6 +378,7 @@ uri = "file://qr-warm-v3.6.png"
 type = "image"
 title = "Warm v3.6 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.6/app-release.apk"
+logical_id = "f12fe0c3-19ce-4960-b238-f5395911d4e5"
 
 [[outputs]]
 id = "NUjZGrFQ-EsORhOkdH7gX"
@@ -333,6 +386,7 @@ uri = "file://qr-warm-v3.7.png"
 type = "image"
 title = "Warm v3.7 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.7/app-release.apk"
+logical_id = "24fd93e3-3b3c-40b7-abc1-0ea8eca3c256"
 
 [[outputs]]
 id = "ESCoOocpbK1Huv1cFd8nt"
@@ -340,6 +394,7 @@ uri = "file://qr-warm-v3.8.png"
 type = "image"
 title = "Warm v3.8 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.8/app-release.apk"
+logical_id = "27a6d790-1368-495f-9069-6bb53dd725dd"
 
 [[outputs]]
 id = "h_8QgkOPhcxECdgQM8r_u"
@@ -347,6 +402,7 @@ uri = "file://qr-warm-v3.9.png"
 type = "image"
 title = "Warm v3.9 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.9/app-release.apk"
+logical_id = "e50f7c12-6661-43b4-98b9-0d799bcaa110"
 
 [[outputs]]
 id = "oqApZrD7WppY1LACkOjTc"
@@ -354,6 +410,7 @@ uri = "file://feature-graphic-malvinas.jpg"
 type = "image"
 title = "Feature Graphic — Distancia a Las Malvinas"
 description = "Banner 1024×500 para subir a Play Store"
+logical_id = "e14e0844-c309-43dc-ba8e-213e9e5e0232"
 
 [[outputs]]
 id = "4Y244JBJEPclnOQl-bKIB"
@@ -361,6 +418,7 @@ uri = "file://feature-graphic-warm.jpg"
 type = "image"
 title = "Feature Graphic — Warm"
 description = "Banner 1024×500 para subir a Play Store"
+logical_id = "243bf1ed-e19f-4166-9972-f64c6d6cac90"
 
 [[outputs]]
 id = "vQQawEmy1Dh16AXE_PiY8"
@@ -368,6 +426,7 @@ uri = "file://qr-warm-v3.10.png"
 type = "image"
 title = "Warm v3.10 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.10/app-release.apk"
+logical_id = "b1440d0d-cf52-4e6d-bd19-7ad8c92c5939"
 
 [[outputs]]
 id = "Cb4_q1_4gzWMIypmx9VAY"
@@ -375,6 +434,7 @@ uri = "file://qr-warm-v3.11.png"
 type = "image"
 title = "Warm v3.11 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.11/app-release.apk"
+logical_id = "60e6e64d-a434-449e-98f2-099bb6346071"
 
 [[outputs]]
 id = "uQC0oJY8UbsZgsC0wBHcD"
@@ -382,6 +442,7 @@ uri = "file://qr-warm-v3.12.png"
 type = "image"
 title = "Warm v3.12 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.12/app-release.apk"
+logical_id = "0bd8d006-38b3-4aa8-8ddb-b0da4820a451"
 
 [[outputs]]
 id = "2BIimGRwzJo4qJbhversV"
@@ -389,6 +450,7 @@ uri = "file://qr-warm-v3.13.png"
 type = "image"
 title = "Warm v3.13 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.13/app-release.apk"
+logical_id = "09f7cd50-2ef7-4676-801a-42fd2263e451"
 
 [[outputs]]
 id = "C1giPJuPh6z4--H62S-Nb"
@@ -396,6 +458,7 @@ uri = "file://qr-warm-v3.14.png"
 type = "image"
 title = "Warm v3.14 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.14/app-release.apk"
+logical_id = "b76cbaae-7497-4d39-860a-389e35509385"
 
 [[outputs]]
 id = "vS9x9JSHRkORVL8ErXVw0"
@@ -403,6 +466,7 @@ uri = "file://qr-warm-v3.15.png"
 type = "image"
 title = "Warm v3.15 — APK (igual a v3.12)"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.15/app-release.apk"
+logical_id = "5beec811-1567-4200-9d38-dee00eeed941"
 
 [[outputs]]
 id = "07PLjifegeAovsOialdVw"
@@ -410,6 +474,7 @@ uri = "file://qr-warm-v3.16.png"
 type = "image"
 title = "Warm v3.16 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.16/app-release.apk"
+logical_id = "570c0d3e-e7de-4e86-89bf-f812f9236b5b"
 
 [[outputs]]
 id = "aK6t9Pa4ys-gDIXx974MR"
@@ -417,6 +482,7 @@ uri = "file://qr-warm-v3.17.png"
 type = "image"
 title = "Warm v3.17 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.17/app-release.apk"
+logical_id = "64e224e7-6ad5-4a98-a5ce-793c31970682"
 
 [[outputs]]
 id = "0cCoXkREYswD5colyyBJm"
@@ -424,6 +490,7 @@ uri = "file://qr-warm-v3.18.png"
 type = "image"
 title = "Warm v3.18 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.18/app-release.apk"
+logical_id = "d580695b-5161-4426-bb69-8e4899602925"
 
 [[outputs]]
 id = "2yYS4-b1v8WJK3RMwrFtC"
@@ -431,6 +498,7 @@ uri = "file://qr-warm-v3.19.png"
 type = "image"
 title = "Warm v3.19 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.19/app-release.apk"
+logical_id = "f25094c7-06c2-4a35-9132-e7a8923dcf12"
 
 [[outputs]]
 id = "I8MWK6xlrvB9pWo13DDGn"
@@ -438,6 +506,7 @@ uri = "file://qr-warm-v3.20.png"
 type = "image"
 title = "Warm v3.20 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.20/app-release.apk"
+logical_id = "4f6a7bde-1e11-4463-891d-ea7988c028f7"
 
 [[outputs]]
 id = "x75tYU2GZ-VhQhzmUiVmt"
@@ -445,6 +514,7 @@ uri = "file://qr-warm-v3.21.png"
 type = "image"
 title = "Warm v3.21 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.21/app-release.apk"
+logical_id = "877bed86-55db-4df2-927e-0680e2efd3bb"
 
 [[outputs]]
 id = "C9HAEjk7B18xqvyRpsgiF"
@@ -452,6 +522,7 @@ uri = "file://qr-warm-v3.22.png"
 type = "image"
 title = "Warm v3.22 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.22/app-release.apk"
+logical_id = "2878f818-fec3-4169-b67c-a342bf01359c"
 
 [[outputs]]
 id = "ZsHN3h3VmIjw8Hiq06zhr"
@@ -459,6 +530,7 @@ uri = "file://qr-warm-v3.23.png"
 type = "image"
 title = "Warm v3.23 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.23/app-release.apk"
+logical_id = "6620e0ac-70bf-4868-a7ac-4983bae470a2"
 
 [[outputs]]
 id = "sbGnpfdxVyh1Ks1WxExrw"
@@ -466,6 +538,7 @@ uri = "file://qr-warm-v3.24.png"
 type = "image"
 title = "Warm v3.24 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.24/app-release.apk"
+logical_id = "87e0b3cd-55ef-41c6-bdb1-69728a698b0a"
 
 [[outputs]]
 id = "jJgN_tDhyjy8bbN4CWvVZ"
@@ -473,6 +546,7 @@ uri = "file://qr-warm-v3.25.png"
 type = "image"
 title = "Warm v3.25 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.25/app-release.apk"
+logical_id = "ae1361a6-ff1f-477f-94b3-b55456978e8a"
 
 [[outputs]]
 id = "7ZXwTZWAnAukzPgLcJpzg"
@@ -480,6 +554,7 @@ uri = "file://qr-warm-v3.26.png"
 type = "image"
 title = "Warm v3.26 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.26/app-release.apk"
+logical_id = "4ce6dbf0-0cf6-499c-9803-5889968beb8f"
 
 [[outputs]]
 id = "99fa3IDXBFWr7r2EiuJz7"
@@ -487,6 +562,7 @@ uri = "file://qr-warm-v3.27.png"
 type = "image"
 title = "Warm v3.27 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.27/app-release.apk"
+logical_id = "299dc30c-5751-418b-a5e1-ad759c1801f0"
 
 [[outputs]]
 id = "BrjxqqzQ7XrAE-g4jpOPu"
@@ -494,6 +570,7 @@ uri = "file://qr-warm-v3.28.png"
 type = "image"
 title = "Warm v3.28 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.28/app-release.apk"
+logical_id = "9b10457d-6f31-40dd-b9e7-f198363af411"
 
 [[outputs]]
 id = "ds-8zAcXYDwVO_1eUAZMj"
@@ -501,6 +578,7 @@ uri = "file://qr-warm-v3.29.png"
 type = "image"
 title = "Warm v3.29 — APK"
 description = "https://github.com/GAB2026/Malvinas/releases/download/warm-v3.29/app-release.apk"
+logical_id = "fd7966ba-a56b-471f-b63f-0a1fb1d6753b"
 
 [[outputs]]
 id = "MIHkfRdWfr4KMLNUHcNke"
@@ -508,6 +586,7 @@ uri = "file://warm-v3.31-qr.png"
 type = "image"
 title = "Warm v3.31 — APK"
 description = "Escaneá para descargar e instalar el APK de warm-v3.31"
+logical_id = "5bc03396-96a8-472c-9427-983e53ca0a1a"
 
 [[outputs]]
 id = "dglBYyC_Q0KKf7zHHC8aj"
@@ -515,6 +594,7 @@ uri = "file://warm-v3.32-qr.png"
 type = "image"
 title = "Warm v3.32 — APK"
 description = "Escaneá para descargar warm-v3.32"
+logical_id = "67fde76e-8b3d-4099-b7c2-db0a06385160"
 
 [[outputs]]
 id = "B5YVfizCpoanVndAJlrzr"
@@ -522,6 +602,7 @@ uri = "file://warm-v3.33-qr.png"
 type = "image"
 title = "Warm v3.33 — APK"
 description = "Escaneá para descargar warm-v3.33"
+logical_id = "4ce67dff-ec40-4348-a952-16049a17dfb1"
 
 [[outputs]]
 id = "7hcnmcKZoWGm-ixZCQQE4"
@@ -529,6 +610,7 @@ uri = "file://warm-v3.34-qr.png"
 type = "image"
 title = "Warm v3.34 — APK"
 description = "Escaneá para descargar warm-v3.34"
+logical_id = "fd3007d6-4873-47da-aced-b6812dfc9271"
 
 [[outputs]]
 id = "Rz9f1pOx8B76o71i7WsSz"
@@ -536,6 +618,7 @@ uri = "file://warm-v3.35-qr.png"
 type = "image"
 title = "Warm v3.35 — APK"
 description = "Escaneá para descargar warm-v3.35"
+logical_id = "979597f5-744f-482e-96a8-e7442ced61d0"
 
 [[outputs]]
 id = "jMBhQkpbLJDnfshzpjQCG"
@@ -543,6 +626,7 @@ uri = "file://warm-v3.36-qr.png"
 type = "image"
 title = "Warm v3.36 — APK"
 description = "Escaneá para descargar warm-v3.36"
+logical_id = "cb918afe-47da-4c37-8d09-cd3e023f7910"
 
 [[outputs]]
 id = "g5qYcGGvlrJ7Wh-DKufdS"
@@ -550,6 +634,7 @@ uri = "file://warm-v3.37-qr.png"
 type = "image"
 title = "Warm v3.37 — APK"
 description = "Escaneá para descargar warm-v3.37"
+logical_id = "613183fc-2df8-497f-bda4-a7cf30b81d89"
 
 [[outputs]]
 id = "IBb1Nz_SagkPKbcoXOasp"
@@ -557,6 +642,7 @@ uri = "file://warm-v3.38-qr.png"
 type = "image"
 title = "Warm v3.38 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 48)"
+logical_id = "ba327031-b176-4781-8a6e-4ba7f56c7033"
 
 [[outputs]]
 id = "1OoHGUWS-2ocUKDYZQpY6"
@@ -564,6 +650,7 @@ uri = "file://warm-v3.39-qr.png"
 type = "image"
 title = "Warm v3.39 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 49)"
+logical_id = "fba22d67-0a57-4731-a71a-b4033eae7845"
 
 [[outputs]]
 id = "TfkHDHxQP-7ftcud0ymuN"
@@ -571,6 +658,7 @@ uri = "file://warm-v3.40-qr.png"
 type = "image"
 title = "Warm v3.40 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 50)"
+logical_id = "004572d9-6c6e-40dc-ad89-734584ab12b3"
 
 [[outputs]]
 id = "_vjl83-2XdOFLtTEhjnmD"
@@ -578,6 +666,7 @@ uri = "file://warm-v3.41-qr.png"
 type = "image"
 title = "Warm v3.41 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 51)"
+logical_id = "046ca420-e5b4-41fa-90d9-f76aa91b8f92"
 
 [[outputs]]
 id = "JmOXboANG_Sd4di4K1ccW"
@@ -585,6 +674,7 @@ uri = "file://warm-v3.42-qr.png"
 type = "image"
 title = "Warm v3.42 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 52)"
+logical_id = "e87b6b34-858b-41b9-8544-20c2f05de8d8"
 
 [[outputs]]
 id = "y75SF1zjme8TpULVzzCqQ"
@@ -592,6 +682,7 @@ uri = "file://warm-v3.43-qr.png"
 type = "image"
 title = "Warm v3.43 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 53)"
+logical_id = "45d79b1e-97ef-433a-9f28-cc66fe9dee8a"
 
 [[outputs]]
 id = "Mb83U7308V1vUnXMoLhqe"
@@ -599,6 +690,7 @@ uri = "file://warm-v3.44-qr.png"
 type = "image"
 title = "Warm v3.44 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 54)"
+logical_id = "2018da61-5da0-436c-b58b-f365715b1d56"
 
 [[outputs]]
 id = "z1p2vrvCOv5JnsGT-4SZq"
@@ -606,6 +698,7 @@ uri = "file://warm-v3.45-qr.png"
 type = "image"
 title = "Warm v3.45 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 55)"
+logical_id = "e4d62a48-a321-4410-9254-2b130963ea17"
 
 [[outputs]]
 id = "oklM-KQs_nHNS2fUvyAWR"
@@ -613,6 +706,7 @@ uri = "file://warm-v3.46-qr.png"
 type = "image"
 title = "Warm v3.46 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 56)"
+logical_id = "8b2ea8e1-a12a-4a26-ae1a-7487b0036087"
 
 [[outputs]]
 id = "5HMC78_k14fRBWp1Gr0VT"
@@ -620,6 +714,7 @@ uri = "file://warm-v3.47-qr.png"
 type = "image"
 title = "Warm v3.47 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 57)"
+logical_id = "e0421af9-fade-4bf0-9779-8c5666cfc1ff"
 
 [[outputs]]
 id = "ufudxUPR0SkyhrcPrO52P"
@@ -627,6 +722,7 @@ uri = "file://warm-v3.48-qr.png"
 type = "image"
 title = "Warm v3.48 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 58)"
+logical_id = "bf6468ef-61e8-4c6e-b94d-b0892b41634d"
 
 [[outputs]]
 id = "r13uaUo2HFUQwVyR6bkS1"
@@ -634,6 +730,7 @@ uri = "file://warm-v3.49-qr.png"
 type = "image"
 title = "Warm v3.49 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 59)"
+logical_id = "19ebdd1f-ff2a-4908-83fc-44604ef45e97"
 
 [[outputs]]
 id = "4i5DlxcF8jKoqTxUbF9va"
@@ -641,6 +738,7 @@ uri = "file://attached_assets/warmie-icon-512.png"
 type = "image"
 title = "Warmie — Icono 512×512 (correcto)"
 description = "Listo para subir a Play Store"
+logical_id = "f72445df-e7b4-4ed3-ae0c-fc23f68a4188"
 
 [[outputs]]
 id = "VhAEn3g36-TvTENfQBD4w"
@@ -648,6 +746,7 @@ uri = "file://attached_assets/warmie-feature-graphic.png"
 type = "image"
 title = "Warmie — Feature Graphic 1024×500"
 description = "Para subir en Ficha de Play Store → Elemento gráfico destacado"
+logical_id = "d04c9daf-7861-4117-8efc-07093e4c19e3"
 
 [[outputs]]
 id = "tHsSilSuWT_jIUlFsdhLr"
@@ -655,6 +754,7 @@ uri = "file://warm-v3.50-qr.png"
 type = "image"
 title = "Warm v3.50 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 60)"
+logical_id = "ce848c53-c1b3-4ad8-b71d-e3878e91b53e"
 
 [[outputs]]
 id = "FCrlBohbdBS9jb6W8Yswv"
@@ -662,6 +762,7 @@ uri = "file://attached_assets/warmie-feature-graphic-1024x500.png"
 type = "image"
 title = "Warmie — Feature Graphic 1024×500"
 description = "Listo para subir en Play Store → Gráfico de funciones"
+logical_id = "8b6d0f90-52f9-4800-88d3-9cbaad63d808"
 
 [[outputs]]
 id = "lEAf1vqGB_OG6YddTHDBD"
@@ -669,6 +770,7 @@ uri = "file://warm-v3.51-qr.png"
 type = "image"
 title = "Warm v3.51 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 61)"
+logical_id = "89d7adaa-1c70-4333-abce-efbbe201ab0c"
 
 [[outputs]]
 id = "EPopfsFb_-fytSNTXlfTO"
@@ -676,6 +778,7 @@ uri = "file://warm-v3.52-qr.png"
 type = "image"
 title = "Warm v3.52 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 62)"
+logical_id = "0dd62ba4-046f-4252-a7ba-2695742aea9b"
 
 [[outputs]]
 id = "4k6aNQLUAdtHqzptHgISh"
@@ -683,6 +786,7 @@ uri = "file://warm-v3.53-qr.png"
 type = "image"
 title = "Warm v3.53 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 63)"
+logical_id = "0685f493-2fd5-44d0-abed-8a8ddffd513d"
 
 [[outputs]]
 id = "wnEfHMrYN0sdl1vFLc1sI"
@@ -690,6 +794,7 @@ uri = "file://warm-v3.54-qr.png"
 type = "image"
 title = "Warm v3.54 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 64)"
+logical_id = "269b11c1-c348-427b-8c22-5651ea13b3e9"
 
 [[outputs]]
 id = "ryu9gyniJJaRaDyef02uA"
@@ -697,6 +802,7 @@ uri = "file://warm-v3.56-qr.png"
 type = "image"
 title = "Warm v3.56 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 66)"
+logical_id = "dc700069-3cb1-460d-95bf-3f264c38df1e"
 
 [[outputs]]
 id = "jeXQqnWFhRkpNmitPisOK"
@@ -704,6 +810,7 @@ uri = "file://warm-v3.55-qr.png"
 type = "image"
 title = "Warm v3.55 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 65)"
+logical_id = "2a9da7c8-e7c3-4ba4-8d6a-ea35871ed738"
 
 [[outputs]]
 id = "wX00Yq2VrVORZtbVjWUKc"
@@ -711,6 +818,7 @@ uri = "file://warm-v3.57-qr.png"
 type = "image"
 title = "Warm v3.57 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 67)"
+logical_id = "e294f212-a37f-421d-ac6a-45fa588b03a3"
 
 [[outputs]]
 id = "QXKpbff1zg829uYrGTx8c"
@@ -718,6 +826,7 @@ uri = "file://warm-v3.58-qr.png"
 type = "image"
 title = "Warm v3.58 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 68)"
+logical_id = "7b332621-97de-40cb-a091-ef4e7093dc38"
 
 [[outputs]]
 id = "ishprdVkWg9W-06xitlMC"
@@ -725,6 +834,7 @@ uri = "file://warm-v3.59-qr.png"
 type = "image"
 title = "Warm v3.59 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 69)"
+logical_id = "d2206bd1-7480-4e18-91e6-39a2eb3b36dd"
 
 [[outputs]]
 id = "KTivwzUXdSBWom78OUKzn"
@@ -732,6 +842,7 @@ uri = "file://warm-v3.60-qr.png"
 type = "image"
 title = "Warm v3.60 — QR de instalación"
 description = "Escanear para descargar app-release.apk (versionCode 70)"
+logical_id = "444292d0-8ba2-4477-bc2f-356eb557c205"
 
 [[outputs]]
 id = "BdaL6OWJ_8kuaxKQWOUwE"
@@ -739,6 +850,7 @@ uri = "file://warm-v3.54.1-qr.png"
 type = "image"
 title = "Warm v3.54.1 — QR de instalación"
 description = "Código v3.54 restaurado — versionCode 71"
+logical_id = "6112b56d-8669-43d5-bdee-b09be0939cf6"
 
 [[outputs]]
 id = "xZoTtO1lh7945M71AXfqt"
@@ -746,6 +858,7 @@ uri = "file://warm-v3.54.2-qr.png"
 type = "image"
 title = "Warm v3.54.2 — QR de instalación"
 description = "native-pause en ACTION_SCREEN_OFF — versionCode 72"
+logical_id = "e075d6cd-d3a8-4c75-83bc-10f4d4638c64"
 
 [[outputs]]
 id = "R2MhEi6L763OW6p2nwCSE"
@@ -753,6 +866,7 @@ uri = "file://warm-v3.54.3-qr.png"
 type = "image"
 title = "Warm v3.54.3 — QR de instalación"
 description = "Llama estática (sin CSS animations) — versionCode 73"
+logical_id = "8dfd319d-eb8a-4516-bde5-a3f8281255dd"
 
 [[outputs]]
 id = "zofyyjcgr4BhMFAELq-hS"
@@ -760,6 +874,7 @@ uri = "file://warm-v3.54.4-qr.png"
 type = "image"
 title = "Warm v3.54.4 — QR de instalación"
 description = "Overlay en screen-on para ocultar GPU corruption — versionCode 74"
+logical_id = "a8a74905-b262-485b-96ce-74088795bf44"
 
 [[outputs]]
 id = "9UAGLPnnNyNw3SR6Up8EJ"
@@ -767,6 +882,7 @@ uri = "file://warm-v3.54.5-qr.png"
 type = "image"
 title = "Warm v3.54.5 — QR de instalación"
 description = "Sesiones estrictamente en primer plano · versionCode 75"
+logical_id = "c2106085-e0db-49be-b113-a1d023b847ca"
 
 [[outputs]]
 id = "OAntqHnkf1VZMhQmn2UO_"
@@ -774,6 +890,7 @@ uri = "file://warm-v3.54.6-qr.png"
 type = "image"
 title = "Warm v3.54.6 — QR de instalación"
 description = "Cierra la Activity en todo onStop() excepto durante una compra · versionCode 76"
+logical_id = "b2e26fd6-cc40-4702-966c-0e022ded5fce"
 
 [[outputs]]
 id = "kRauDvotwE79fziD9RZFT"
@@ -781,6 +898,7 @@ uri = "file://warm-v3.54.7-qr.png"
 type = "image"
 title = "Warm v3.54.7 — QR de instalación"
 description = "Sesión activa requerida para cerrar la app en segundo plano · versionCode 77 debug"
+logical_id = "dc7564cf-7161-4205-9ada-7cfbaa8fa1af"
 
 [[outputs]]
 id = "1AYmIzlwWxSpJ5gOMdekg"
@@ -788,6 +906,7 @@ uri = "file://artifacts/warm/public/warm-v3.54.8-qr.png"
 type = "image"
 title = "Warm v3.54.8 — QR de instalación"
 description = "Fix: cierra desde onPause (antes de que JS se paralice), evitando la race condition con onStop."
+logical_id = "46d3d033-18fe-4d76-8dbb-f3de4b000054"
 
 [[outputs]]
 id = "COWqbOCly0tVBsGTx-dRw"
@@ -795,6 +914,7 @@ uri = "file://artifacts/warm/public/warm-v3.54.9-qr.png"
 type = "image"
 title = "Warm v3.54.9 — QR de instalación"
 description = "Fix: recuperación automática si Android mató el renderer del WebView al volver de background."
+logical_id = "4bcc4223-33d9-4e2e-a3f4-ecf2df6570bb"
 
 [[outputs]]
 id = "hWUusdWCUfal3BSy5VD5H"
@@ -802,6 +922,7 @@ uri = "file://artifacts/warm/public/warm-v3.54.10-qr.png"
 type = "image"
 title = "Warm v3.54.10 — QR de instalación"
 description = "APK de prueba con el texto de advertencia actualizado y el nuevo ícono Warmie."
+logical_id = "932ba942-02cb-4cb2-ae3f-e190ae21aea2"
 
 [[outputs]]
 id = "1t1AL9_zLvBT0UoW9JRn7"
@@ -809,6 +930,7 @@ uri = "file://artifacts/warm/public/warm-v3.54.10-raw-qr.png"
 type = "image"
 title = "Warm v3.54.10 — QR alternativo de descarga"
 description = "Misma APK, servida desde GitHub Raw para evitar que el descargador del teléfono quede esperando."
+logical_id = "501fb4ed-1a0a-4098-9541-def78d4f5b26"
 
 [[outputs]]
 id = "4_SF8mW9xm8IuuYQOkCDz"
@@ -816,6 +938,7 @@ uri = "file://artifacts/warm/android/app/build/outputs/bundle/release/app-releas
 type = "unspecified"
 title = "Warmie v3.54.11 — AAB para prueba interna"
 description = "Incluye un aviso visible cuando Google Play no puede iniciar una compra Premium."
+logical_id = "66be2743-f1bf-4801-ad12-4a254dffaa4d"
 
 [[outputs]]
 id = "RzTsyBoSTyXi2ZmeGxr_F"
@@ -823,6 +946,7 @@ uri = "file://attached_assets/warmie-premium-icon.png"
 type = "image"
 title = "Ícono Warmie Premium — PNG 1024×1024"
 description = "Ícono cuadrado en PNG RGBA de 32 bits, sin texto ni promociones, listo para subir como ícono del producto único en Google Play."
+logical_id = "9a21812b-3228-494b-9e8f-50f8138df99d"
 
 [[outputs]]
 id = "6dVyWDnNHt6Mak48KrPFS"
@@ -830,6 +954,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/apk/debug/app-debug.a
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.2 — APK"
 description = "APK debug con el botón principal actualizado de “Crear historia” a “Compartir”. Paquete ar.malvinas.distancia, versionCode 15."
+logical_id = "b03c3eeb-b090-43fb-924d-fbc2224473ec"
 
 [[outputs]]
 id = "1qr4OHsI5e_Q48BUdpKOO"
@@ -837,6 +962,7 @@ uri = "file://artifacts/malvinas/distancia-malvinas-feed-test-qr.png"
 type = "image"
 title = "QR para descargar Distancia a Las Malvinas"
 description = "Escaneá este código para descargar la APK de prueba con la corrección de Instagram Feed 4:5. El enlace apunta a un release público de prueba."
+logical_id = "9c40b505-a8fe-4aea-88ae-c54e2970ab79"
 
 [[outputs]]
 id = "Fe6847aIjmApZZ5xUh4hO"
@@ -844,6 +970,7 @@ uri = "file://attached_assets/image_1787786282789.png"
 type = "image"
 title = "Captura de Firma de apps"
 description = "Captura de Google Play Console donde se muestra la sección Firma de apps."
+logical_id = "8ef200e9-fc33-42da-8cdd-d4a4d2609639"
 
 [[outputs]]
 id = "LZ3EdkS85MQoMCu3uWHPH"
@@ -851,6 +978,7 @@ uri = "file://artifacts/malvinas/android/malvinas-upload-certificate.pem"
 type = "unspecified"
 title = "Certificado PEM de la nueva upload key de Malvinas"
 description = "Subí este archivo .pem en Google Play Console al solicitar el restablecimiento de la clave de carga. No es la clave privada ni reemplaza la clave de firma de la aplicación."
+logical_id = "1b04a923-ccd7-448d-8df3-841626fceab0"
 
 [[outputs]]
 id = "CAsWwXPNZM7vs4u4B9ySD"
@@ -858,6 +986,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distan
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.2 — AAB release"
 description = "Android App Bundle release firmado con la nueva upload key. Versión 1.2.2, versionCode 15. Google Play indicó que la nueva clave entra en vigencia el 29 de agosto de 2026 a las 00:39 UTC; subí este AAB después de ese momento."
+logical_id = "0224423c-867e-4b6e-9e07-c567a4f14c64"
 
 [[outputs]]
 id = "0DiqrD8IoI077-Wdh7i-m"
@@ -865,6 +994,7 @@ uri = "file://artifacts/warm/android/app/build/outputs/bundle/release/warm-v3.54
 type = "unspecified"
 title = "Warmie 3.54.22 — AAB optimizado"
 description = "AAB release firmado con R8 y reducción de recursos habilitados. versionCode 92. Preparado para subir a la prueba cerrada y revisar los insights DEX y Android Vitals en Play Console."
+logical_id = "24dfe028-6286-4ef5-95a4-7e1f38a6713a"
 
 [[outputs]]
 id = "eUzUPrz6jprExcqbLbhbG"
@@ -872,6 +1002,7 @@ uri = "file://artifacts/warm/android/app/build/outputs/bundle/release/warm-v3.54
 type = "unspecified"
 title = "Warmie 3.54.23 — aviso restaurado"
 description = "AAB release firmado, versionCode 93, con R8 activo. El aviso de bienvenida y seguridad vuelve a mostrarse una vez a quienes actualizan desde la versión anterior."
+logical_id = "2426dadd-c84a-4ee2-9c3b-56a783c14690"
 
 [[outputs]]
 id = "HS9YJHWYmy-8XLO0z0NX2"
@@ -879,6 +1010,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distan
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.3 — AAB optimizada"
 description = "AAB firmada con la nueva upload key, versionCode 16, AGP 9.0.1, R8, ofuscación y reducción de recursos activas. Preparada para subir a Google Play Console."
+logical_id = "3a4df9d0-0bb1-4f50-9a8a-80d2bb96cff7"
 
 [[outputs]]
 id = "9BUKybckS8NOeindYNJrE"
@@ -886,6 +1018,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/apk/release/distancia
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.3 — APK para probar"
 description = "APK release firmada, versionCode 16 / versionName 1.2.3, con R8 y reducción de recursos activas. Tamaño aproximado: 1,9 MB."
+logical_id = "5267202a-da76-45c6-9ed5-de839d02614d"
 
 [[outputs]]
 id = "z9pZBUQH_mXzO0nGw1O5Y"
@@ -893,6 +1026,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/apk/release/distancia
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.4 — APK de prueba"
 description = "APK release firmada para probar la corrección del GPS. Si la Ubicación del dispositivo está apagada, ya no calcula por IP: muestra un botón para abrir Ajustes."
+logical_id = "47861db9-cd02-4cb8-bb54-f13c92c5300b"
 
 [[outputs]]
 id = "ZyatfNRxFXqPJKItuBsxP"
@@ -900,6 +1034,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distan
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.4 — AAB"
 description = "AAB firmada, versionCode 17, R8 y reducción de recursos activas. Usar en Play Console después de validar la APK en Android."
+logical_id = "cdb5ccb7-e7fd-4ae4-a30b-7002eb521bac"
 
 [[outputs]]
 id = "MweeUTGmTQq-_caF2dxm6"
@@ -907,6 +1042,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/apk/release/distancia
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.5 — APK de prueba"
 description = "Conserva el diálogo genérico de permisos de Android. Tras conceder ubicación comienza el cálculo; si el servicio global está apagado, abre los ajustes y reintenta al volver."
+logical_id = "f281d43b-30c9-4361-bdf3-a901f933e4ca"
 
 [[outputs]]
 id = "vqdA3LgNAEE11ufbElbzD"
@@ -914,6 +1050,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distan
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.5 — AAB"
 description = "AAB firmada, versionCode 18, R8 y reducción de recursos activas. Subir a Play Console después de validar la APK en Android."
+logical_id = "f6aa0cd7-1913-4f61-a52a-00b17fb2f52b"
 
 [[outputs]]
 id = "leiimUQ3uentyCVzjDXeK"
@@ -921,6 +1058,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/apk/release/distancia
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.6 — APK de prueba"
 description = "Versión 1.2.6 (versionCode 19). Si se elige No permitir, continúa automáticamente con ubicación aproximada por IP. La activación del interruptor global de Ubicación sigue requiriendo confirmación del usuario por seguridad de Android."
+logical_id = "af95a545-d65c-416c-800c-c88227a4584a"
 
 [[outputs]]
 id = "-340DCjrQKiJd_KhBsz7Z"
@@ -928,6 +1066,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distan
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.6 — AAB"
 description = "AAB firmada y verificada, versionCode 19, lista para Play Console después de probar la APK en un teléfono Android."
+logical_id = "b20fcce9-76c3-4147-af64-7e2fe573e95f"
 
 [[outputs]]
 id = "FzHWawEzENbxGqSNIgWiC"
@@ -935,6 +1074,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/apk/release/distancia
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.7 — APK de prueba"
 description = "APK firmada, versionCode 20. Instagram se abre mediante el selector implícito de Android en cada envío, sin fijar Feed desde la aplicación."
+logical_id = "35976297-689a-495a-970c-8d23b3192b19"
 
 [[outputs]]
 id = "MICw6LdaKPDif8DGkDuih"
@@ -942,6 +1082,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distan
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.7 — AAB"
 description = "AAB firmada y verificada, versionCode 20, lista para Play Console después de probar la APK en Android."
+logical_id = "606d2333-f6cf-4d79-b547-7bf48baf58f2"
 
 [[outputs]]
 id = "trZ9sb3lT66zxsW9uVpZ_"
@@ -949,6 +1090,7 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/apk/release/distancia
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.8 — APK de prueba"
 description = "Base GPS idéntica a la 1.2.6. Único cambio funcional: Instagram usa el selector implícito de Android en cada envío. versionCode 21."
+logical_id = "43380e18-27d7-4ed2-8fe8-52c89ca58b17"
 
 [[outputs]]
 id = "pv3ZHrQyVDeq89nRoF_NF"
@@ -956,3 +1098,18 @@ uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distan
 type = "unspecified"
 title = "Distancia a Las Malvinas 1.2.8 — AAB"
 description = "AAB firmada y verificada para Play Console. Base GPS idéntica a la 1.2.6; solo cambia el flujo de Instagram."
+logical_id = "5f508a23-185c-4960-a5b2-57bf7841acf0"
+
+[[outputs]]
+id = "jalD5WC0PC5UKQdLSZMYB"
+uri = "file://artifacts/warm/android/app/build/outputs/apk/release/warm-v3.54.23-release.apk"
+type = "unspecified"
+title = "Warmie v3.54.23 — APK release"
+description = "APK universal firmada, generada desde la AAB release v3.54.23 (versionCode 93). Incluye la bienvenida restaurada y las optimizaciones R8/reducción de recursos."
+logical_id = "dc19b470-5a30-4a99-b8dc-e43139e5be1a"
+content_hash = "sha256:8c1f37295aa7df21a8f30973d6aa323190a9359799d783674958e2b786cef015"
+size = 11116897
+mtime_ms = 1788289778022
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/dc19b470-5a30-4a99-b8dc-e43139e5be1a/7ed245ba-4339-42b3-89bd-fc4f01da92df"
+storage_version_token = "1788289786380055"
+content_type = "application/octet-stream"
