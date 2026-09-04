@@ -1,0 +1,47 @@
+[Recordatorio final] Registra tus apps y claves de firma para cumplir con los requisitos de verificación de desarrolladores de Android antes del 30 de septiembre de 2026
+
+Hola Guillermo:
+
+Todas las apps de Google Play deben registrarse antes del 30 de septiembre de 2026 para cumplir con los requisitos de Play Console. Las apps de Play que no se registren se quitarán de Google Play a nivel global.
+
+Si bien más del 99% de las apps de Play se registraron automáticamente, debes revisar tu página principal de Play Console para ver si tienes alguna que no se pudo registrar automáticamente y que quieres seguir distribuyendo.
+
+También puedes usar Play Console para registrar cualquier app para Android que distribuyas fuera de Play, así como cualquier clave adicional de tus apps de Play que uses para firmarlas fuera de Play. A partir del 30 de septiembre de 2026, las apps instaladas desde tiendas participantes en regiones seleccionadas deben estar registradas por un desarrollador verificado para poder instalarse en dispositivos Android certificados.
+
+Cómo verificar que tienes todo listo para la verificación de desarrolladores de Android
+
+Puedes completar todos los pasos necesarios para cumplir con los requisitos de verificación de desarrolladores de Android en Play Console, incluido el registro de las apps que distribuyas fuera de Play. No tienes que crear otra cuenta de Android Developer Console.
+
+Para asegurarte de que todo esté listo para el 30 de septiembre de 2026, haz lo siguiente:
+
+•
+
+Registra las apps de Play que no estén registradas en la página de verificación de desarrolladores de Android en Play Console
+
+Registramos automáticamente las apps de Play aptas por ti, y registramos automáticamente más del 99% de todas las apps de Play con sus claves de firma de Play.
+
+Puedes ver cuáles de tus apps de Play se registraron correctamente y cuáles no en la página principal de Play Console. Al lado de cada una de tus apps se encuentra el estado del nombre del paquete, y puedes filtrar para ver las que no están registradas.
+
+Solo debes tomar medidas para las apps no registradas que quieras seguir distribuyendo. Más información
+
+Asegúrate de completar correctamente el registro de cualquier nombre de paquete en borrador que ya hayas iniciado.
+
+•
+
+Registra las apps que distribuyes fuera de Google Play
+
+Puedes hacerlo fácilmente en Play Console. No tienes que crear otra cuenta de Android Developer Console. Más información
+
+•
+
+Agrega las claves adicionales que usas para firmar tus apps de Play fuera de Google Play
+
+A partir del 30 de septiembre de 2026, los pares de nombre de paquete y clave de firma de apps para Android de otras tiendas participantes que no estén registrados ya no se podrán instalar en dispositivos Android certificados en determinados países. Más información
+
+Te recomendamos que completes estos pasos de inmediato.
+
+Más información
+
+Para obtener más detalles sobre los requisitos, el proceso de registro de nombres de paquete y los plazos, visita el sitio web de verificación de desarrolladores de Android.
+
+Ir a la verificación de desarrolladores de Android
