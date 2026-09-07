@@ -47,6 +47,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(ThermalPlugin.class);
+        registerPlugin(NativeHeatPlugin.class);
         super.onCreate(savedInstanceState);
         setupReloadOverlay();
         setupBilling();

@@ -1113,3 +1113,17 @@ mtime_ms = 1788289778022
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/dc19b470-5a30-4a99-b8dc-e43139e5be1a/7ed245ba-4339-42b3-89bd-fc4f01da92df"
 storage_version_token = "1788289786380055"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "CT2Yd8kjRAzI5Lz0JiJyD"
+uri = "file://releases/warm-v3.54.24-native-heat.apk"
+type = "unspecified"
+title = "Warmie 3.54.24 — carga nativa experimental"
+description = "APK firmada para comparar temperatura de pantalla contra Warmie 3.54.23. Agrega carga nativa multihilo a la carga CPU/GPU existente."
+logical_id = "954dd679-3c29-4035-8441-29dd3cd87c2d"
+content_hash = "sha256:56366c190ce5d42fff0707e1b125d166c9ed32a21dc7395a56a87a636c8566d5"
+size = 11066960
+mtime_ms = 1788821861898
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/954dd679-3c29-4035-8441-29dd3cd87c2d/87eecf1b-9143-4e46-99df-cb330b8d2269"
+storage_version_token = "1788821893982400"
+content_type = "application/octet-stream"

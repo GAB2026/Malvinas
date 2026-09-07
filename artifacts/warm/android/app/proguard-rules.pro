@@ -4,6 +4,7 @@
 
 # Capacitor discovers plugin methods from annotations at runtime.
 -keep @com.getcapacitor.annotation.CapacitorPlugin class com.funapp.warm.ThermalPlugin { *; }
+-keep @com.getcapacitor.annotation.CapacitorPlugin class com.funapp.warm.NativeHeatPlugin { *; }
 -keep class com.funapp.warm.MainActivity { *; }
 
 # WarmBillingInterface is exposed to the WebView through @JavascriptInterface.

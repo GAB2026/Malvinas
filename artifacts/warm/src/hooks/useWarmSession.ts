@@ -7,6 +7,7 @@ import {
   type WorkerHeartbeat,
 } from '@/lib/heat/heatEngine';
 import { readDeviceTemp } from '@/lib/thermal';
+import { startNativeHeat, stopNativeHeat } from '@/lib/heat/nativeHeat';
 import type { CalibrationResult } from './useCalibration';
 
 export type { Intensity, DeviceTier } from '@/lib/heat/heatEngine';
@@ -229,6 +230,7 @@ export function useWarmSession(calibration: CalibrationResult | null): WarmSessi
   const stopWith = useCallback((reason: StopReason) => {
     clearSession();
     engineRef.current?.stop();
+    stopNativeHeat();
     runningRef.current = false;
     phaseRef.current = 'idle';
     therapStartRef.current = null;
@@ -309,7 +311,10 @@ export function useWarmSession(calibration: CalibrationResult | null): WarmSessi
     // Guard with runningRef so a rapid tap→stop before the frame fires
     // doesn't leave orphaned workers running.
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (runningRef.current) engineRef.current!.start(intensityRef.current, tier);
+      if (runningRef.current) {
+        engineRef.current!.start(intensityRef.current, tier);
+        startNativeHeat(intensityRef.current);
+      }
     }));
   }, [acquireWakeLock]);
 
@@ -318,7 +323,10 @@ export function useWarmSession(calibration: CalibrationResult | null): WarmSessi
   const setIntensity = useCallback((i: Intensity) => {
     intensityRef.current = i;
     setIntensityState(i);
-    if (runningRef.current) engineRef.current!.setIntensity(i);
+    if (runningRef.current) {
+      engineRef.current!.setIntensity(i);
+      startNativeHeat(i);
+    }
   }, []);
 
   // ── Background-kill recovery ──────────────────────────────────────────────
@@ -545,7 +553,11 @@ export function useWarmSession(calibration: CalibrationResult | null): WarmSessi
   // ── Cleanup ──────────────────────────────────────────────────────────────────
   useEffect(() => {
     const engine = engineRef.current;
-    return () => { engine?.stop(); void wakeLockRef.current?.release()?.catch(() => {}); };
+    return () => {
+      engine?.stop();
+      stopNativeHeat();
+      void wakeLockRef.current?.release()?.catch(() => {});
+    };
   }, []);
 
   // ── Derived values ────────────────────────────────────────────────────────────
