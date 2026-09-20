@@ -1147,3 +1147,17 @@ mtime_ms = 1789905132620
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/66690e9f-4c20-48c7-a079-2df103df2652/098974ce-bf5f-4ac3-8c99-f3197c9b8276"
 storage_version_token = "1789905137463672"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "iPjTHlqcZB5GCBj9PKsdh"
+uri = "file://releases/distancia-malvinas-v1.2.9-release.aab"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.9 — AAB firmada"
+description = "Paquete para Google Play con versionCode 22. Reemplaza la AAB 1.2.8 rechazada por reutilizar el código 21."
+logical_id = "363cab1f-70d3-4a11-bacc-e115afbaf4bd"
+content_hash = "sha256:d511db2a0614d77fa9bab57a8b96d32c7b4e1ed80aedf7b5d493c7142b84ac2c"
+size = 2563653
+mtime_ms = 1789905757380
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/363cab1f-70d3-4a11-bacc-e115afbaf4bd/c4c656d9-48d7-4a42-89f9-c6f05119a526"
+storage_version_token = "1789906225383204"
+content_type = "application/octet-stream"

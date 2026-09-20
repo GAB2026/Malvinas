@@ -1,4 +1,4 @@
-- [Malvinas release state](malvinas-release-state.md) — versionCode 21 para 1.2.8; incrementar versionCode ANTES de cada push que dispara build.
+- [Malvinas release state](malvinas-release-state.md) — acceso a producción concedido; nunca reutilizar un versionCode ya subido a Google Play.
 - [Warm thermal calibration](warm-thermal-calibration.md) — calibration skips to defaults instantly on web (non-native); full 60-sec run only on real Android.
 - [Warm successful baseline](warm-successful-baseline.md) — conservar la APK 3.54.23 como referencia más exitosa antes de experimentar con mayor carga térmica.
 - [usePremium lock mechanism](usePremium-lock-mechanism.md) — consumeDuration MUST use functional setState; isLocked reads React state not localStorage.

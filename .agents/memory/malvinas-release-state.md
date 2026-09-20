@@ -3,15 +3,14 @@ name: Malvinas release state
 description: Estado actual de publicación de Distancia a Las Malvinas en Play Console
 ---
 
-## Estado al 29/08/2026
+## Estado al 20/09/2026
 
-### versionCode actual en repo
-- `versionCode 21`, `versionName "1.2.8"` — base GPS de 1.2.6 con selector implícito de Instagram
+### Estado de Google Play
+El acceso a producción está concedido. Google Play ya tiene registrado el `versionCode 21`, por lo que cualquier lanzamiento posterior debe usar un código superior.
 
-### Flujo restante para producción
-1. Google aprueba → aparece link de opt-in en Play Console → Prueba cerrada → Testers
-2. Conseguir 12 testers activos durante 14 días corridos
-3. Recién entonces se habilita "Solicitar acceso a producción"
+**Why:** Play Console rechazó un nuevo intento de subir 1.2.8 porque el código 21 ya había sido utilizado en una versión anterior.
+
+**How to apply:** Antes de generar o subir cualquier AAB nueva, confirmar el mayor versionCode registrado en Play Console y usar uno estrictamente superior.
 
 ### App ID
 `ar.malvinas.distancia`
