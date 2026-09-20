@@ -1133,3 +1133,17 @@ mtime_ms = 1788821861898
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/954dd679-3c29-4035-8441-29dd3cd87c2d/87eecf1b-9143-4e46-99df-cb330b8d2269"
 storage_version_token = "1788821893982400"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "Kn6w7Mlc6LLO1TvUNY2FQ"
+uri = "file://releases/distancia-malvinas-v1.2.8-release.aab"
+type = "unspecified"
+title = "Descargar AAB — Distancia a Las Malvinas 1.2.8"
+description = "Archivo Android App Bundle firmado. Si el dispositivo lo descarga como .zip, renombrá únicamente la extensión a .aab y no lo descomprimas."
+logical_id = "66690e9f-4c20-48c7-a079-2df103df2652"
+content_hash = "sha256:49127ebab456db4e3551ffe8e7acbcad6f81b7fc6e9189f1cd10600e6abc99ce"
+size = 2563669
+mtime_ms = 1789905132620
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/66690e9f-4c20-48c7-a079-2df103df2652/098974ce-bf5f-4ac3-8c99-f3197c9b8276"
+storage_version_token = "1789905137463672"
+content_type = "application/octet-stream"
