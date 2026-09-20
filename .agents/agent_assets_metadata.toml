@@ -1096,9 +1096,15 @@ logical_id = "43380e18-27d7-4ed2-8fe8-52c89ca58b17"
 id = "pv3ZHrQyVDeq89nRoF_NF"
 uri = "file://artifacts/malvinas/android/app/build/outputs/bundle/release/distancia-malvinas-v1.2.8-release.aab"
 type = "unspecified"
-title = "Distancia a Las Malvinas 1.2.8 — AAB"
-description = "AAB firmada y verificada para Play Console. Base GPS idéntica a la 1.2.6; solo cambia el flujo de Instagram."
+title = "Distancia a Las Malvinas 1.2.8 — AAB firmada"
+description = "Paquete Android App Bundle firmado para subir a Google Play. VersionCode 21, versión 1.2.8, aplicación ar.malvinas.distancia."
 logical_id = "5f508a23-185c-4960-a5b2-57bf7841acf0"
+content_hash = "sha256:49127ebab456db4e3551ffe8e7acbcad6f81b7fc6e9189f1cd10600e6abc99ce"
+size = 2563669
+mtime_ms = 1788047780399
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/5f508a23-185c-4960-a5b2-57bf7841acf0/683fa294-dba0-4c86-aa58-3ffa5277a077"
+storage_version_token = "1789904690933874"
+content_type = "application/octet-stream"
 
 [[outputs]]
 id = "jalD5WC0PC5UKQdLSZMYB"
