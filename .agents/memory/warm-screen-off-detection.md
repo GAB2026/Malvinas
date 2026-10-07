@@ -23,6 +23,14 @@ Play Billing; they must not be mistaken for the user abandoning Warm. Normal GPU
 animation is acceptable because Warm does not resume the old WebView after a
 true exit.
 
+## Accidental touch during normal use
+
+Warmie is used with the screen side resting against the body during an active heating session. Skin contact can generate accidental touches or navigation gestures; disabling auto-rotation did not prevent the reported exits.
+
+**Why:** The user reported this as a normal-use interruption, not an intentional app exit.
+
+**How to apply:** Consider an explicit session touch-lock and system-navigation protection for this use case. Do not equate a touch-lock with permission to heat indefinitely in the background or bypass Android thermal protections.
+
 ## First-relaunch observation
 On August 19, 2026, after a background-triggered close, the first relaunch once showed a blank screen; closing and launching again rendered normally.
 
