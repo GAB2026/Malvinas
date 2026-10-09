@@ -41,6 +41,7 @@ public class MainActivity extends BridgeActivity {
     private volatile boolean sessionActive = false;
     private boolean finishPending = false;
     private BroadcastReceiver screenOffReceiver;
+    private SessionPinning sessionPinning;
 
     // ── Lifecycle ─────────────────────────────────────────────────────────────
 
@@ -49,6 +50,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ThermalPlugin.class);
         registerPlugin(NativeHeatPlugin.class);
         super.onCreate(savedInstanceState);
+        sessionPinning = new SessionPinning(this);
         setupReloadOverlay();
         setupBilling();
         setupScreenOffReceiver();
@@ -149,6 +151,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onDestroy() {
+        if (sessionPinning != null) sessionPinning.release();
         super.onDestroy();
         if (billingClient != null) billingClient.endConnection();
         if (screenOffReceiver != null) unregisterReceiver(screenOffReceiver);
@@ -357,6 +360,12 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface
         public void notifySessionState(boolean active) {
             sessionActive = active;
+            runOnUiThread(() -> sessionPinning.sessionChanged(active));
+        }
+
+        @JavascriptInterface
+        public void requestSessionPinning() {
+            runOnUiThread(() -> sessionPinning.request());
         }
 
         /**

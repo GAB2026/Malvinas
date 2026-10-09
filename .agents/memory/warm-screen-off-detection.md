@@ -31,6 +31,14 @@ Warmie is used with the screen side resting against the body during an active he
 
 **How to apply:** Consider an explicit session touch-lock and system-navigation protection for this use case. Do not equate a touch-lock with permission to heat indefinitely in the background or bypass Android thermal protections.
 
+## Session pinning decision
+
+Request Android screen pinning automatically when a session is started, not through a separate opt-in button. Wait for the system prompt before starting the heating workload. Release only pinning initiated by Warmie when the session ends; preserve manually initiated pinning.
+
+**Why:** The user requested automatic protection against navigation caused by skin contact, with automatic release after the selected session ends. Android confirmation cannot be bypassed on personal devices.
+
+**How to apply:** Pair actual system pinning with a touch-lock. If pinning is declined or unavailable, say clearly that navigation remains unprotected. The user chose to test pinning; this does not approve background or screen-off heating.
+
 ## First-relaunch observation
 On August 19, 2026, after a background-triggered close, the first relaunch once showed a blank screen; closing and launching again rendered normally.
 

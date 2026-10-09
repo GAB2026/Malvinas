@@ -6,6 +6,8 @@ import { useTranslations } from '@/lib/i18n';
 import { playCompletionChime } from '@/lib/chime';
 import AnimatedFlame from '@/components/AnimatedFlame';
 import WelcomeSheet, { useWelcomeSheet } from '@/components/WelcomeSheet';
+import SessionTouchLock from '@/components/SessionTouchLock';
+import { requestSessionPinning, type PinState } from '@/lib/heat/sessionPinning';
 import { Battery, AlertTriangle, ShieldAlert, Thermometer, Lock } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -159,6 +161,11 @@ export default function Home() {
 
   const DURATION_OPTIONS = [5, 10, 15]; // minutes
   const selectedMins = sessionDurationSecs / 60;
+  const [pinState, setPinState] = useState<PinState>('unavailable');
+  const [touchLocked, setTouchLocked] = useState(false);
+  const [requestingPin, setRequestingPin] = useState(false);
+  const requestingPinRef = useRef(false);
+  useEffect(() => { if (!running) setTouchLocked(false); }, [running]);
 
   const [toastReason, setToastReason] = useState<StopReason>(null);
   const prevStopReason = useRef<StopReason>(null);
@@ -213,7 +220,8 @@ export default function Home() {
     }
   }, [running]);
 
-  const handleFlameClick = () => {
+  const handleFlameClick = async () => {
+    if (requestingPinRef.current) return;
     if (running) {
       if (startLockRef.current) return;
       if (!pendingStop) {
@@ -237,9 +245,16 @@ export default function Home() {
       return;
     }
     // Consume the one free use for 5-min (no-op for already-consumed or premium)
+    requestingPinRef.current = true;
+    setRequestingPin(true);
+    const protection = await requestSessionPinning();
+    setPinState(protection);
+    requestingPinRef.current = false;
+    setRequestingPin(false);
     consumeDuration(selectedMins);
     triggerPulse();
     start();
+    setTouchLocked(true);
     startLockRef.current = true;
     setTimeout(() => { startLockRef.current = false; }, 2500);
   };
@@ -445,6 +460,16 @@ export default function Home() {
       </div>{/* end BOTTOM */}
 
       {/* ── Welcome sheet — shown once on first launch ── */}
+      {requestingPin && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-8 text-center text-white">
+          Confirmá la fijación en el aviso de Android. El calentamiento comenzará después.
+        </div>
+      )}
+      {running && touchLocked && (
+        <SessionTouchLock pinState={pinState}
+          remaining={phase === 'warming' ? warmingRemaining : therapeuticRemaining}
+          onUnlock={() => setTouchLocked(false)} />
+      )}
       <WelcomeSheet open={showWelcome} onDismiss={dismissWelcome} />
 
       {/* ── Low-battery warning sheet ── */}

@@ -1161,3 +1161,17 @@ mtime_ms = 1789905757380
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/363cab1f-70d3-4a11-bacc-e115afbaf4bd/c4c656d9-48d7-4a42-89f9-c6f05119a526"
 storage_version_token = "1789906225383204"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "1NJ87m_YvyK7XQE6uwtrF"
+uri = "file://releases/warm-v3.54.25-session-pinning.apk"
+type = "unspecified"
+title = "Warmie 3.54.25 — fijación automática y bloqueo táctil"
+description = "APK firmada experimental. Solicita fijación Android antes de calentar, bloquea controles contra roces y libera su fijación al finalizar la sesión."
+logical_id = "e1da4d22-7d9f-4399-b774-2e4755e372c3"
+content_hash = "sha256:b008119986651048066f2364e9345ba9a349e443b9ea8f4d84200798185b2022"
+size = 11069028
+mtime_ms = 1791504253849
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/e1da4d22-7d9f-4399-b774-2e4755e372c3/83cee39d-6ad7-46f7-9417-aebd725e39a9"
+storage_version_token = "1791504267444446"
+content_type = "application/octet-stream"

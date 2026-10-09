@@ -249,10 +249,10 @@ describe('Home — duration button lock', () => {
     expect(screen.queryByText('Premium')).not.toBeInTheDocument();
   });
 
-  it('tapping flame starts the session when button is unlocked', () => {
+  it('tapping flame starts the session when button is unlocked', async () => {
     setMockSession({ running: false, stopReason: null, sessionDurationSecs: 5 * 60 });
     render(<Home />);
-    act(() => { fireEvent.click(screen.getByTestId('animated-flame')); });
+    await act(async () => { fireEvent.click(screen.getByTestId('animated-flame')); });
     expect(baseSession.start).toHaveBeenCalled();
   });
 
