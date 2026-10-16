@@ -293,7 +293,7 @@ async function shareStoryImage(blob: Blob, distanceKm: number) {
       await navigator.share({
         files: [file],
         title: 'Las Malvinas son Argentinas',
-        text: `Estoy a ${distText} km de Monte Longdon. Las Malvinas son Argentinas.`,
+        text: `Estoy a ${distText} km de Islas Malvinas. Las Malvinas son Argentinas.`,
       });
     } catch {
       // User cancelled — no action needed
@@ -721,7 +721,7 @@ function MainScreen() {
     const distText = distanceKm >= 1000
       ? Math.round(distanceKm).toLocaleString('es-AR')
       : Math.round(distanceKm).toString();
-    const shareText = `Estoy a ${distText} km de Monte Longdon. Las Malvinas son Argentinas.`;
+    const shareText = `Estoy a ${distText} km de Islas Malvinas. Las Malvinas son Argentinas.`;
     const isInstagram = pkg === 'com.instagram.android';
     let blobToShare = storyBlob;
     let shareMimeType = 'image/png';
