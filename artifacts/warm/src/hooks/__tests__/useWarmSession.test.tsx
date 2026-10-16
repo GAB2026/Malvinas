@@ -84,9 +84,34 @@ describe('useWarmSession', () => {
   });
 
   afterEach(() => {
+    delete window.umami;
     localStorage.removeItem('warm_session_v1');
     vi.useRealTimers();
     removeWakeLockMock();
+  });
+
+  it('tracks session starts and stops only once per active session', () => {
+    const track = vi.fn();
+    window.umami = { track };
+    const { result } = renderHook(() => useWarmSession(null));
+    act(() => { result.current.start(); result.current.start(); });
+    expect(track.mock.calls.filter(([name]) => name === 'session_started')).toHaveLength(1);
+    act(() => { result.current.stop(); result.current.stop(); });
+    expect(track.mock.calls.filter(([name]) => name === 'session_ended')).toHaveLength(1);
+    expect(track).toHaveBeenCalledWith('session_ended', expect.objectContaining({ reason: 'user' }));
+  });
+
+  it('tracks warmup completion and the timer stop as separate outcomes', async () => {
+    const track = vi.fn();
+    window.umami = { track };
+    const { result } = renderHook(() => useWarmSession(null));
+    act(() => result.current.setSessionDuration(300));
+    act(() => result.current.start());
+    await act(async () => { vi.advanceTimersByTime(9 * 60 * 1000); });
+    expect(track.mock.calls.filter(([name]) => name === 'warmup_completed')).toHaveLength(1);
+    expect(track).toHaveBeenCalledWith('session_ended', expect.objectContaining({
+      reason: 'time-limit', duration_minutes: 5,
+    }));
   });
 
   // ── start / stop ──────────────────────────────────────────────────────────

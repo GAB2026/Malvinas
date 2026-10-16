@@ -8,6 +8,7 @@ import AnimatedFlame from '@/components/AnimatedFlame';
 import WelcomeSheet, { useWelcomeSheet } from '@/components/WelcomeSheet';
 import SessionTouchLock from '@/components/SessionTouchLock';
 import { requestSessionPinning, type PinState } from '@/lib/heat/sessionPinning';
+import { trackEvent } from '@/lib/analytics';
 import { Battery, AlertTriangle, ShieldAlert, Thermometer, Lock } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -268,6 +269,7 @@ export default function Home() {
       return;
     }
     setSessionDuration(mins * 60);
+    trackEvent('duration_selected', { duration_minutes: mins });
   };
 
   const handlePurchase = async () => {
@@ -468,7 +470,10 @@ export default function Home() {
       {running && touchLocked && (
         <SessionTouchLock pinState={pinState}
           remaining={phase === 'warming' ? warmingRemaining : therapeuticRemaining}
-          onUnlock={() => setTouchLocked(false)} />
+          onUnlock={() => {
+            setTouchLocked(false);
+            trackEvent('session_controls_unlocked', { duration_minutes: selectedMins });
+          }} />
       )}
       <WelcomeSheet open={showWelcome} onDismiss={dismissWelcome} />
 

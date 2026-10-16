@@ -8,6 +8,7 @@ import {
 } from '@/lib/heat/heatEngine';
 import { readDeviceTemp } from '@/lib/thermal';
 import { startNativeHeat, stopNativeHeat } from '@/lib/heat/nativeHeat';
+import { trackEvent } from '@/lib/analytics';
 import type { CalibrationResult } from './useCalibration';
 
 export type { Intensity, DeviceTier } from '@/lib/heat/heatEngine';
@@ -228,6 +229,14 @@ export function useWarmSession(calibration: CalibrationResult | null): WarmSessi
   }, []);
 
   const stopWith = useCallback((reason: StopReason) => {
+    if (runningRef.current) {
+      trackEvent('session_ended', {
+        reason: reason ?? 'unknown',
+        duration_minutes: sessionDurationSecsRef.current / 60,
+        phase: phaseRef.current,
+        intensity: intensityRef.current,
+      });
+    }
     clearSession();
     engineRef.current?.stop();
     stopNativeHeat();
@@ -299,6 +308,10 @@ export function useWarmSession(calibration: CalibrationResult | null): WarmSessi
     setPhase('warming');
     setStopReason(null);
     setRunning(true);
+    trackEvent('session_started', {
+      duration_minutes: sessionDurationSecsRef.current / 60,
+      intensity: intensityRef.current,
+    });
     saveSession({
       startedAt: now,
       sessionDurationSecs: sessionDurationSecsRef.current,
@@ -455,6 +468,10 @@ export function useWarmSession(calibration: CalibrationResult | null): WarmSessi
         // The old conditions (currentlyHot / timedOut) failed on sessions shorter
         // than 8 min when the sensor never reached 85 °C — the phase got stuck.
         if (minWarmupDone) {
+          trackEvent('warmup_completed', {
+            duration_minutes: sessionDurationSecsRef.current / 60,
+            intensity: intensityRef.current,
+          });
           therapStartRef.current = now;
           phaseRef.current = 'therapeutic';
           setPhase('therapeutic');
