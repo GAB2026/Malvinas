@@ -37,8 +37,8 @@ function blobToBase64(blob: Blob): Promise<string> {
 
 const queryClient = new QueryClient();
 
-const PUERTO_ARGENTINO_LAT = -51.6938;
-const PUERTO_ARGENTINO_LON = -57.8483;
+const MONTE_LONGDON_LAT = -51.6685797;
+const MONTE_LONGDON_LON = -57.9807795;
 
 type LocationSource = 'gps' | 'ip' | 'manual' | null;
 
@@ -293,7 +293,7 @@ async function shareStoryImage(blob: Blob, distanceKm: number) {
       await navigator.share({
         files: [file],
         title: 'Las Malvinas son Argentinas',
-        text: `Estoy a ${distText} km de Puerto Argentino. Las Malvinas son Argentinas.`,
+        text: `Estoy a ${distText} km de Monte Longdon. Las Malvinas son Argentinas.`,
       });
     } catch {
       // User cancelled — no action needed
@@ -686,7 +686,7 @@ function MainScreen() {
   }, []);
 
   const distanceKm = location
-    ? haversineDistance(location.lat, location.lon, PUERTO_ARGENTINO_LAT, PUERTO_ARGENTINO_LON)
+    ? haversineDistance(location.lat, location.lon, MONTE_LONGDON_LAT, MONTE_LONGDON_LON)
     : null;
   const formattedDistance = distanceKm !== null
     ? (distanceKm >= 1000 ? Math.round(distanceKm).toLocaleString('es-AR') : Math.round(distanceKm).toString())
@@ -721,7 +721,7 @@ function MainScreen() {
     const distText = distanceKm >= 1000
       ? Math.round(distanceKm).toLocaleString('es-AR')
       : Math.round(distanceKm).toString();
-    const shareText = `Estoy a ${distText} km de Puerto Argentino. Las Malvinas son Argentinas.`;
+    const shareText = `Estoy a ${distText} km de Monte Longdon. Las Malvinas son Argentinas.`;
     const isInstagram = pkg === 'com.instagram.android';
     let blobToShare = storyBlob;
     let shareMimeType = 'image/png';
