@@ -1175,3 +1175,17 @@ mtime_ms = 1791504253849
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/e1da4d22-7d9f-4399-b774-2e4755e372c3/83cee39d-6ad7-46f7-9417-aebd725e39a9"
 storage_version_token = "1791504267444446"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "XQsIROnwzJwQYcytCj9mv"
+uri = "file://generated-artifacts/distancia-malvinas-v1.2.10-test.apk"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.10 — APK de prueba"
+description = "APK firmada, código 23. Punto de cálculo en -51.6685797, -57.9807795; mensajes con Islas Malvinas. Sin publicar en Google Play."
+logical_id = "d0620bc0-e459-4cbc-a68f-daf3f925f955"
+content_hash = "sha256:689d31d0f95d43d8ad9c175b5996b6ef2a2761ec12d1eb43b6346eead23ed8aa"
+size = 1990680
+mtime_ms = 1792162494546
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/d0620bc0-e459-4cbc-a68f-daf3f925f955/b7c22aec-791d-4e60-93fd-c612bdae5a33"
+storage_version_token = "1792162863752897"
+content_type = "application/octet-stream"

@@ -49,6 +49,7 @@ Thumbs.db
 .local/
 
 # Android signing material
+/generated-artifacts/
 *.jks
 *.keystore
 *.pem
