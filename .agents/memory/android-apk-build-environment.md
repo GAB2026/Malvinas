@@ -14,3 +14,9 @@ Para Malvinas con AGP 9 y los plugins Capacitor 8 actuales, mantener desactivado
 **Why:** sin esas compatibilidades, los plugins fallan por una extensión Kotlin duplicada y por intentar convertir el nuevo DSL a la API antigua; además, una sincronización directa revierte silenciosamente parte de la actualización.
 
 **How to apply:** conservar estas compatibilidades mientras los plugins sigan aplicando `kotlin-android` y usando la API DSL heredada; reevaluarlas al actualizar Capacitor.
+
+No asumir que el comando `java` activo usa Java 21: en este entorno puede volver a Java 17 entre sesiones aunque haya un JDK 21 instalado en Nix.
+
+**Why:** una compilación de Capacitor nueva falló con `invalid source release: 21` mientras las compilaciones anteriores habían utilizado otro JDK.
+
+**How to apply:** comprobar `java -version` y pasar `JAVA_HOME` al JDK 21 disponible explícitamente al comando de Gradle si el Java predeterminado es anterior.

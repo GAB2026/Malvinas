@@ -1203,3 +1203,17 @@ mtime_ms = 1792165052397
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/9cae4059-5b04-4559-a42a-8c5d6f538115/35d129b7-46dd-4f4f-9aa0-ad6eb2e2b3b9"
 storage_version_token = "1792165067980381"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "qSI32lOIJ6P0xXdFnWYT6"
+uri = "file://generated-artifacts/readoc-v1.0.0-test.apk"
+type = "unspecified"
+title = "ReaDoc 1.0.0 — APK de prueba"
+description = "Android 7 o superior. Lector local de Word DOCX, Excel XLSX y PDF, con zoom y recientes opcionales. Compilación de prueba firmada, no destinada aún a Google Play."
+logical_id = "5926544b-fbab-4304-9049-64afa213c22f"
+content_hash = "sha256:881e826f8deb1210deeacd2e20e7f5fddb6eba2d2b917feb52973e2ac8d8747f"
+size = 7413918
+mtime_ms = 1792534496566
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/5926544b-fbab-4304-9049-64afa213c22f/9646544f-eda2-485f-b4fb-b397089a2c72"
+storage_version_token = "1792534513420335"
+content_type = "application/octet-stream"

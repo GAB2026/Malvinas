@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/readoc/"
+title = "ReaDoc"
+description = "Lector local y sin conexión para Android: documentos Word DOCX, hojas Excel XLSX y PDF. Sin cuentas, sin subida de archivos."
+version = "1.0.0"
+id = "artifacts/readoc"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/readoc/" ]
+localPort = 21262
+
+[services.development]
+run = "pnpm --filter @workspace/readoc run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/readoc", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/readoc/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21262"
+BASE_PATH = "/readoc/"

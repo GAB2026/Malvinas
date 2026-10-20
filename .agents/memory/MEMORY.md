@@ -10,3 +10,4 @@
 - [Android APK builds](android-apk-build-environment.md) — SDK temporal con build-tools 35/36; Malvinas usa compatibilidad AGP 9 para plugins Capacitor.
 - [Malvinas upload key](malvinas-upload-key.md) — usar la nueva clave de carga generada para Play; no regenerarla después de solicitar el reset.
 - [Malvinas APK comparison](malvinas-apk-comparison.md) — comparar binarios reales antes de atribuir cambios al código; el permiso Android puede alterar el flujo con bundles idénticos.
+- [ReaDoc scope](readoc-scope.md) — lector Android independiente; el usuario eligió DOCX, XLSX y PDF, no los formatos antiguos DOC/XLS.
