@@ -8,3 +8,9 @@ La adaptación de Distancia a Las Malvinas para iPhone debe ser una app para pub
 **Why:** El usuario eligió explícitamente “Como app para publicar en App Store” al consultar cómo distribuirla.
 
 **How to apply:** Continuar hacia compilación iOS, firma, TestFlight y revisión de Apple. No presentar una web instalada desde Safari como cumplimiento de este pedido ni confundir un proyecto Xcode preparado con una app compilada o aprobada.
+
+La edición iOS debe tener una denominación y numeración de versión diferenciadas de Android.
+
+**Why:** El usuario pidió cambiar el número de versión y la denominación para que no se confunda con la de Android.
+
+**How to apply:** Mantener la identificación y la secuencia de versiones de iPhone separadas; no renombrar ni renumerar Android al preparar una edición iOS.

@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 <string>es</string>
 	<key>CFBundleDisplayName</key>
-        <string>Distancia a Las Malvinas</string>
+<string>Distancia Malvinas iOS</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

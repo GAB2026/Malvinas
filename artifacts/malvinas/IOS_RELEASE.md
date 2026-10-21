@@ -1,10 +1,13 @@
-# Distancia a Las Malvinas para iPhone
+# Distancia Malvinas iOS
 
 ## Estado
 
 Proyecto Capacitor para iOS 15 o superior, destinado a iPhone.
-Versión 1.2.10, compilación iOS 1, identificador `ar.malvinas.distancia`.
-Android conserva su versión y código de versión independientes.
+Nombre para iPhone y App Store: **Distancia Malvinas iOS**.
+Versión iOS **1.0.0**, compilación **1**, identificador `ar.malvinas.distancia`.
+Está basada en las funciones de Android 1.2.10, pero su numeración es independiente.
+Android conserva el nombre **Distancia a Las Malvinas**, la versión **1.2.10**
+y el código de versión **23**.
 
 La preparación del proyecto, el bundle web y las comprobaciones estáticas
 se pueden realizar aquí. **Todavía no hay un IPA firmado ni una compilación
@@ -64,7 +67,8 @@ En el target App, sección Signing & Capabilities:
 ## App Store Connect y TestFlight
 
 Hace falta una membresía Apple Developer habilitada para distribuir.
-Crear el registro en App Store Connect con el identificador y nombre elegidos.
+Crear el registro en App Store Connect con el identificador indicado y el nombre
+**Distancia Malvinas iOS** (sujeto a disponibilidad del nombre en Apple).
 En Xcode: Product > Archive > Distribute App > App Store Connect.
 Probar primero mediante TestFlight y luego enviar a revisión.
 La revisión de Apple es independiente de Google Play; no garantiza aprobación.
