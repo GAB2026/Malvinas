@@ -1217,3 +1217,17 @@ mtime_ms = 1792534496566
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/5926544b-fbab-4304-9049-64afa213c22f/9646544f-eda2-485f-b4fb-b397089a2c72"
 storage_version_token = "1792534513420335"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "IWKUaJGB1z-pNyQk2WufM"
+uri = "file://generated-artifacts/readoc-v1.0.1-open-with.apk"
+type = "unspecified"
+title = "ReaDoc 1.0.1 — Abrir desde otras apps"
+description = "APK de prueba actualizable sobre 1.0.0, con la misma firma. Registra ReaDoc para abrir y recibir PDF, DOCX y XLSX desde otras apps. Sin permisos de Internet ni acceso general al almacenamiento."
+logical_id = "3c9145bb-05fc-4d49-a0d4-ae68af13574e"
+content_hash = "sha256:7b82f8973b15061f96b63463f3e5bb5905433034326d84a8f6127e87c56ef478"
+size = 7424846
+mtime_ms = 1792592526981
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/3c9145bb-05fc-4d49-a0d4-ae68af13574e/a5ae8dea-3357-40df-8bea-e896384f7d08"
+storage_version_token = "1792592559400376"
+content_type = "application/octet-stream"

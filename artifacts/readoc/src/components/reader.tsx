@@ -6,7 +6,7 @@ const Pdf = lazy(() => import('./viewers/pdf-view'));
 const Docx = lazy(() => import('./viewers/docx-view'));
 const Xlsx = lazy(() => import('./viewers/xlsx-view'));
 
-export interface OpenDoc { name: string; kind: Kind; data: ArrayBuffer; notice?: string }
+export interface OpenDoc { id?: string; name: string; kind: Kind; data: ArrayBuffer; notice?: string }
 
 export function ErrorState({ error, onBack }: { error: ReaError; onBack: () => void }) {
   const title = { corrupt: 'Archivo dañado', password: 'Archivo protegido', unsupported: 'Formato no compatible', toolarge: 'Archivo demasiado grande', generic: 'Algo salió mal' }[error.kind];

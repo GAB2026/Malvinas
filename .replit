@@ -22,3 +22,19 @@ timeoutMs = 20000
 [nix]
 channel = "stable-25_05"
 packages = ["jdk17", "android-tools", "jdk21"]
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[[ports]]
+localPort = 8081
+externalPort = 8081
+
+[[ports]]
+localPort = 25218
+externalPort = 3000
+
+[[ports]]
+localPort = 26085
+externalPort = 80
