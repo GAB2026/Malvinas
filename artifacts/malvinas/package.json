@@ -12,14 +12,17 @@
     "gen-icons": "node scripts/gen-icons.mjs",
     "cap:sync": "npx cap sync android && node scripts/patch-capacitor-agp.mjs",
     "cap:open": "npx cap open android",
+    "ios:sync": "cap sync ios",
+    "ios:open": "cap open ios",
     "cap:run": "npx cap run android",
     "android:icons": "node scripts/gen-android-icons.mjs",
     "android:apk": "cd android && ./gradlew assembleDebug && cd .."
   },
   "devDependencies": {
-    "@capacitor/android": "^8.4.2",
-    "@capacitor/cli": "^8.4.2",
-    "@capacitor/core": "^8.4.2",
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/cli": "^8.5.3",
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/ios": "^8.5.3",
     "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-accordion": "^1.2.4",
     "@radix-ui/react-alert-dialog": "^1.1.7",
@@ -92,6 +95,7 @@
   },
   "dependencies": {
     "@capacitor/filesystem": "^8.1.2",
+    "@capacitor/geolocation": "^8.2.4",
     "@capacitor/share": "^8.0.1"
   }
 }

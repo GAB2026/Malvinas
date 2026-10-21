@@ -1,0 +1,86 @@
+# Distancia a Las Malvinas para iPhone
+
+## Estado
+
+Proyecto Capacitor para iOS 15 o superior, destinado a iPhone.
+Versión 1.2.10, compilación iOS 1, identificador `ar.malvinas.distancia`.
+Android conserva su versión y código de versión independientes.
+
+La preparación del proyecto, el bundle web y las comprobaciones estáticas
+se pueden realizar aquí. **Todavía no hay un IPA firmado ni una compilación
+validada por Xcode.** No se debe afirmar que está aprobado para App Store.
+
+## Funciones conservadas
+
+- Destino Monte Longdon: -51.6685797, -57.9807795.
+- Los mensajes siguen diciendo “Islas Malvinas”.
+- Ubicación GPS en primer plano; si falla, ubicación aproximada por IP y
+  formulario manual. Sin ubicación en segundo plano.
+- Imagen de historia 9:16 y exportación para Feed 4:5 sin recortar la historia.
+- iOS usa su panel de compartir; no los identificadores de paquetes Android.
+  La presencia y las opciones de WhatsApp, Instagram y TikTok dependen de sus
+  extensiones instaladas. No se garantiza publicación directa en una red social.
+- No se requieren permisos de Fotos: se comparte un archivo temporal local.
+  El archivo se elimina al cerrar el panel.
+
+## Preparación en una Mac
+
+Requisitos: macOS, Xcode 26 o superior, Node compatible con Capacitor 8 y pnpm.
+Conservar la estructura del monorepo al transferirlo; no copiar solamente la
+carpeta ios: Swift Package Manager referencia dependencias de node_modules.
+
+Desde la raíz del repositorio:
+
+```sh
+pnpm install --frozen-lockfile
+PORT=26085 pnpm --filter @workspace/malvinas run build:cap
+pnpm --filter @workspace/malvinas run ios:sync
+pnpm --filter @workspace/malvinas run ios:open
+```
+
+Se abre `ios/App/App.xcodeproj`; el proyecto usa Swift Package Manager,
+no necesita CocoaPods. Dejar que Xcode resuelva las dependencias.
+
+En el target App, sección Signing & Capabilities:
+
+1. Elegir el equipo de Apple Developer del propietario.
+2. Habilitar la firma automática.
+3. Confirmar que el equipo puede registrar `ar.malvinas.distancia`.
+   Si no está disponible, detener el envío y elegir un identificador exclusivo
+   para iOS con el propietario. No cambiar el applicationId de Android.
+4. Conectar un iPhone, elegirlo como destino y ejecutar.
+
+## Prueba obligatoria antes de distribuir
+
+- Primer inicio: conceder GPS, comprobar la distancia y generar una imagen.
+- Denegar GPS: comprobar IP o ingreso manual sin cierre de la aplicación.
+- Probar con Localización global desactivada y sin conexión.
+- Reabrir desde segundo plano y comprobar botones/estado.
+- Compartir historia 9:16 e imagen Feed 4:5 con cada app instalada.
+- Cancelar el panel, volver a compartir y verificar que no haya errores.
+- Revisar notch, Dynamic Island e indicador de inicio en un iPhone pequeño.
+- Comprobar “Islas Malvinas” en pantalla y en la imagen compartida.
+
+## App Store Connect y TestFlight
+
+Hace falta una membresía Apple Developer habilitada para distribuir.
+Crear el registro en App Store Connect con el identificador y nombre elegidos.
+En Xcode: Product > Archive > Distribute App > App Store Connect.
+Probar primero mediante TestFlight y luego enviar a revisión.
+La revisión de Apple es independiente de Google Play; no garantiza aprobación.
+
+Antes del envío se deben completar:
+
+- Política de privacidad pública y accesible, revisada para iOS.
+  **No reutilizar sin revisar `public/privacy.html`: actualmente contiene
+  afirmaciones que no reflejan los servicios usados por el código.**
+- Explicar la consulta a ipapi.co (IP), a Nominatim (coordenadas o ciudad para
+  geocodificación) y a Google Fonts, además de los archivos locales.
+- Confirmar un correo real de soporte y las URL públicas del propietario.
+- Completar App Privacy con las prácticas reales, incluidas las de terceros.
+  El manifiesto de APIs requerido no sustituye esas declaraciones.
+- Capturas reales de iPhone, descripción, categoría, clasificación de edad,
+  derechos de las imágenes y notas para el revisor.
+- Verificar requisitos vigentes de SDK y privacidad en App Store Connect.
+
+No hay certificados, claves privadas ni un equipo Apple inventado en el proyecto.

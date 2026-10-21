@@ -10,6 +10,7 @@ import { MapPin, RefreshCw, Share2, Navigation, Wifi, Edit3, Search, X } from 'l
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { Geolocation } from '@capacitor/geolocation';
 
 interface ShareDirectPlugin {
   share(options: { pkg: string; base64: string; mimeType: string; text: string }): Promise<void>;
@@ -66,6 +67,12 @@ function formatDegrees(value: number, posLabel: string, negLabel: string): strin
 
 /** Try GPS geolocation. Resolves with coordinates or rejects on failure. */
 async function fetchByGPS(): Promise<{ lat: number; lon: number }> {
+  if (Capacitor.getPlatform() === 'ios') {
+    const pos = await Geolocation.getCurrentPosition({
+      enableHighAccuracy: true, timeout: 15000, maximumAge: 0,
+    });
+    return { lat: pos.coords.latitude, lon: pos.coords.longitude };
+  }
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
       reject(new Error('no-geolocation'));
@@ -78,7 +85,7 @@ async function fetchByGPS(): Promise<{ lat: number; lon: number }> {
         // Location switch. In that case the user asked not to grant GPS and
         // the app should continue with the approximate IP location instead
         // of opening Android Settings.
-        if (Capacitor.isNativePlatform() && err.code !== 1) {
+        if (Capacitor.getPlatform() === 'android' && err.code !== 1) {
           try {
             const { enabled } = await LocationSettings.isLocationEnabled();
             if (!enabled) {
@@ -548,6 +555,9 @@ function MainScreen() {
   const [backgroundImg, setBackgroundImage] = useState<HTMLImageElement | null>(null);
   const [generatingStory, setGeneratingStory] = useState(false);
   const [storyBlob, setStoryBlob] = useState<Blob | null>(null);
+  const [sharingIOS, setSharingIOS] = useState(false);
+  const [shareError, setShareError] = useState('');
+  const isIOS = Capacitor.getPlatform() === 'ios';
   const [storyPreviewUrl, setStoryPreviewUrl] = useState<string | null>(null);
   const retryAfterSettingsRef = useRef(false);
   const fetchLocationRef = useRef<() => void>(() => {});
@@ -581,7 +591,7 @@ function MainScreen() {
       });
       return;
     } catch (error) {
-      if (Capacitor.isNativePlatform()) {
+      if (Capacitor.getPlatform() === 'android') {
         const isDisabled = error instanceof Error && error.message === 'location-disabled';
         if (isDisabled) {
           // Android's permission dialog grants access but cannot enable the
@@ -665,7 +675,7 @@ function MainScreen() {
   // flow automatically, without requiring a second in-app dialog or button.
   fetchLocationRef.current = fetchLocation;
   useEffect(() => {
-    if (!Capacitor.isNativePlatform()) return;
+    if (Capacitor.getPlatform() !== 'android') return;
 
     const retryWhenVisible = () => {
       if (
@@ -714,6 +724,38 @@ function MainScreen() {
     if (storyPreviewUrl) URL.revokeObjectURL(storyPreviewUrl);
     setStoryPreviewUrl(null);
     setStoryBlob(null);
+    setShareError('');
+  };
+
+  // iOS chooses the destination in its own share sheet, not by Android package ID.
+  const onShareIOS = async (feed: boolean) => {
+    if (!storyBlob || distanceKm === null || sharingIOS) return;
+    setSharingIOS(true);
+    setShareError('');
+    let path: string | undefined;
+    try {
+      const blob = feed ? await prepareInstagramFeedImage(storyBlob) : storyBlob;
+      path = `malvinas-${Date.now()}.${feed ? 'jpg' : 'png'}`;
+      const { uri } = await Filesystem.writeFile({
+        path, data: await blobToBase64(blob), directory: Directory.Cache,
+      });
+      const distance = Math.round(distanceKm).toLocaleString('es-AR');
+      await Share.share({
+        title: 'Las Malvinas son Argentinas',
+        text: `Estoy a ${distance} km de Islas Malvinas. Las Malvinas son Argentinas.`,
+        files: [uri],
+        dialogTitle: 'Compartir imagen',
+      });
+    } catch (error) {
+      const message = String((error as Error)?.message || error);
+      if (!/cancel|dismiss/i.test(message)) {
+        setShareError('No se pudo compartir la imagen. Volvé a intentarlo.');
+        console.error('Error al compartir en iPhone:', error);
+      }
+    } finally {
+      if (path) await Filesystem.deleteFile({ path, directory: Directory.Cache }).catch(() => {});
+      setSharingIOS(false);
+    }
   };
 
   const onShareToApp = async (pkg: string) => {
@@ -768,7 +810,7 @@ function MainScreen() {
   };
 
   return (
-    <div className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden font-sans bg-[#0D1B2A]">
+    <div className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden font-sans bg-[#0D1B2A]" style={isIOS ? { paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' } : undefined}>
       {/* Background Layer */}
       {backgroundUrl ? (
         <img src={backgroundUrl} alt="Fondo" className="absolute inset-0 w-full h-full object-cover z-0" />
@@ -879,7 +921,7 @@ function MainScreen() {
 
       {/* Story Preview Modal */}
       {storyPreviewUrl && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/92 backdrop-blur-sm animate-in fade-in duration-300 p-6">
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/92 backdrop-blur-sm animate-in fade-in duration-300 p-6 overflow-auto" style={isIOS ? { paddingTop: 'max(24px, env(safe-area-inset-top))', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' } : undefined}>
           <div className="relative flex flex-col items-center gap-5 w-full max-w-xs">
 
             {/* Close */}
@@ -899,7 +941,18 @@ function MainScreen() {
               style={{ aspectRatio: '9/16', objectFit: 'cover' }}
             />
 
-            {/* Buttons row — 3 app icons */}
+            {isIOS ? (
+              <div className="w-full flex flex-col gap-3">
+                <button disabled={sharingIOS} onClick={() => onShareIOS(false)} className="min-h-12 rounded-xl bg-[#74ACDF] text-[#0D1B2A] font-bold px-4 disabled:opacity-50">
+                  {sharingIOS ? 'Preparando…' : 'Compartir historia'}
+                </button>
+                <button disabled={sharingIOS} onClick={() => onShareIOS(true)} className="min-h-12 rounded-xl border border-white/40 text-white font-semibold px-4 disabled:opacity-50">
+                  Compartir para Feed (4:5)
+                </button>
+                <p className="text-white/70 text-xs text-center">Elegí WhatsApp, Instagram u otra app en el menú de iPhone. Las opciones dependen de las apps instaladas.</p>
+                {shareError && <p role="alert" className="text-white text-sm text-center">{shareError}</p>}
+              </div>
+            ) : (
             <div className="w-full flex gap-4 justify-center">
               {/* WhatsApp */}
               <button
@@ -937,6 +990,7 @@ function MainScreen() {
                 <span className="text-white/80 text-xs font-semibold">TikTok</span>
               </button>
             </div>
+            )}
           </div>
         </div>
       )}
