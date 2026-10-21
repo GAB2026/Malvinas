@@ -39,7 +39,7 @@ export default function DocxView({ data, zoom, onError }: { data: ArrayBuffer; z
   return (
     <div className="overflow-auto h-full bg-secondary/60 px-2" data-testid="view-docx">
       {loading && <Skeleton label="Preparando documento…" />}
-      <div className="docx-host min-w-max mx-auto" ref={host} style={{ zoom }} />
+      <div className="docx-host min-w-max mx-auto" data-print-content={loading ? undefined : ''} ref={host} style={{ zoom }} />
     </div>
   );
 }

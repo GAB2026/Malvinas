@@ -82,14 +82,15 @@ export default function XlsxView({ data, zoom, onError }: { data: ArrayBuffer; z
     <div className="flex flex-col h-full" data-testid="view-xlsx">
       <div className="px-3 py-2 text-xs bg-accent text-accent-foreground" data-testid="text-xlsx-note">
         Se muestran los valores guardados; las fórmulas y macros no se ejecutan.
+        {' Al imprimir se usa únicamente la hoja seleccionada.'}
         {sh.cut && ` Vista limitada: ${sh.rows.length} de ${sh.totalRows} filas, ${Math.min(sh.totalCols, LIMITS.xlsxCols)} de ${sh.totalCols} columnas.`}
         {skipped > 0 && ` ${skipped} hojas omitidas (máx. ${LIMITS.xlsxSheets}).`}
       </div>
       <div className="flex-1 overflow-auto bg-card">
         {sh.rows.length === 0 ? (
-          <p className="p-8 text-center text-muted-foreground">Esta hoja está vacía.</p>
+          <p data-print-content className="p-8 text-center text-muted-foreground">Esta hoja está vacía.</p>
         ) : (
-          <table className="border-collapse text-sm" style={{ zoom }}>
+          <table data-print-content className="border-collapse text-sm" style={{ zoom }}>
             <thead>
               <tr>
                 <th className="sticky top-0 left-0 z-20 bg-muted w-10 border" />

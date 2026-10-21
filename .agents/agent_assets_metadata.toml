@@ -1231,3 +1231,17 @@ mtime_ms = 1792592526981
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/3c9145bb-05fc-4d49-a0d4-ae68af13574e/a5ae8dea-3357-40df-8bea-e896384f7d08"
 storage_version_token = "1792592559400376"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "mxbM4nhLU2VlGCxAlM4AU"
+uri = "file://generated-artifacts/readoc-v1.0.2-print.apk"
+type = "unspecified"
+title = "ReaDoc 1.0.2 — APK con impresión"
+description = "Instalá sobre la versión anterior. Agrega Imprimir para PDF, Word DOCX y la hoja seleccionada de Excel XLSX. Conserva la apertura desde WhatsApp y Gmail."
+logical_id = "57b2815f-bdf8-4aa0-9b0d-1ca6e9b89808"
+content_hash = "sha256:2926dc41ca46e6ceb64fb2862a68f42a4908a13959ff45cbbf2951c36e6a47be"
+size = 7432194
+mtime_ms = 1792599334810
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/57b2815f-bdf8-4aa0-9b0d-1ca6e9b89808/2acbbdbf-64ab-4f07-9bfc-3f37e7d4eb94"
+storage_version_token = "1792599355042108"
+content_type = "application/octet-stream"
