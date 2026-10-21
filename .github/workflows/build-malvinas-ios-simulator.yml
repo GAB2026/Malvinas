@@ -1,0 +1,124 @@
+name: Malvinas iOS - Simulador sin firma
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, ios-simulator-ci]
+    paths:
+      - artifacts/malvinas/**
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .github/workflows/build-malvinas-ios-simulator.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - artifacts/malvinas/**
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .github/workflows/build-malvinas-ios-simulator.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: malvinas-ios-simulator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    name: iOS Simulator - Xcode 26.2
+    runs-on: macos-15
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+      OUTPUT: ${{ github.workspace }}/generated-artifacts/malvinas-ios-simulator
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Preparar pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.26.1
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Comprobar Xcode y SDK de simulador
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+          mkdir -p "$OUTPUT"
+
+      - name: Instalar dependencias sin modificar el lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: Comprobar TypeScript
+        run: pnpm --filter @workspace/malvinas run typecheck
+
+      - name: Compilar los archivos web
+        env:
+          PORT: '26085'
+        run: pnpm --filter @workspace/malvinas run build:cap
+
+      - name: Sincronizar iOS y dependencias Swift
+        run: pnpm --filter @workspace/malvinas run ios:sync
+
+      - name: Compilar exclusivamente para simulador, sin firma
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project artifacts/malvinas/ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/malvinas-ios-derived" \
+            -resultBundlePath "$OUTPUT/Build.xcresult" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            'CODE_SIGN_IDENTITY=' \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=YES \
+            build 2>&1 | tee "$OUTPUT/xcodebuild.log"
+
+      - name: Verificar identidad y empaquetar la app de simulador
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/malvinas-ios-derived/Build/Products/Debug-iphonesimulator/App.app"
+          test -d "$APP"
+          PLIST="$APP/Info.plist"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$PLIST")" = 'Distancia Malvinas iOS'
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")" = '1.0.0'
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms:0' "$PLIST")" = 'iPhoneSimulator'
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "$OUTPUT/malvinas-ios-v1.0.0-build1-simulator-arm64.zip"
+          cat > "$OUTPUT/LEEME.txt" <<'EOF'
+          Distancia Malvinas iOS 1.0.0 (1)
+          Compilación sin firma para el simulador iOS de una Mac Apple Silicon.
+          NO es una APK, un IPA para iPhone ni una versión para App Store.
+          Para ejecutarla: descomprimir y arrastrar App.app a un simulador iPhone
+          abierto en Xcode, o usar: xcrun simctl install booted /ruta/App.app
+          Identificador de la app: ar.malvinas.distancia
+          Esta compilación comprueba que el proyecto compila; no valida GPS ni
+          compartir en un iPhone físico.
+          EOF
+          {
+            echo '## Distancia Malvinas iOS 1.0.0 (1)'
+            echo 'Compilación de simulador ARM64 terminada sin certificados.'
+            echo 'Descargá el artefacto malvinas-ios-1.0.0-simulator-arm64.'
+            echo '**No se puede instalar en un iPhone ni subir a App Store.**'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar app de simulador y diagnóstico
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: malvinas-ios-1.0.0-simulator-arm64
+          path: generated-artifacts/malvinas-ios-simulator/
+          if-no-files-found: warn
+          retention-days: 14

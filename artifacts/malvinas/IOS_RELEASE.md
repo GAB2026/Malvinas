@@ -32,6 +32,28 @@ Requisitos: macOS, Xcode 26 o superior, Node compatible con Capacitor 8 y pnpm.
 Conservar la estructura del monorepo al transferirlo; no copiar solamente la
 carpeta ios: Swift Package Manager referencia dependencias de node_modules.
 
+## Compilación de simulador en GitHub
+
+El workflow **Malvinas iOS - Simulador sin firma** usa un servidor macOS con
+Xcode 26.2, Node 22 y pnpm 10.26.1. No usa certificados, perfiles, secretos de
+Apple ni publica releases. No ejecuta el workflow de Android.
+
+En GitHub, abrir **Actions**, elegir ese workflow y consultar su ejecución.
+Cuando esté en la rama predeterminada también se puede iniciar con
+**Run workflow**. Se ejecuta automáticamente en la rama `ios-simulator-ci`
+y ante cambios relevantes en main o pull requests.
+
+Si termina correctamente, descargar el artefacto
+`malvinas-ios-1.0.0-simulator-arm64`. Contiene la app comprimida para un
+simulador en Mac Apple Silicon, las instrucciones y el log de Xcode.
+Los resultados se conservan 14 días. Si falla, revisar el log del paso y el
+diagnóstico descargable; la existencia de un artefacto no implica éxito.
+
+**No es un IPA para instalar en un iPhone, no está firmado y no se envía a
+TestFlight ni App Store.** Tampoco ejecuta pruebas de GPS o de compartir.
+
+## Compilar localmente con Xcode
+
 Desde la raíz del repositorio:
 
 ```sh
