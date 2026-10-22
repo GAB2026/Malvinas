@@ -1301,3 +1301,17 @@ mtime_ms = 1792707575594
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/ce3b6339-58a3-44cd-acb5-9f49ec3aa74f/0948c604-2865-434d-8659-c68d6d31135f"
 storage_version_token = "1792707582207712"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "FqtVqfM6cA_mfoAB4wwZL"
+uri = "file://generated-artifacts/warmie-aviso-inicial-propuesta.png"
+type = "image"
+title = "Warmie — propuesta del aviso inicial"
+description = "Vista previa con los dos primeros párrafos intactos y los nuevos textos sobre fijación, batería y funda protectora. La app todavía no fue modificada."
+logical_id = "a061ae41-901a-4734-86da-fdedfe46ae91"
+content_hash = "sha256:aca0498301ea4aa805d5d78fb4dc1e8e1da78ebc00d0c38fe31437f2761ade50"
+size = 140205
+mtime_ms = 1792710250729
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/a061ae41-901a-4734-86da-fdedfe46ae91/76074e2d-8a07-4d48-bc38-f1cee6b5f722"
+storage_version_token = "1792710269966883"
+content_type = "image/png"
