@@ -1343,3 +1343,17 @@ mtime_ms = 1792710845349
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/a1469e90-876c-44b6-9386-daf2f263cf76/f39ee104-a4b1-4406-b9a4-c2c5a2625e0f"
 storage_version_token = "1792710854592295"
 content_type = "image/png"
+
+[[outputs]]
+id = "9-ES89M74DHP-Ts1AbZWe"
+uri = "file://generated-artifacts/warmie-aviso-inicial-adquirirla.png"
+type = "image"
+title = "Warmie — aviso inicial actualizado"
+description = "Vista previa con «antes de adquirirla» al final del segundo párrafo. La app aún no fue modificada."
+logical_id = "ac34013f-8375-4166-86b4-8dfceda346d5"
+content_hash = "sha256:e649779e4443cbb7d7783cd95516392e0a75bf74a80e7df77ffae6c4e95b821e"
+size = 140721
+mtime_ms = 1792710984937
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/ac34013f-8375-4166-86b4-8dfceda346d5/c83d9449-f8ae-4bfb-bf9f-c70aef5f586f"
+storage_version_token = "1792710993307134"
+content_type = "image/png"
