@@ -1315,3 +1315,17 @@ mtime_ms = 1792710250729
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/a061ae41-901a-4734-86da-fdedfe46ae91/76074e2d-8a07-4d48-bc38-f1cee6b5f722"
 storage_version_token = "1792710269966883"
 content_type = "image/png"
+
+[[outputs]]
+id = "jOwIur8mqUr-EiusKy-4I"
+uri = "file://generated-artifacts/warmie-aviso-inicial-parrafo-3.png"
+type = "image"
+title = "Warmie — aviso inicial, tercer párrafo actualizado"
+description = "Vista previa del texto sobre anclaje y finalización de la sesión; la aplicación aún no fue modificada."
+logical_id = "a1157dbb-a8bb-4d0d-86a7-98fdd50dfa0d"
+content_hash = "sha256:8347608d72dd3cd691e9281968986c199fd84229aad16d5fb409173edb446f24"
+size = 138065
+mtime_ms = 1792710763653
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/a1157dbb-a8bb-4d0d-86a7-98fdd50dfa0d/bc7b4023-a358-496b-851c-f1366ca9f6e0"
+storage_version_token = "1792710768760497"
+content_type = "image/png"
