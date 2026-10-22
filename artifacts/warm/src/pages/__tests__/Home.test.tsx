@@ -256,6 +256,36 @@ describe('Home — duration button lock', () => {
     expect(baseSession.start).toHaveBeenCalled();
   });
 
+  it('keeps the main controls visible with an unpin reminder and no touch-lock overlay', () => {
+    setMockSession({ running: true, phase: 'therapeutic', therapeuticRemaining: 240 });
+    render(<Home />);
+    expect(screen.getByRole('heading', { name: 'Cerrar Warmie' })).toBeInTheDocument();
+    expect(screen.getByAltText('Botones Aplicaciones recientes y Atrás señalados al mismo tiempo')).toBeInTheDocument();
+    expect(screen.queryByText('Mantener 3 segundos para desbloquear')).not.toBeInTheDocument();
+    expect(screen.getByTestId('animated-flame')).toBeEnabled();
+    expect(screen.getByText(/Warmie no está fijada/)).toBeInTheDocument();
+    expect(screen.getByText('5').closest('button')).toBeDisabled();
+  });
+
+  it('requires two flame taps within two seconds to stop an active session', () => {
+    setMockSession({ running: true, phase: 'therapeutic' });
+    render(<Home />);
+    fireEvent.click(screen.getByTestId('animated-flame'));
+    expect(baseSession.stop).not.toHaveBeenCalled();
+    expect(screen.getByText('¿Terminar? Tocá de nuevo')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('animated-flame'));
+    expect(baseSession.stop).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not stop if the second flame tap arrives after the confirmation window', () => {
+    setMockSession({ running: true, phase: 'therapeutic' });
+    render(<Home />);
+    fireEvent.click(screen.getByTestId('animated-flame'));
+    act(() => { vi.advanceTimersByTime(2100); });
+    fireEvent.click(screen.getByTestId('animated-flame'));
+    expect(baseSession.stop).not.toHaveBeenCalled();
+  });
+
   it('tapping flame does NOT start when button is locked', () => {
     _usedDurations.add(15);
     setMockSession({ running: false, stopReason: null, sessionDurationSecs: 15 * 60 });

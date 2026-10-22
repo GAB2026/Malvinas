@@ -37,7 +37,7 @@ Request Android screen pinning automatically when a session is started, not thro
 
 **Why:** The user requested automatic protection against navigation caused by skin contact, with automatic release after the selected session ends. Android confirmation cannot be bypassed on personal devices.
 
-**How to apply:** Pair actual system pinning with a touch-lock. If pinning is declined or unavailable, say clearly that navigation remains unprotected. The user chose to test pinning; this does not approve background or screen-off heating.
+**How to apply:** If pinning is declined or unavailable, say clearly that navigation remains unprotected. The user chose to test pinning; this does not approve background or screen-off heating. Follow the updated main-screen interaction decision below rather than restoring the touch-lock overlay.
 
 ## Confirmed pinning on a physical phone
 
@@ -46,6 +46,14 @@ The user confirmed that automatic pinning prevented accidental entry into Androi
 **Why:** This was confirmed in a physical-device test; the same test reported that the app's three-second touch-unlock button did not work.
 
 **How to apply:** Preserve the successful system-navigation protection. Treat the touch-lock as a separate, unresolved interaction; do not claim it was validated or that Android's own pinning dialog can be customized.
+
+## Main-screen interaction decision
+
+Keep automatic Android pinning, but remove the floating touch-lock for the user's next physical-device trial. Keep the main screen accessible with the existing two-tap flame stop, and show the supplied three-button unpin illustration under “Cerrar Warmie”.
+
+**Why:** After confirming pinning works, the user explicitly chose to evaluate whether two-tap stopping provides enough protection without the additional floating card. This is a trial, not proof that accidental double taps are impossible.
+
+**How to apply:** Preserve the heating implementation and automatic end-of-session unpinning. Do not reintroduce a three-second unlock or claim skin contact cannot stop a session; distinguish three-button instructions from gesture navigation.
 
 ## First-relaunch observation
 On August 19, 2026, after a background-triggered close, the first relaunch once showed a blank screen; closing and launching again rendered normally.

@@ -6,7 +6,7 @@ import { useTranslations } from '@/lib/i18n';
 import { playCompletionChime } from '@/lib/chime';
 import AnimatedFlame from '@/components/AnimatedFlame';
 import WelcomeSheet, { useWelcomeSheet } from '@/components/WelcomeSheet';
-import SessionTouchLock from '@/components/SessionTouchLock';
+import CloseWarmieHint from '@/components/CloseWarmieHint';
 import { requestSessionPinning, type PinState } from '@/lib/heat/sessionPinning';
 import { trackEvent } from '@/lib/analytics';
 import { Battery, AlertTriangle, ShieldAlert, Thermometer, Lock } from 'lucide-react';
@@ -163,10 +163,8 @@ export default function Home() {
   const DURATION_OPTIONS = [5, 10, 15]; // minutes
   const selectedMins = sessionDurationSecs / 60;
   const [pinState, setPinState] = useState<PinState>('unavailable');
-  const [touchLocked, setTouchLocked] = useState(false);
   const [requestingPin, setRequestingPin] = useState(false);
   const requestingPinRef = useRef(false);
-  useEffect(() => { if (!running) setTouchLocked(false); }, [running]);
 
   const [toastReason, setToastReason] = useState<StopReason>(null);
   const prevStopReason = useRef<StopReason>(null);
@@ -255,7 +253,6 @@ export default function Home() {
     consumeDuration(selectedMins);
     triggerPulse();
     start();
-    setTouchLocked(true);
     startLockRef.current = true;
     setTimeout(() => { startLockRef.current = false; }, 2500);
   };
@@ -383,7 +380,7 @@ export default function Home() {
       </div>{/* end TOP */}
 
       {/* ── MIDDLE: double-tap hint — centered between flame and buttons ── */}
-      <div className="z-10 flex-1 flex items-center justify-center w-full">
+      <div className="z-10 flex-1 min-h-0 flex flex-col items-center justify-center gap-3 w-full py-2">
         <AnimatePresence mode="wait">
           {running && pendingStop && (
             <motion.span key="confirm-stop"
@@ -399,6 +396,14 @@ export default function Home() {
             </motion.span>
           )}
         </AnimatePresence>
+        {running && (
+          <p role="status" className={`max-w-xs text-center text-xs ${pinState === 'pinned' ? 'text-muted-foreground' : 'text-amber-400'}`}>
+            {pinState === 'pinned'
+              ? 'Android confirmó la fijación. Warmie se cerrará si pasa a segundo plano.'
+              : 'Atención: Warmie no está fijada. Si pasa a segundo plano, se cerrará.'}
+          </p>
+        )}
+        <CloseWarmieHint />
       </div>
 
       {/* ── BOTTOM: duration selector + footer ── */}
@@ -466,14 +471,6 @@ export default function Home() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-8 text-center text-white">
           Confirmá la fijación en el aviso de Android. El calentamiento comenzará después.
         </div>
-      )}
-      {running && touchLocked && (
-        <SessionTouchLock pinState={pinState}
-          remaining={phase === 'warming' ? warmingRemaining : therapeuticRemaining}
-          onUnlock={() => {
-            setTouchLocked(false);
-            trackEvent('session_controls_unlocked', { duration_minutes: selectedMins });
-          }} />
       )}
       <WelcomeSheet open={showWelcome} onDismiss={dismissWelcome} />
 

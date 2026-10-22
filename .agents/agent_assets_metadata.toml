@@ -1259,3 +1259,17 @@ mtime_ms = 1792604406162
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/78589ff7-5fb0-4978-b52f-9e29290a29f3/96328d9c-66de-46d6-94b2-aa6e01b13721"
 storage_version_token = "1792604412302576"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "w-vWO1l73oCpEncl-CEwq"
+uri = "file://generated-artifacts/warmie-v3.54.26-main-screen.apk"
+type = "unspecified"
+title = "Warmie 3.54.26 — pantalla principal sin tarjeta flotante"
+description = "APK firmada para Android. Conserva el calentamiento y la fijación automática de 3.54.25; elimina el bloqueo flotante y agrega la imagen «Cerrar Warmie». Se instala como actualización."
+logical_id = "a874fc6d-44bb-4f07-80a9-d3d3acf7b334"
+content_hash = "sha256:95fb95462d54182799c2df5565ab8f15cb979889304174d6cac493735bf295f6"
+size = 11102571
+mtime_ms = 1792699542100
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/a874fc6d-44bb-4f07-80a9-d3d3acf7b334/a1b0f86f-f477-4568-a372-cf24f013be2a"
+storage_version_token = "1792699549370896"
+content_type = "application/octet-stream"
