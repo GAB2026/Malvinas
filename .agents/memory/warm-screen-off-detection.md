@@ -39,6 +39,14 @@ Request Android screen pinning automatically when a session is started, not thro
 
 **How to apply:** Pair actual system pinning with a touch-lock. If pinning is declined or unavailable, say clearly that navigation remains unprotected. The user chose to test pinning; this does not approve background or screen-off heating.
 
+## Confirmed pinning on a physical phone
+
+The user confirmed that automatic pinning prevented accidental entry into Android Recents during skin contact. On the tested three-button navigation setup, unpinning requires holding Recents and Back together.
+
+**Why:** This was confirmed in a physical-device test; the same test reported that the app's three-second touch-unlock button did not work.
+
+**How to apply:** Preserve the successful system-navigation protection. Treat the touch-lock as a separate, unresolved interaction; do not claim it was validated or that Android's own pinning dialog can be customized.
+
 ## First-relaunch observation
 On August 19, 2026, after a background-triggered close, the first relaunch once showed a blank screen; closing and launching again rendered normally.
 
