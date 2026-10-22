@@ -160,8 +160,8 @@ export function useWarmSession(calibration: CalibrationResult | null): WarmSessi
   const [batteryLevel, setBatteryLevel]     = useState<number | null>(null);
   const [thermalC, setThermalC]             = useState<number | null>(null);
   const [warmingBaseline, setWarmingBaseline] = useState<number | null>(null);
-  const [sessionDurationSecs, setSessionDurationState] = useState<number>(15 * 60);
-  const sessionDurationSecsRef = useRef<number>(15 * 60);
+  const [sessionDurationSecs, setSessionDurationState] = useState<number>(5 * 60);
+  const sessionDurationSecsRef = useRef<number>(5 * 60);
 
   const wakeLockRef     = useRef<{ release: () => Promise<void> } | null>(null);
   const startedAtRef    = useRef(0);

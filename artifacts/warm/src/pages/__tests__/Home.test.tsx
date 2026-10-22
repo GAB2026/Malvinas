@@ -12,6 +12,10 @@ const premiumMocks = vi.hoisted(() => ({
   purchase: vi.fn(),
   restore: vi.fn(),
 }));
+const pinMocks = vi.hoisted(() => ({ request: vi.fn() }));
+vi.mock('@/lib/heat/sessionPinning', () => ({
+  requestSessionPinning: pinMocks.request,
+}));
 
 vi.mock('@/hooks/usePremium', () => ({
   PREMIUM_PRODUCT_ID: 'warm_premium_lifetime',
@@ -100,7 +104,7 @@ const baseSession = {
   workerCount: 8,
   coolingDown: false,
   burstActive: false,
-  sessionDurationSecs: 15 * 60,
+  sessionDurationSecs: 5 * 60,
   setSessionDuration: vi.fn(),
 };
 
@@ -126,6 +130,7 @@ describe('Home — auto-stop toast', () => {
     _isPremium = false;
     premiumMocks.purchase.mockResolvedValue(true);
     premiumMocks.restore.mockResolvedValue(false);
+    pinMocks.request.mockResolvedValue('unavailable');
     setMockSession({});
   });
 
@@ -265,25 +270,38 @@ describe('Home — duration button lock', () => {
     expect(screen.getByTestId('animated-flame')).toBeEnabled();
     expect(screen.getByText(/Warmie no está fijada/)).toBeInTheDocument();
     expect(screen.getByText('5').closest('button')).toBeDisabled();
+    expect(screen.queryByText(/Android confirmó la fijación/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Para desanclar, mantené/)).not.toBeInTheDocument();
+    const durationButton = screen.getByText('5').closest('button')!;
+    const reminder = screen.getByRole('heading', { name: 'Cerrar Warmie' });
+    expect(durationButton.compareDocumentPosition(reminder) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('requires two flame taps within two seconds to stop an active session', () => {
+  it('does not stop an active session by tapping the flame repeatedly', () => {
     setMockSession({ running: true, phase: 'therapeutic' });
     render(<Home />);
     fireEvent.click(screen.getByTestId('animated-flame'));
     expect(baseSession.stop).not.toHaveBeenCalled();
-    expect(screen.getByText('¿Terminar? Tocá de nuevo')).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('animated-flame'));
-    expect(baseSession.stop).toHaveBeenCalledTimes(1);
-  });
-
-  it('does not stop if the second flame tap arrives after the confirmation window', () => {
-    setMockSession({ running: true, phase: 'therapeutic' });
-    render(<Home />);
-    fireEvent.click(screen.getByTestId('animated-flame'));
-    act(() => { vi.advanceTimersByTime(2100); });
     fireEvent.click(screen.getByTestId('animated-flame'));
     expect(baseSession.stop).not.toHaveBeenCalled();
+    expect(screen.queryByText('¿Terminar? Tocá de nuevo')).not.toBeInTheDocument();
+  });
+
+  it('requests pinning again when starting a new session after timed completion', async () => {
+    _isPremium = true;
+    pinMocks.request.mockResolvedValue('pinned');
+    setMockSession({ running: false });
+    const view = render(<Home />);
+    await act(async () => { fireEvent.click(screen.getByTestId('animated-flame')); });
+    setMockSession({ running: true, phase: 'therapeutic' });
+    view.rerender(<Home />);
+    expect(screen.queryByText(/Android confirmó la fijación/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Warmie no está fijada/)).not.toBeInTheDocument();
+    setMockSession({ running: false, phase: 'idle', stopReason: 'time-limit' });
+    view.rerender(<Home />);
+    await act(async () => { fireEvent.click(screen.getByTestId('animated-flame')); });
+    expect(pinMocks.request).toHaveBeenCalledTimes(2);
+    expect(baseSession.start).toHaveBeenCalledTimes(2);
   });
 
   it('tapping flame does NOT start when button is locked', () => {

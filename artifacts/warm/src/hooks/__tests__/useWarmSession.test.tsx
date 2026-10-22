@@ -186,15 +186,16 @@ describe('useWarmSession', () => {
     // Warming phase lasts exactly MIN_WARMUP_SECS = 240 s; advance 241 s
     act(() => vi.advanceTimersByTime(241000));
     expect(result.current.phase).toBe('therapeutic');
-    // 1 s of therapeutic has elapsed; with 15 min selected: 899 s remaining
-    expect(result.current.therapeuticRemaining).toBeLessThanOrEqual(900);
-    expect(result.current.therapeuticRemaining).toBeGreaterThan(890);
+    // 1 s of therapeutic has elapsed; default 5 min: about 299 s remaining.
+    expect(result.current.therapeuticRemaining).toBeLessThanOrEqual(300);
+    expect(result.current.therapeuticRemaining).toBeGreaterThan(290);
   });
 
   // ── auto-stop: time limit ─────────────────────────────────────────────────
 
   it('auto-stops with stopReason "time-limit" after warming + 15 min therapeutic (high intensity)', () => {
     const { result } = renderHook(() => useWarmSession(null));
+    act(() => result.current.setSessionDuration(15 * 60));
     act(() => result.current.start());
     // MIN_WARMUP_SECS=240 s + 15*60=900 s therapeutic = 1140 s total; advance 1200 s
     act(() => vi.advanceTimersByTime(1200000));
@@ -207,6 +208,27 @@ describe('useWarmSession', () => {
   it('intensity is always "high"', () => {
     const { result } = renderHook(() => useWarmSession(null));
     expect(result.current.intensity).toBe('high');
+  });
+
+  it('defaults to 5 minutes and notifies Android of timed completion without closing the page', () => {
+    const notifySessionState = vi.fn();
+    const previous = (window as any).WarmBilling;
+    (window as any).WarmBilling = { notifySessionState };
+    try {
+      const { result } = renderHook(() => useWarmSession(null));
+      expect(result.current.sessionDurationSecs).toBe(300);
+      act(() => result.current.start());
+      expect(notifySessionState).toHaveBeenLastCalledWith(true);
+      act(() => vi.advanceTimersByTime(560000));
+      expect(result.current.running).toBe(false);
+      expect(result.current.stopReason).toBe('time-limit');
+      expect(notifySessionState).toHaveBeenLastCalledWith(false);
+      act(() => result.current.start());
+      expect(result.current.running).toBe(true);
+      expect(notifySessionState).toHaveBeenLastCalledWith(true);
+    } finally {
+      (window as any).WarmBilling = previous;
+    }
   });
 
   it('setSessionDuration changes session duration', () => {

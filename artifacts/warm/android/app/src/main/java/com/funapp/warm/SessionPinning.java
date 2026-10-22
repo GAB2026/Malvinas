@@ -14,6 +14,18 @@ final class SessionPinning {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean owned;
     private int requestGeneration;
+    private boolean watchingPin;
+    private final Runnable watchPin = new Runnable() {
+        @Override public void run() {
+            if (!watchingPin || activity.isFinishing()) return;
+            if (!pinned()) {
+                watchingPin = false;
+                activity.closeAfterManualUnpin();
+                return;
+            }
+            handler.postDelayed(this, 250);
+        }
+    };
 
     SessionPinning(MainActivity activity) { this.activity = activity; }
 
@@ -58,6 +70,9 @@ final class SessionPinning {
     void sessionChanged(boolean active) {
         if (active) {
             activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            watchingPin = pinned();
+            handler.removeCallbacks(watchPin);
+            if (watchingPin) handler.postDelayed(watchPin, 250);
         } else {
             activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             release();
@@ -65,6 +80,9 @@ final class SessionPinning {
     }
 
     void release() {
+        // Cancel BEFORE stopLockTask: timed completion must not look like a manual exit.
+        watchingPin = false;
+        handler.removeCallbacks(watchPin);
         requestGeneration++;
         if (owned) {
             try { activity.stopLockTask(); } catch (Exception ignored) {}

@@ -49,11 +49,11 @@ The user confirmed that automatic pinning prevented accidental entry into Androi
 
 ## Main-screen interaction decision
 
-Keep automatic Android pinning, but remove the floating touch-lock for the user's next physical-device trial. Keep the main screen accessible with the existing two-tap flame stop, and show the supplied three-button unpin illustration under “Cerrar Warmie”.
+Keep automatic Android pinning without a floating touch-lock. During a session the flame must not stop heating; manually unpinning is the user's chosen exit mechanism. Show the supplied three-button unpin illustration under “Cerrar Warmie”, below the duration buttons.
 
-**Why:** After confirming pinning works, the user explicitly chose to evaluate whether two-tap stopping provides enough protection without the additional floating card. This is a trial, not proof that accidental double taps are impossible.
+**Why:** After trying the main-screen version, the user chose to remove two-tap stopping because unpinning already closes Warmie. The user also requested removing the successful-pinning status and the paragraph explaining Recents/Back, while retaining the illustration.
 
-**How to apply:** Preserve the heating implementation and automatic end-of-session unpinning. Do not reintroduce a three-second unlock or claim skin contact cannot stop a session; distinguish three-button instructions from gesture navigation.
+**How to apply:** Manual unpinning during heating stops the session and closes Warmie. Timed completion must first end the session, then release its pinning without closing the app; starting another session requests pinning again. Default the duration to 5 minutes and retain an explicit warning when pinning failed. Do not reintroduce flame stopping or a three-second unlock.
 
 ## First-relaunch observation
 On August 19, 2026, after a background-triggered close, the first relaunch once showed a blank screen; closing and launching again rendered normally.

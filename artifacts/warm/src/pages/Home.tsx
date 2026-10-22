@@ -153,7 +153,7 @@ export default function Home() {
   const { isPremium, usedDurations, isLocked, consumeDuration, purchase, restore } = usePremium();
 
   const {
-    running, intensity, start, stop,
+    running, intensity, start,
     phase, elapsed, therapeuticRemaining, warmingRemaining,
     heatLevel, stopReason, wakeLockActive, batteryLevel,
     deviceTempC,
@@ -205,38 +205,8 @@ export default function Home() {
     setTimeout(() => setFlamePulse(false), 600);
   };
 
-  // Prevent accidental tap: lock the flame for 2.5 s after starting.
-  const startLockRef = useRef(false);
-  // Two-tap-to-stop: first tap arms, second tap within 2 s confirms.
-  const [pendingStop, setPendingStop] = useState(false);
-  const pendingStopTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Reset pendingStop whenever the session ends (background kill, time-limit, etc.)
-  useEffect(() => {
-    if (!running) {
-      setPendingStop(false);
-      if (pendingStopTimer.current) { clearTimeout(pendingStopTimer.current); pendingStopTimer.current = null; }
-    }
-  }, [running]);
-
   const handleFlameClick = async () => {
-    if (requestingPinRef.current) return;
-    if (running) {
-      if (startLockRef.current) return;
-      if (!pendingStop) {
-        // First tap — arm the stop
-        setPendingStop(true);
-        pendingStopTimer.current = setTimeout(() => {
-          setPendingStop(false);
-        }, 2000);
-        return;
-      }
-      // Second tap — confirm stop
-      if (pendingStopTimer.current) clearTimeout(pendingStopTimer.current);
-      setPendingStop(false);
-      stop();
-      return;
-    }
+    if (requestingPinRef.current || running) return;
     // Duration requires premium — open paywall
     if (isLocked(selectedMins)) {
       setPremiumError(null);
@@ -253,8 +223,6 @@ export default function Home() {
     consumeDuration(selectedMins);
     triggerPulse();
     start();
-    startLockRef.current = true;
-    setTimeout(() => { startLockRef.current = false; }, 2500);
   };
 
   const handleDurationClick = (mins: number) => {
@@ -379,31 +347,13 @@ export default function Home() {
         </div>
       </div>{/* end TOP */}
 
-      {/* ── MIDDLE: double-tap hint — centered between flame and buttons ── */}
-      <div className="z-10 flex-1 min-h-0 flex flex-col items-center justify-center gap-3 w-full py-2">
-        <AnimatePresence mode="wait">
-          {running && pendingStop && (
-            <motion.span key="confirm-stop"
-              initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-              className="text-sm font-semibold text-destructive animate-pulse tracking-wide">
-              ¿Terminar? Tocá de nuevo
-            </motion.span>
-          )}
-          {running && !pendingStop && (
-            <motion.span key="hint-stop"
-              initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              className="text-sm text-muted-foreground/75 tracking-wide">{t.tapToStop}
-            </motion.span>
-          )}
-        </AnimatePresence>
-        {running && (
-          <p role="status" className={`max-w-xs text-center text-xs ${pinState === 'pinned' ? 'text-muted-foreground' : 'text-amber-400'}`}>
-            {pinState === 'pinned'
-              ? 'Android confirmó la fijación. Warmie se cerrará si pasa a segundo plano.'
-              : 'Atención: Warmie no está fijada. Si pasa a segundo plano, se cerrará.'}
+      {/* Flexible space keeps the bottom controls clear of the flame. */}
+      <div className="z-10 flex-1 min-h-2 flex items-center justify-center w-full">
+        {running && pinState !== 'pinned' && (
+          <p role="status" className="max-w-xs text-center text-xs text-amber-400">
+            Atención: Warmie no está fijada. Si pasa a segundo plano, se cerrará.
           </p>
         )}
-        <CloseWarmieHint />
       </div>
 
       {/* ── BOTTOM: duration selector + footer ── */}
@@ -444,6 +394,10 @@ export default function Home() {
               </button>
             );
           })}
+        </div>
+
+        <div className="flex justify-center pt-1">
+          <CloseWarmieHint />
         </div>
 
         <div className="flex justify-center gap-5 text-xs text-muted-foreground mt-1">

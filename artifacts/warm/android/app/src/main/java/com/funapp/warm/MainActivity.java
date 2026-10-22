@@ -184,6 +184,10 @@ public class MainActivity extends BridgeActivity {
      * completion path.  A short fallback covers renderer callbacks that never
      * arrive after an Android lifecycle transition.
      */
+    void closeAfterManualUnpin() {
+        if (sessionActive && !billingFlowInProgress) stopSessionThenFinish();
+    }
+
     private void stopSessionThenFinish() {
         if (isFinishing() || finishPending) return;
         finishPending = true;

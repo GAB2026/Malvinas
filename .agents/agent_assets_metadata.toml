@@ -1273,3 +1273,17 @@ mtime_ms = 1792699542100
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/a874fc6d-44bb-4f07-80a9-d3d3acf7b334/a1b0f86f-f477-4568-a372-cf24f013be2a"
 storage_version_token = "1792699549370896"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "4gJ8qCdoFL1tj6eSZp1g7"
+uri = "file://generated-artifacts/warmie-v3.54.27-unpin-exit.apk"
+type = "unspecified"
+title = "Warmie 3.54.27 — cerrar al desanclar"
+description = "APK Android firmada, instalable sobre la anterior. Selección inicial de 5 minutos, nombre Warmie, sesiones encima de Cerrar Warmie y sin parada mediante la llama. Mantiene el mismo calentamiento."
+logical_id = "b79a9464-1b83-4033-a5f6-2777fa508536"
+content_hash = "sha256:c93b07c6b36462c33e3d732db20eb0e4dd71a0a7e394f3448946f4e0ee0d7693"
+size = 11102435
+mtime_ms = 1792701305340
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/b79a9464-1b83-4033-a5f6-2777fa508536/3b39698b-52b8-4296-9f0f-8d8b2883b696"
+storage_version_token = "1792701314029755"
+content_type = "application/octet-stream"

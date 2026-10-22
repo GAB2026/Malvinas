@@ -25,7 +25,8 @@ export default function AnimatedFlame({ intensity, heatLevel, running, onClick, 
     <motion.button
       onClick={onClick}
       disabled={disabled}
-      aria-label={running ? 'Detener sesión' : 'Iniciar sesión'}
+      aria-label={running ? 'Sesión en curso' : 'Iniciar sesión'}
+      aria-disabled={running || disabled}
       style={{
         background: 'none',
         border: 'none',

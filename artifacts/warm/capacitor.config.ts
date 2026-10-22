@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.funapp.warm',
-  appName: 'Warm',
+  appName: 'Warmie',
   webDir: 'dist/public',
   server: {
     androidScheme: 'https',
