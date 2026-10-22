@@ -358,6 +358,9 @@ export default function Home() {
 
       {/* ── BOTTOM: duration selector + footer ── */}
       <div className="warm-bottom-controls z-10 w-full max-w-sm flex flex-col gap-2">
+        <p className="text-center text-xs leading-snug text-muted-foreground">
+          Se anclará la app para evitar que se cierre involuntariamente.
+        </p>
         <div className="flex gap-2">
           {DURATION_OPTIONS.map((mins) => {
             const locked = isLocked(mins);
@@ -396,7 +399,7 @@ export default function Home() {
           })}
         </div>
 
-        <div className="flex justify-center pt-1">
+        <div className="flex justify-center pt-1 mt-9">
           <CloseWarmieHint />
         </div>
 

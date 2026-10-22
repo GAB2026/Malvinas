@@ -264,6 +264,8 @@ describe('Home — duration button lock', () => {
   it('keeps the main controls visible with an unpin reminder and no touch-lock overlay', () => {
     setMockSession({ running: true, phase: 'therapeutic', therapeuticRemaining: 240 });
     render(<Home />);
+    const pinExplanation = screen.getByText('Se anclará la app para evitar que se cierre involuntariamente.');
+    expect(pinExplanation).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Cerrar Warmie' })).toBeInTheDocument();
     expect(screen.getByAltText('Botones Aplicaciones recientes y Atrás señalados al mismo tiempo')).toBeInTheDocument();
     expect(screen.queryByText('Mantener 3 segundos para desbloquear')).not.toBeInTheDocument();
@@ -274,6 +276,7 @@ describe('Home — duration button lock', () => {
     expect(screen.queryByText(/Para desanclar, mantené/)).not.toBeInTheDocument();
     const durationButton = screen.getByText('5').closest('button')!;
     const reminder = screen.getByRole('heading', { name: 'Cerrar Warmie' });
+    expect(pinExplanation.compareDocumentPosition(durationButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(durationButton.compareDocumentPosition(reminder) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 

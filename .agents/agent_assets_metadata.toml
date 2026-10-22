@@ -1287,3 +1287,17 @@ mtime_ms = 1792701305340
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/b79a9464-1b83-4033-a5f6-2777fa508536/3b39698b-52b8-4296-9f0f-8d8b2883b696"
 storage_version_token = "1792701314029755"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "77LUWWEYEyzBP7qkYGonD"
+uri = "file://generated-artifacts/warmie-v3.54.28-portrait-layout.apk"
+type = "unspecified"
+title = "Warmie 3.54.28 — APK firmada"
+description = "Botones y recordatorio reubicados, explicación de anclaje y orientación vertical automática."
+logical_id = "ce3b6339-58a3-44cd-acb5-9f49ec3aa74f"
+content_hash = "sha256:4a21f03991eb76a6a2ad41dcc040a95444bdeef3b939d603917b37bdee70618d"
+size = 11102519
+mtime_ms = 1792707575594
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/ce3b6339-58a3-44cd-acb5-9f49ec3aa74f/0948c604-2865-434d-8659-c68d6d31135f"
+storage_version_token = "1792707582207712"
+content_type = "application/octet-stream"
