@@ -1357,3 +1357,17 @@ mtime_ms = 1792710984937
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/ac34013f-8375-4166-86b4-8dfceda346d5/c83d9449-f8ae-4bfb-bf9f-c70aef5f586f"
 storage_version_token = "1792710993307134"
 content_type = "image/png"
+
+[[outputs]]
+id = "Crn4qqB0-M4CWalko9Apy"
+uri = "file://generated-artifacts/warmie-v3.54.29-welcome-dark-unpin.apk"
+type = "unspecified"
+title = "Warmie 3.54.29 — APK firmada"
+description = "Aviso inicial actualizado; Cerrar Warmie en color de texto secundario e ilustración de desanclaje con fondo integrado a la pantalla."
+logical_id = "af1cfed4-1634-4615-ae93-bb2ad1033719"
+content_hash = "sha256:51788c211f82fbce649cd82adb67f1047ee788624f88f69a8f28677f921de36a"
+size = 11069508
+mtime_ms = 1792711418477
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/af1cfed4-1634-4615-ae93-bb2ad1033719/7efca460-9078-4286-8302-e3df2a841fe9"
+storage_version_token = "1792711427212059"
+content_type = "application/octet-stream"

@@ -10,7 +10,7 @@ interface Props {
 
 // Bump this key when the release needs to show updated safety/use guidance
 // once to users who already dismissed an older version of the welcome sheet.
-const STORAGE_KEY = 'warm_welcome_v2';
+const STORAGE_KEY = 'warm_welcome_v3';
 
 export function useWelcomeSheet() {
   const [open, setOpen] = React.useState<boolean>(() => {
@@ -70,6 +70,7 @@ export default function WelcomeSheet({ open, onDismiss }: Props) {
               <p>{w.body2}</p>
               <p>{w.body3}</p>
               <p>{w.body4}</p>
+              <p>{w.body5}</p>
             </div>
 
             {/* CTA */}

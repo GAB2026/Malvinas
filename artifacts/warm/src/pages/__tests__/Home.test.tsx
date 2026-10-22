@@ -126,6 +126,7 @@ describe('Home — auto-stop toast', () => {
     vi.useFakeTimers();
     localStorage.removeItem('warm_welcome_v1');
     localStorage.removeItem('warm_welcome_v2');
+    localStorage.removeItem('warm_welcome_v3');
     _usedDurations.clear();
     _isPremium = false;
     premiumMocks.purchase.mockResolvedValue(true);
@@ -164,11 +165,16 @@ describe('Home — auto-stop toast', () => {
   });
 
   it('shows the welcome guidance again after upgrading from the previous welcome version', () => {
-    localStorage.setItem('warm_welcome_v1', '1');
+    localStorage.setItem('warm_welcome_v2', '1');
     render(<Home />);
 
     expect(screen.getByRole('heading', { name: /Welcome to Warmie|Bienvenido a Warmie/ })).toBeInTheDocument();
-    expect(screen.getByText(/100% of the CPU|100% del CPU/)).toBeInTheDocument();
+    expect(screen.getByText(/3 free sessions|3 usos gratuitos/)).toBeInTheDocument();
+    expect(screen.getByText(/pin the app|se ancle/)).toBeInTheDocument();
+    expect(screen.getByText(/below 20%|por debajo del 20%/)).toBeInTheDocument();
+    expect(screen.queryByText(/100% of the CPU|100% del CPU/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Got it|Entendido/ }));
+    expect(localStorage.getItem('warm_welcome_v3')).toBe('1');
   });
 
   it('toast disappears after AUTO_DISMISS_MS', () => {
@@ -267,6 +273,7 @@ describe('Home — duration button lock', () => {
     const pinExplanation = screen.getByText('Se anclará la app para evitar que se cierre involuntariamente.');
     expect(pinExplanation).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Cerrar Warmie' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Cerrar Warmie' })).toHaveClass('text-muted-foreground');
     expect(screen.getByAltText('Botones Aplicaciones recientes y Atrás señalados al mismo tiempo')).toBeInTheDocument();
     expect(screen.queryByText('Mantener 3 segundos para desbloquear')).not.toBeInTheDocument();
     expect(screen.getByTestId('animated-flame')).toBeEnabled();
