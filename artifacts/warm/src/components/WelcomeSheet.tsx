@@ -8,19 +8,21 @@ interface Props {
   onDismiss: () => void;
 }
 
-// Bump this key when the release needs to show updated safety/use guidance
-// once to users who already dismissed an older version of the welcome sheet.
-const STORAGE_KEY = 'warm_welcome_v3';
-
-export function useWelcomeSheet() {
-  const [open, setOpen] = React.useState<boolean>(() => {
-    try { return localStorage.getItem(STORAGE_KEY) !== '1'; } catch { return false; }
-  });
+export function useWelcomeSheet(suppressReopen = false) {
+  // Acknowledgement lasts only until the next app opening, never across launches.
+  const [open, setOpen] = React.useState(true);
 
   const dismiss = React.useCallback(() => {
-    try { localStorage.setItem(STORAGE_KEY, '1'); } catch { /* ignore */ }
     setOpen(false);
   }, []);
+
+  React.useEffect(() => {
+    const onAppOpen = () => {
+      if (!suppressReopen) setOpen(true);
+    };
+    window.addEventListener('warmie-open', onAppOpen);
+    return () => window.removeEventListener('warmie-open', onAppOpen);
+  }, [suppressReopen]);
 
   return { open, dismiss };
 }

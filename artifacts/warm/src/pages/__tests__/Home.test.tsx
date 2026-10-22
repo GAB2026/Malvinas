@@ -164,9 +164,10 @@ describe('Home — auto-stop toast', () => {
     expect(screen.queryByText(/session complete|too low/)).not.toBeInTheDocument();
   });
 
-  it('shows the welcome guidance again after upgrading from the previous welcome version', () => {
+  it('shows the welcome on every launch even if an older welcome was acknowledged', () => {
     localStorage.setItem('warm_welcome_v2', '1');
-    render(<Home />);
+    localStorage.setItem('warm_welcome_v3', '1');
+    const firstLaunch = render(<Home />);
 
     expect(screen.getByRole('heading', { name: /Welcome to Warmie|Bienvenido a Warmie/ })).toBeInTheDocument();
     expect(screen.getByText(/3 free sessions|3 usos gratuitos/)).toBeInTheDocument();
@@ -174,7 +175,25 @@ describe('Home — auto-stop toast', () => {
     expect(screen.getByText(/below 20%|por debajo del 20%/)).toBeInTheDocument();
     expect(screen.queryByText(/100% of the CPU|100% del CPU/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Got it|Entendido/ }));
-    expect(localStorage.getItem('warm_welcome_v3')).toBe('1');
+    expect(screen.queryByRole('heading', { name: /Welcome to Warmie|Bienvenido a Warmie/ })).not.toBeInTheDocument();
+    firstLaunch.unmount();
+    render(<Home />);
+    expect(screen.getByRole('heading', { name: /Welcome to Warmie|Bienvenido a Warmie/ })).toBeInTheDocument();
+  });
+
+  it('shows the welcome again when Android reopens the idle app without recreating it', () => {
+    render(<Home />);
+    fireEvent.click(screen.getByRole('button', { name: /Got it|Entendido/ }));
+    act(() => { window.dispatchEvent(new Event('warmie-open')); });
+    expect(screen.getByRole('heading', { name: /Welcome to Warmie|Bienvenido a Warmie/ })).toBeInTheDocument();
+  });
+
+  it('does not interrupt a running session with another welcome notice', () => {
+    setMockSession({ running: true, phase: 'therapeutic' });
+    render(<Home />);
+    fireEvent.click(screen.getByRole('button', { name: /Got it|Entendido/ }));
+    act(() => { window.dispatchEvent(new Event('warmie-open')); });
+    expect(screen.queryByRole('heading', { name: /Welcome to Warmie|Bienvenido a Warmie/ })).not.toBeInTheDocument();
   });
 
   it('toast disappears after AUTO_DISMISS_MS', () => {
@@ -270,8 +289,7 @@ describe('Home — duration button lock', () => {
   it('keeps the main controls visible with an unpin reminder and no touch-lock overlay', () => {
     setMockSession({ running: true, phase: 'therapeutic', therapeuticRemaining: 240 });
     render(<Home />);
-    const pinExplanation = screen.getByText('Se anclará la app para evitar que se cierre involuntariamente.');
-    expect(pinExplanation).toBeInTheDocument();
+    expect(screen.queryByText('Se anclará la app para evitar que se cierre involuntariamente.')).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Cerrar Warmie' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Cerrar Warmie' })).toHaveClass('text-muted-foreground');
     expect(screen.getByAltText('Botones Aplicaciones recientes y Atrás señalados al mismo tiempo')).toBeInTheDocument();
@@ -283,7 +301,6 @@ describe('Home — duration button lock', () => {
     expect(screen.queryByText(/Para desanclar, mantené/)).not.toBeInTheDocument();
     const durationButton = screen.getByText('5').closest('button')!;
     const reminder = screen.getByRole('heading', { name: 'Cerrar Warmie' });
-    expect(pinExplanation.compareDocumentPosition(durationButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(durationButton.compareDocumentPosition(reminder) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 

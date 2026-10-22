@@ -3,7 +3,7 @@ name: Warm layout insets
 description: Decision for keeping Warm controls clear of Android navigation areas across devices.
 ---
 
-The main screen should preserve a minimum bottom margin plus `safe-area-inset-bottom` without relying on device- or Android-version-specific offsets. Give the duration choices their own clear space above the unpin reminder, with the short explanation for pinning above the choices.
+The main screen should preserve a minimum bottom margin plus `safe-area-inset-bottom` without relying on device- or Android-version-specific offsets. Give the duration choices their own clear space above the unpin reminder; do not repeat the pinning explanation above the choices.
 
 **Why:** Android WebViews do not expose edge-to-edge and navigation insets consistently across OEMs and Android versions. The user subsequently asked to raise the duration choices and lower the unpin reminder on their phone, without covering other text.
 
@@ -14,3 +14,9 @@ Keep Warmie in portrait automatically without asking for permission, but do not 
 **Why:** The user wants auto-rotation disabled during Warmie use without an extra confirmation, while a regular app cannot silently rewrite the system-wide setting.
 
 **How to apply:** Lock the Android Activity orientation, not the device setting. Recheck this decision if supporting large-screen devices where Android may disregard an app's orientation request.
+
+Show the welcome/use notice every time Warmie is opened, not only on first installation or after an update.
+
+**Why:** The user explicitly requested that subsequent openings look like the first opening, and removed the redundant pinning explanation from the main screen because it is covered in the welcome notice.
+
+**How to apply:** Acknowledging “Entendido” applies only to the current opening. An idle app reopened from the background also needs the notice, but system pinning and billing dialogs must not cause an extra welcome screen during the same use.

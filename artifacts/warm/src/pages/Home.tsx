@@ -171,7 +171,7 @@ export default function Home() {
   const [showPremium, setShowPremium] = useState(false);
   const [premiumError, setPremiumError] = useState<string | null>(null);
   const [showBatteryWarning, setShowBatteryWarning] = useState(false);
-  const { open: showWelcome, dismiss: dismissWelcome } = useWelcomeSheet();
+  const { open: showWelcome, dismiss: dismissWelcome } = useWelcomeSheet(running || requestingPin);
 
   // Check battery on first read — warn immediately if ≤20% at startup
   const startupBatteryChecked = useRef(false);
@@ -358,9 +358,6 @@ export default function Home() {
 
       {/* ── BOTTOM: duration selector + footer ── */}
       <div className="warm-bottom-controls z-10 w-full max-w-sm flex flex-col gap-2">
-        <p className="text-center text-xs leading-snug text-muted-foreground">
-          Se anclará la app para evitar que se cierre involuntariamente.
-        </p>
         <div className="flex gap-2">
           {DURATION_OPTIONS.map((mins) => {
             const locked = isLocked(mins);
@@ -423,7 +420,7 @@ export default function Home() {
 
       </div>{/* end BOTTOM */}
 
-      {/* ── Welcome sheet — shown once on first launch ── */}
+      {/* ── Welcome sheet — shown on every app opening ── */}
       {requestingPin && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-8 text-center text-white">
           Confirmá la fijación en el aviso de Android. El calentamiento comenzará después.

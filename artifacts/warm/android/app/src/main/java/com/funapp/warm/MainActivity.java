@@ -40,6 +40,7 @@ public class MainActivity extends BridgeActivity {
     private volatile boolean billingFlowInProgress = false;
     private volatile boolean sessionActive = false;
     private boolean finishPending = false;
+    private boolean welcomeOnNextResume = false;
     private BroadcastReceiver screenOffReceiver;
     private SessionPinning sessionPinning;
 
@@ -97,6 +98,9 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onStop() {
         super.onStop();
+        if (!billingFlowInProgress && !sessionActive && !finishPending) {
+            welcomeOnNextResume = true;
+        }
         if (!billingFlowInProgress && sessionActive && !finishPending) {
             stopSessionThenFinish();
         }
@@ -116,6 +120,16 @@ public class MainActivity extends BridgeActivity {
         if (this.bridge == null) return;
         WebView webView = this.bridge.getWebView();
         if (webView == null) return;
+
+        // Only a real background/foreground round trip counts as reopening.
+        // Do not reopen the welcome notice for a transient pinning dialog.
+        if (welcomeOnNextResume) {
+            welcomeOnNextResume = false;
+            if (!billingFlowInProgress && !sessionActive && !finishPending) {
+                webView.evaluateJavascript(
+                    "window.dispatchEvent(new Event('warmie-open'))", null);
+            }
+        }
 
         // Re-query billing — catches purchases finalised in Play Store dialog.
         queryPurchasesInternal();

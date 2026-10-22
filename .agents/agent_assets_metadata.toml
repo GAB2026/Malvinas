@@ -1371,3 +1371,17 @@ mtime_ms = 1792711418477
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/af1cfed4-1634-4615-ae93-bb2ad1033719/7efca460-9078-4286-8302-e3df2a841fe9"
 storage_version_token = "1792711427212059"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "irp7_A-NUNAWoPqZI3IO7"
+uri = "file://generated-artifacts/warmie-v3.54.30-welcome-every-open.apk"
+type = "unspecified"
+title = "Warmie 3.54.30 — APK firmada"
+description = "Aviso inicial en cada apertura y eliminación del texto repetido sobre anclaje en la pantalla principal. Sin cambios en los cálculos de calor."
+logical_id = "6b5bf22e-605b-4c7d-b94f-8a353b755ea9"
+content_hash = "sha256:0599beab4948568e95ba1431e37e8b1330f76641998f2396ad18b0f0ead1afbf"
+size = 11069556
+mtime_ms = 1792713036830
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/6b5bf22e-605b-4c7d-b94f-8a353b755ea9/06e54897-fb0e-40c5-ae95-1ff5958284d4"
+storage_version_token = "1792713043462912"
+content_type = "application/octet-stream"
