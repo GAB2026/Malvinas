@@ -1329,3 +1329,17 @@ mtime_ms = 1792710763653
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/a1157dbb-a8bb-4d0d-86a7-98fdd50dfa0d/bc7b4023-a358-496b-851c-f1366ca9f6e0"
 storage_version_token = "1792710768760497"
 content_type = "image/png"
+
+[[outputs]]
+id = "G5mm8-q7aTuvJZcIZQ3dq"
+uri = "file://generated-artifacts/warmie-aviso-inicial-sin-desanclar.png"
+type = "image"
+title = "Warmie — aviso inicial actualizado"
+description = "Vista previa del tercer párrafo sin la palabra desanclándola. La aplicación todavía no fue modificada."
+logical_id = "a1469e90-876c-44b6-9386-daf2f263cf76"
+content_hash = "sha256:e7c04ad5784dacbfb190decd9651ee3b21f5c16c22b57b6a7b6be4b7418fa84b"
+size = 135375
+mtime_ms = 1792710845349
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/a1469e90-876c-44b6-9386-daf2f263cf76/f39ee104-a4b1-4406-b9a4-c2c5a2625e0f"
+storage_version_token = "1792710854592295"
+content_type = "image/png"
