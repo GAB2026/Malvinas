@@ -1385,3 +1385,17 @@ mtime_ms = 1792713036830
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/6b5bf22e-605b-4c7d-b94f-8a353b755ea9/06e54897-fb0e-40c5-ae95-1ff5958284d4"
 storage_version_token = "1792713043462912"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "2qITZ8FVB_JGenDskNfgP"
+uri = "file://generated-artifacts/warmie-v3.54.30-internal-test.aab"
+type = "unspecified"
+title = "Warmie 3.54.30 — AAB para pruebas internas"
+description = "Versión 3.54.30 (código 100), firmada. Código y archivos de la aplicación verificados contra la APK 3.54.30."
+logical_id = "e2c929cb-dec5-4d5f-836e-bdaf0f62cf0b"
+content_hash = "sha256:ef56bca2dc6e8c93ed1c06722c30aa585186c276eed7b3f37b72cc506f2480fb"
+size = 11692180
+mtime_ms = 1792769465392
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/e2c929cb-dec5-4d5f-836e-bdaf0f62cf0b/99abf757-246c-4776-8ed2-e6fd424cc996"
+storage_version_token = "1792769482505198"
+content_type = "application/octet-stream"
