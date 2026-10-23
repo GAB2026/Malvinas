@@ -61,3 +61,11 @@ On August 19, 2026, after a background-triggered close, the first relaunch once 
 **Why:** This indicates a remaining WebView startup/recovery race even though the fresh-Activity strategy avoids the earlier persistent corrupted surface.
 
 **How to apply:** Treat a blank first relaunch as unresolved recovery work; future fixes should make the launch gate deterministic rather than relying on a single renderer liveness check.
+
+## Motorola Android 12 compatibility report
+
+Do not assume every reported flashing or corrupted screen follows a screen-off/background transition. The user supplied a video of repeated pale rectangular flashes on a Moto G71 5G running Android 12, and stated that developer options were not enabled. The video also showed the explicit unsuccessful-pinning warning.
+
+**Why:** This is a separate physical-device compatibility report; neither a graphics-driver cause nor a pinning root cause was established.
+
+**How to apply:** Investigate foreground rendering and pinning separately. Preserve the successful behavior on the user's other phone, and do not present developer settings, the heating workload, or background recovery as a confirmed cause without evidence.
