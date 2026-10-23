@@ -52,6 +52,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ThermalPlugin.class);
         registerPlugin(NativeHeatPlugin.class);
         super.onCreate(savedInstanceState);
+        clearWebCacheAfterUpgrade();
         sessionPinning = new SessionPinning(this);
         setupReloadOverlay();
         setupBilling();
@@ -60,6 +61,23 @@ public class MainActivity extends BridgeActivity {
         // the WebView exists.  The interface is available for the lifetime of the
         // WebView; re-attaching on each load is not needed.
         this.bridge.getWebView().addJavascriptInterface(new WarmBillingInterface(), "WarmBilling");
+    }
+
+    /** Discard only WebView HTTP caches after an update, never app data,
+     *  purchase state, preferences or localStorage. */
+    private void clearWebCacheAfterUpgrade() {
+        try {
+            long version = androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(
+                getPackageManager().getPackageInfo(getPackageName(), 0));
+            android.content.SharedPreferences preferences =
+                getSharedPreferences("warmie_runtime", MODE_PRIVATE);
+            if (preferences.getLong("web_cache_version", -1L) != version) {
+                this.bridge.getWebView().clearCache(true);
+                preferences.edit().putLong("web_cache_version", version).apply();
+            }
+        } catch (android.content.pm.PackageManager.NameNotFoundException ignored) {
+            // The running package always exists; do not interrupt startup.
+        }
     }
 
     /**

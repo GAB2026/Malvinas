@@ -100,6 +100,11 @@
 }
 
 @layer utilities {
+  .warm-welcome-sheet {
+    top: max(0.5rem, env(safe-area-inset-top, 0px));
+    bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  }
+
   .fire-glow {
     box-shadow: 0 0 80px 20px rgba(244, 91, 38, var(--glow-intensity, 0));
   }

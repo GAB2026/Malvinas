@@ -1,4 +1,5 @@
 import path from 'path';
+import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
@@ -27,8 +28,19 @@ if (!basePath) {
   );
 }
 
+// Display the packaged version, not a separately maintained UI version.
+const androidConfig = readFileSync(
+  path.resolve(import.meta.dirname, 'android/app/build.gradle'), 'utf8',
+);
+const versionName = androidConfig.match(/versionName\s+"([^"]+)"/)?.[1];
+const versionCode = androidConfig.match(/versionCode\s+(\d+)/)?.[1];
+if (!versionName || !versionCode) throw new Error('Warmie Android version is missing');
+
 export default defineConfig({
   base: basePath,
+  define: {
+    'import.meta.env.VITE_WARMIE_BUILD_LABEL': JSON.stringify(`${versionName} · ${versionCode}`),
+  },
   plugins: [
     react(),
     tailwindcss(),

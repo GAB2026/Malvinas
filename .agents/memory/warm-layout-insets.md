@@ -20,3 +20,9 @@ Show the welcome/use notice every time Warmie is opened, not only on first insta
 **Why:** The user explicitly requested that subsequent openings look like the first opening, and removed the redundant pinning explanation from the main screen because it is covered in the welcome notice.
 
 **How to apply:** Acknowledging “Entendido” applies only to the current opening. An idle app reopened from the background also needs the notice, but system pinning and billing dialogs must not cause an extra welcome screen during the same use.
+
+The welcome window should start near the top and fit all approved paragraphs plus “Entendido” without scrolling on the user's phone at normal text size.
+
+**Why:** The user reported that the low-positioned welcome window hid information and required scrolling.
+
+**How to apply:** Use the available screen height, compact decorative spacing before reducing readability, and keep the acknowledgement visible. Retain a scroll fallback for unusually small displays or accessibility font enlargement rather than clipping warnings.

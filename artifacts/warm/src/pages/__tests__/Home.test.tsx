@@ -188,6 +188,22 @@ describe('Home — auto-stop toast', () => {
     expect(screen.getByRole('heading', { name: /Welcome to Warmie|Bienvenido a Warmie/ })).toBeInTheDocument();
   });
 
+  it('keeps the approved Spanish notice and acknowledgement in the raised dialog', () => {
+    const language = vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-AR');
+    try {
+      render(<Home />);
+      const dialog = screen.getByRole('dialog', { name: 'Bienvenido a Warmie' });
+      expect(dialog).toHaveClass('warm-welcome-sheet', 'overflow-hidden');
+      expect(screen.getByText(/antes de adquirirla/)).toBeInTheDocument();
+      expect(screen.getByText(/le solicitará que se ancle/)).toBeInTheDocument();
+      expect(screen.getByText(/por debajo del 20%/)).toBeInTheDocument();
+      expect(screen.queryByText(/100% del CPU/)).not.toBeInTheDocument();
+      expect(dialog).toContainElement(screen.getByRole('button', { name: 'Entendido' }));
+    } finally {
+      language.mockRestore();
+    }
+  });
+
   it('does not interrupt a running session with another welcome notice', () => {
     setMockSession({ running: true, phase: 'therapeutic' });
     render(<Home />);
