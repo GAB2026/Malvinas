@@ -23,6 +23,6 @@ Show the welcome/use notice every time Warmie is opened, not only on first insta
 
 The welcome window should start near the top and fit all approved paragraphs plus “Entendido” without scrolling on the user's phone at normal text size.
 
-**Why:** The user reported that the low-positioned welcome window hid information and required scrolling. They confirmed that the raised, compact layout fits without scrolling in the direct APK installation on their phone, but reported that the Google Play AAB installation still does not. Do not treat the direct-install confirmation as confirmation of the Play-installed experience.
+**Why:** The user reported that the low-positioned welcome window hid information and required scrolling. They confirmed the raised, compact layout in the direct APK installation and subsequently confirmed that, once Google Play actually updated to the intended build, it behaved the same as the APK. The initial discrepancy was resolved by receiving the update, not by another layout change.
 
 **How to apply:** Use the available screen height, compact decorative spacing before reducing readability, and keep the acknowledgement visible. Retain a scroll fallback for unusually small displays or accessibility font enlargement rather than clipping warnings.
