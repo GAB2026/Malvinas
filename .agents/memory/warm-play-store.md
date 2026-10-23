@@ -63,3 +63,10 @@ Google Play consumes an Android `versionCode` when a bundle upload is attempted,
 **Why:** Rebuilding the same source with the same version code produces the Play Console error that the version code has already been used.
 
 **How to apply:** Increment `versionCode` before every retry after an attempted Play upload, and keep `versionName` aligned with the new release tag.
+
+## Check Play requirements before preparing bundles
+Check the current Google Play Billing version requirement before handing off a new AAB, even if the APK compiled and worked previously.
+
+**Why:** Play Console blocked an otherwise successfully compiled internal-test bundle because its Billing library was no longer accepted. Compilation and signature verification do not validate Play's time-dependent submission policies.
+
+**How to apply:** Confirm the current Billing requirement using Google's official documentation and inspect the merged manifest's Billing version. After a Billing migration, verify purchases and restoration using a Play-installed build with a license tester; a browser preview cannot exercise Android's purchase dialog.

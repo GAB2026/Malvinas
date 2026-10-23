@@ -18,6 +18,7 @@ import com.android.billingclient.api.BillingClient;
 import com.android.billingclient.api.BillingClientStateListener;
 import com.android.billingclient.api.BillingFlowParams;
 import com.android.billingclient.api.BillingResult;
+import com.android.billingclient.api.PendingPurchasesParams;
 import com.android.billingclient.api.ProductDetails;
 import com.android.billingclient.api.Purchase;
 import com.android.billingclient.api.PurchasesUpdatedListener;
@@ -269,7 +270,9 @@ public class MainActivity extends BridgeActivity {
 
         billingClient = BillingClient.newBuilder(this)
             .setListener(purchasesUpdatedListener)
-            .enablePendingPurchases()
+            .enablePendingPurchases(
+                PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()
+            )
             .build();
 
         connectBillingClient();
@@ -430,7 +433,8 @@ public class MainActivity extends BridgeActivity {
                 .setProductList(productList)
                 .build();
 
-            billingClient.queryProductDetailsAsync(productParams, (billingResult, productDetailsList) -> {
+            billingClient.queryProductDetailsAsync(productParams, (billingResult, productDetailsResult) -> {
+                List<ProductDetails> productDetailsList = productDetailsResult.getProductDetailsList();
                 if (billingResult.getResponseCode() != BillingClient.BillingResponseCode.OK
                         || productDetailsList.isEmpty()) {
                     clearBillingFlow();
