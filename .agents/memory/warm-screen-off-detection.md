@@ -69,3 +69,9 @@ Do not assume every reported flashing or corrupted screen follows a screen-off/b
 **Why:** This is a separate physical-device compatibility report; neither a graphics-driver cause nor a pinning root cause was established.
 
 **How to apply:** Investigate foreground rendering and pinning separately. Preserve the successful behavior on the user's other phone, and do not present developer settings, the heating workload, or background recovery as a confirmed cause without evidence.
+
+Warmie must not require users to manually install Android System WebView to make the app usable.
+
+**Why:** The user said that requiring this would create a negative experience and users would not do it.
+
+**How to apply:** A WebView update can be a diagnostic check, not the delivered compatibility solution. Investigate app-side fixes rather than treating manual component installation as an acceptable onboarding requirement.
