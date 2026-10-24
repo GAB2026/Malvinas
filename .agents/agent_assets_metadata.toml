@@ -1441,3 +1441,17 @@ mtime_ms = 1792774236891
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/9c0b37cc-7d70-46b9-9f7c-a356b9ab4999/f7ad6ad1-9229-405f-ad63-c6810f1564a9"
 storage_version_token = "1792774261356963"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "kXpUXoZdxAPAPImM61KUd"
+uri = "file://generated-artifacts/warmie-prueba-grafica-1.apk"
+type = "unspecified"
+title = "Warmie Prueba — diagnóstico de parpadeo"
+description = "APK firmada basada en 3.54.31 / 102. Se instala separadamente como Warmie Prueba y permite comparar los modos Compatible y Normal. Solo para prueba individual; no subir a Google Play."
+logical_id = "535564df-e8fc-4f43-bddb-3df1e7af6c18"
+content_hash = "sha256:a5708464e649040b3f5dcaa2cdcb74858ccfe95e1e54ad4816573d2345667bc2"
+size = 11069068
+mtime_ms = 1792849883399
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/535564df-e8fc-4f43-bddb-3df1e7af6c18/9385769b-40b9-4be7-942d-1dd14e32273c"
+storage_version_token = "1792849894918138"
+content_type = "application/octet-stream"

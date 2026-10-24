@@ -32,6 +32,14 @@ android {
             signingConfig signingConfigs.release
             matchingFallbacks = ['debug']
         }
+        diagnostic {
+            initWith release
+            applicationIdSuffix ".diagnostic"
+            versionNameSuffix "-prueba-grafica1"
+            resValue "string", "app_name", "Warmie Prueba"
+            resValue "string", "title_activity_main", "Warmie Prueba"
+            matchingFallbacks = ['release', 'debug']
+        }
     }
 }
 

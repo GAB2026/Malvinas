@@ -75,3 +75,9 @@ Warmie must not require users to manually install Android System WebView to make
 **Why:** The user said that requiring this would create a negative experience and users would not do it.
 
 **How to apply:** A WebView update can be a diagnostic check, not the delivered compatibility solution. Investigate app-side fixes rather than treating manual component installation as an acceptable onboarding requirement.
+
+Distribute graphics experiments as a separately installed diagnostic app, not a replacement for the working Google Play app.
+
+**Why:** The user asked to pass an individual APK to the affected tester; changing the production installation or its data would make the comparison riskier.
+
+**How to apply:** Keep experimental render-mode selection outside normal release builds. Compare modes with the same heating algorithms and pinning behavior; drawing-layer changes may still affect performance and do not establish a root cause on their own.
