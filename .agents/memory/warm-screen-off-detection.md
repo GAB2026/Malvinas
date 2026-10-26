@@ -70,7 +70,7 @@ Do not assume every reported flashing or corrupted screen follows a screen-off/b
 
 **How to apply:** Investigate foreground rendering and pinning separately. Preserve the successful behavior on the user's other phone, and do not present developer settings, the heating workload, or background recovery as a confirmed cause without evidence.
 
-The user reported installation failures on a Galaxy S24 FE and a Galaxy A22 5G, while Distancia a Las Malvinas could be installed on those phones. The screenshot subsequently identified as the A22 shows Google Play failing to download the regular com.funapp.warm app, NOT the separate diagnostic APK. The S24 FE installation route remains unconfirmed. The user described both as Android 13; actual OS versions were not verified.
+The user reported installation failures on a Galaxy S24 FE and a Galaxy A22 5G, while Distancia a Las Malvinas could be installed on those phones. The screenshot identified as the A22 shows Google Play failing to download the regular com.funapp.warm app, NOT the separate diagnostic APK. The user also confirmed that the S24 FE failure was from Google Play. Neither report confirms direct diagnostic-APK installation rejection. The user described both as Android 13; actual OS versions were not verified.
 
 **Why:** These are installation reports, not reproductions of the Motorola rendering problem.
 
