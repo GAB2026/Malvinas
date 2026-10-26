@@ -70,11 +70,11 @@ Do not assume every reported flashing or corrupted screen follows a screen-off/b
 
 **How to apply:** Investigate foreground rendering and pinning separately. Preserve the successful behavior on the user's other phone, and do not present developer settings, the heating workload, or background recovery as a confirmed cause without evidence.
 
-The user later reported that the separate diagnostic APK could not be installed on a Galaxy S24 FE and a Galaxy A22 5G, while Distancia a Las Malvinas could be installed on those phones. They described both as Android 13; the actual OS versions and installer errors were not verified.
+The user reported installation failures on a Galaxy S24 FE and a Galaxy A22 5G, while Distancia a Las Malvinas could be installed on those phones. The screenshot subsequently identified as the A22 shows Google Play failing to download the regular com.funapp.warm app, NOT the separate diagnostic APK. The S24 FE installation route remains unconfirmed. The user described both as Android 13; actual OS versions were not verified.
 
 **Why:** These are installation reports, not reproductions of the Motorola rendering problem.
 
-**How to apply:** Keep installation rejection, launch failure and post-launch flashing separate. Do not generalize a diagnostic-APK failure to all Warmie distribution or claim a device-security cause without the actual installer message.
+**How to apply:** Keep Play download failure, direct-APK installation rejection, launch failure and post-launch flashing separate. Do not assume the diagnostic APK was tried merely because it was the most recently delivered file, or claim a device-security cause without the actual installer message.
 
 Warmie must not require users to manually install Android System WebView to make the app usable.
 
