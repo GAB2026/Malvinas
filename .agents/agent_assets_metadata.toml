@@ -1483,3 +1483,31 @@ mtime_ms = 1793307108430
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/a462fb54-9c69-4784-9248-538319e9919c/129a30ce-d18a-436b-a11e-9e6fe7b4ff3d"
 storage_version_token = "1793307115906187"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "sroeWRDGwhXrksvCKkWGp"
+uri = "file://generated-artifacts/distancia-malvinas-v1.2.12-code25.apk"
+type = "unspecified"
+title = "Malvinas 1.2.12 — APK firmada para probar"
+description = "Código 25. Política de privacidad corregida, contacto confirmado y acceso visible dentro de la app. Mantiene GPS, Monte Longdon y cálculo de distancia."
+logical_id = "bcd10bb3-a183-4062-baa0-940a9037d820"
+content_hash = "sha256:a340eee9d3784b9be600db57ec9cb06cda76987ff62bc5f257d6bd7d24651433"
+size = 2256986
+mtime_ms = 1793315146267
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/bcd10bb3-a183-4062-baa0-940a9037d820/f1cee7cc-52b0-4552-acb9-6e827ecf0025"
+storage_version_token = "1793315161114275"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "KYQoL-UM41M7CI_JzuMFj"
+uri = "file://generated-artifacts/distancia-malvinas-v1.2.12-code25.aab"
+type = "unspecified"
+title = "Malvinas 1.2.12 — AAB firmado para Google Play"
+description = "Código 25. Mismo contenido que la APK de prueba. Usar este archivo en lugar del AAB 1.2.11."
+logical_id = "0b7ef247-a183-4189-8a8c-bb815eb9cb02"
+content_hash = "sha256:e408902899d211ae5dd116833e07961aa0edf218cafa4355cf8dd224cf22967f"
+size = 2921152
+mtime_ms = 1793315146283
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/0b7ef247-a183-4189-8a8c-bb815eb9cb02/82bfb45f-2d8e-43b4-8bbf-d8950c8f006b"
+storage_version_token = "1793315162038636"
+content_type = "application/octet-stream"
