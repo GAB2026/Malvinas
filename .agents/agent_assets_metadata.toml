@@ -1539,3 +1539,31 @@ mtime_ms = 1793316286626
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/944ab6d0-0e56-44d0-b3f6-cb081af19dff/ba2503c6-753c-44de-93e2-257f8ea03792"
 storage_version_token = "1793316307042325"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "XWwvA9R-mPiILtzyIXfWB"
+uri = "file://generated-artifacts/distancia-malvinas-v1.2.14-code27.apk"
+type = "unspecified"
+title = "Malvinas 1.2.14 — APK para probar"
+description = "Código 27. Localidad primero, seguida por partido o equivalente, provincia o región y país. Se aplica también a la imagen compartida."
+logical_id = "87172383-c032-476d-9967-eaa66bcfbfd1"
+content_hash = "sha256:614c2add0d847432e2759b7c7c1f9caab5ecf894a2d97c13caf2f5345f433f30"
+size = 2257290
+mtime_ms = 1793316734750
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/87172383-c032-476d-9967-eaa66bcfbfd1/d785af7f-9493-4d0a-b5a9-05e13a4e64c0"
+storage_version_token = "1793316740749370"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "kARZPdYIl4r6UmimPlUhd"
+uri = "file://generated-artifacts/distancia-malvinas-v1.2.14-code27.aab"
+type = "unspecified"
+title = "Malvinas 1.2.14 — AAB para Google Play"
+description = "Código 27. Firmado y con el mismo contenido que la APK. Reemplaza la versión 1.2.13."
+logical_id = "ca8f9934-047a-440b-b589-07b5a5365722"
+content_hash = "sha256:50a309149640e3ceaa7cb1a2ac9bf7e7cfb058176da039011dc250180608cb45"
+size = 2921489
+mtime_ms = 1793316734766
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/ca8f9934-047a-440b-b589-07b5a5365722/a4b39a9d-f03b-4dbd-8c28-eb5d059e44ba"
+storage_version_token = "1793316741644178"
+content_type = "application/octet-stream"

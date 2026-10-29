@@ -116,13 +116,13 @@ async function fetchByIP(): Promise<{ lat: number; lon: number; city: string; co
   return {
     lat: data.latitude,
     lon: data.longitude,
-    // IP data does not establish a partido/county: show the known region and country.
-    city: locationLabel({ state: data.region, country: data.country_name }) ?? '',
+    // IP data provides a locality and region, but does not establish a partido/county.
+    city: locationLabel({ city: data.city, state: data.region, country: data.country_name, country_code: data.country_code }) ?? '',
     country: data.country_name ?? '',
   };
 }
 
-/** Reverse geocode coordinates to an administrative-area label using Nominatim. */
+/** Reverse geocode coordinates to a locality and administrative-area label. */
 async function reverseGeocode(lat: number, lon: number): Promise<string | null> {
   try {
     const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&accept-language=es`;
