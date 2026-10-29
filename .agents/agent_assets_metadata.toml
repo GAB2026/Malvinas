@@ -1511,3 +1511,31 @@ mtime_ms = 1793315146283
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/0b7ef247-a183-4189-8a8c-bb815eb9cb02/82bfb45f-2d8e-43b4-8bbf-d8950c8f006b"
 storage_version_token = "1793315162038636"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "HFbG1_zcoqxRxwf_YCrKU"
+uri = "file://generated-artifacts/distancia-malvinas-v1.2.13-code26.apk"
+type = "unspecified"
+title = "Malvinas 1.2.13 — APK para probar"
+description = "Código 26. Muestra partido o jurisdicción equivalente, provincia o región y país. Política sin la denominación inglesa. Mantiene Monte Longdon."
+logical_id = "3355da09-4b79-49e3-bb20-c6462be4982d"
+content_hash = "sha256:fb60c3cb795f077064b57d17fb327e50c686b69ab4c96154251b91ca0a8cd2a1"
+size = 2257250
+mtime_ms = 1793316286610
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/3355da09-4b79-49e3-bb20-c6462be4982d/9949fae3-a4b3-48e0-b0e9-fef114220449"
+storage_version_token = "1793316305933426"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "uWouIABuCKk3NR3OtFc7C"
+uri = "file://generated-artifacts/distancia-malvinas-v1.2.13-code26.aab"
+type = "unspecified"
+title = "Malvinas 1.2.13 — AAB para Google Play"
+description = "Código 26. Firmado y con el mismo contenido que la APK. Reemplaza los archivos 1.2.12."
+logical_id = "944ab6d0-0e56-44d0-b3f6-cb081af19dff"
+content_hash = "sha256:3fe3cee2e9f5bf1081cac3a6bb62e140be1c9160de0ee5340be298fee59a1fae"
+size = 2921425
+mtime_ms = 1793316286626
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/944ab6d0-0e56-44d0-b3f6-cb081af19dff/ba2503c6-753c-44de-93e2-257f8ea03792"
+storage_version_token = "1793316307042325"
+content_type = "application/octet-stream"

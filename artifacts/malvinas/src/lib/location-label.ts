@@ -1,10 +1,33 @@
-/** Keep the locality, its containing jurisdiction and country without duplicates. */
+type Address = Record<string, string | undefined>;
+
+// Nominatim's fields vary by country. Prefer administrative areas over settlements.
+const districtFields: Record<string, string[]> = {
+  ar: ['state_district', 'county', 'municipality', 'city'],
+  br: ['municipality', 'city', 'town', 'county', 'state_district'],
+  mx: ['municipality', 'county', 'city', 'state_district'],
+  es: ['municipality', 'city', 'town', 'county', 'state_district'],
+  in: ['state_district', 'county', 'municipality', 'city'],
+};
+const defaultDistrictFields = ['county', 'municipality', 'state_district', 'city'];
+
+/** Display district/municipality, province/region, country — never street or neighbourhood. */
 export function locationLabel(address: Record<string, string | undefined>): string | null {
-  const locality = address.city || address.town || address.village
-    || address.municipality || address.hamlet || address.suburb;
-  const jurisdiction = address.state || address.province || address.region
-    || address.state_district || address.county;
-  const parts = [locality, jurisdiction, address.country].filter(
+  const countryCode = address.country_code?.trim().toLowerCase()
+    || (address.country?.trim().toLowerCase() === 'argentina' ? 'ar' : '');
+  const fields = districtFields[countryCode] ?? defaultDistrictFields;
+  let district = fields.map((field: keyof Address) => address[field]?.trim()).find(Boolean);
+  const jurisdiction = address.province || address.state || address.region;
+
+  if (countryCode === 'ar') {
+    // The autonomous capital is itself a province-equivalent, not one of its comunas.
+    if (address['ISO3166-2-lvl4'] === 'AR-C'
+      || /ciudad aut[oó]noma de buenos aires/i.test(jurisdiction ?? '')) {
+      district = undefined;
+    } else {
+      district = district?.replace(/^(?:partido(?: del?)?|municipalidad de|municipio de)\s+/i, '');
+    }
+  }
+  const parts = [district, jurisdiction, address.country].filter(
     (part): part is string => Boolean(part?.trim()),
   );
   const seen = new Set<string>();
@@ -14,5 +37,5 @@ export function locationLabel(address: Record<string, string | undefined>): stri
     seen.add(key);
     return true;
   });
-  return unique.join(', ') || null;
+  return unique.map((part) => part.trim()).join(', ') || null;
 }

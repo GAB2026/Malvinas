@@ -9,8 +9,14 @@ Use Monte Longdon as the destination for distance calculations, at latitude -51.
 
 **How to apply:** Preserve this destination in future releases. The user explicitly corrected the scope: only change latitude and longitude; user-facing messages must continue saying "Islas Malvinas", not Monte Longdon. Do not alter the user's GPS, IP fallback, or manual location flow.
 
-La descripción de la ubicación del usuario debe incluir localidad, provincia o jurisdicción superior y país, cuando el proveedor disponga de esos datos.
+La descripción visible de la ubicación debe incluir partido o jurisdicción administrativa equivalente según el país, provincia o región y país. No mostrar barrio, paraje ni localidad menor.
 
-**Why:** El usuario pidió distinguir la localidad junto con la jurisdicción que la contiene y el país.
+**Why:** El usuario aclaró que no necesita una descripción tan precisa y pidió partido, provincia y país, adaptados a las jurisdicciones de cada país.
 
-**How to apply:** Ampliar la etiqueta sin cambiar las coordenadas ni inventar divisiones administrativas que el proveedor no devuelva.
+**How to apply:** Simplificar la etiqueta en pantalla y en las imágenes compartidas sin cambiar las coordenadas usadas para la distancia. Si falta una división administrativa, omitirla en lugar de inventarla.
+
+Usar únicamente «Islas Malvinas» en los textos visibles, incluida la política de privacidad; no agregar la denominación inglesa entre paréntesis.
+
+**Why:** El usuario pidió quitar ese agregado de la política.
+
+**How to apply:** Conservar el nombre elegido al modificar textos o documentación visible.

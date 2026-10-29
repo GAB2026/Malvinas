@@ -116,12 +116,13 @@ async function fetchByIP(): Promise<{ lat: number; lon: number; city: string; co
   return {
     lat: data.latitude,
     lon: data.longitude,
-    city: locationLabel({ city: data.city, state: data.region, country: data.country_name }) ?? '',
+    // IP data does not establish a partido/county: show the known region and country.
+    city: locationLabel({ state: data.region, country: data.country_name }) ?? '',
     country: data.country_name ?? '',
   };
 }
 
-/** Reverse geocode coordinates to a locality name using Nominatim. */
+/** Reverse geocode coordinates to an administrative-area label using Nominatim. */
 async function reverseGeocode(lat: number, lon: number): Promise<string | null> {
   try {
     const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&accept-language=es`;
@@ -151,7 +152,7 @@ async function geocodeCity(query: string): Promise<{ lat: number; lon: number; d
   return {
     lat: parseFloat(data[0].lat),
     lon: parseFloat(data[0].lon),
-    displayName: locationLabel(data[0].address ?? {}) || data[0].display_name,
+    displayName: locationLabel(data[0].address ?? {}) || 'Ubicación seleccionada',
   };
 }
 
@@ -274,7 +275,7 @@ async function generateStoryImage(
 
   ctx.fillStyle = 'rgba(255,255,255,0.75)';
   ctx.font      = '44px Arial, sans-serif';
-  ctx.fillText(locationLabel, 540, 1780);
+  ctx.fillText(locationLabel, 540, 1780, 940);
 
   ctx.fillStyle = 'rgba(255,255,255,0.5)';
   ctx.font      = '38px Arial, sans-serif';
@@ -412,7 +413,7 @@ function SourceBadge({ source, city }: { source: LocationSource; city: string | 
   };
   const cfg = configs[source];
   return (
-    <span className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full border ${cfg.cls}`}>
+    <span className={`inline-flex max-w-full items-center gap-1.5 text-center text-xs font-medium px-2.5 py-1 rounded-full border [&>svg]:shrink-0 ${cfg.cls}`}>
       {cfg.icon}
       {cfg.label}
     </span>
@@ -870,7 +871,7 @@ function MainScreen() {
 
               <div className="w-16 h-[3px] bg-[#74ACDF]/60 my-5 rounded-full" />
 
-              <div className="flex flex-col items-center gap-3">
+              <div className="flex w-full flex-col items-center gap-3">
                 <SourceBadge source={locationSource} city={locationCity} />
                 {/* lat/lon hidden — kept in DOM for data-testid consumers */}
                 <span data-testid="text-latitude" className="hidden">{formatDegrees(location.lat, 'N', 'S')}</span>

@@ -23,4 +23,6 @@ test('policy no longer promises location is never transmitted', () => {
   assert.ok(!policy.includes('Esa información nunca abandona tu dispositivo'));
   assert.ok(!policy.includes('No se envía a ningún servidor externo'));
   assert.ok(!policy.includes('El mapa interactivo'));
+  assert.ok(!policy.includes('Falkland'));
+  assert.ok(policy.includes('partido o jurisdicción equivalente'));
 });
