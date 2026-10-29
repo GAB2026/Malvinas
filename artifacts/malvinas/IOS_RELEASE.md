@@ -98,8 +98,9 @@ La revisión de Apple es independiente de Google Play; no garantiza aprobación.
 Antes del envío se deben completar:
 
 - Política de privacidad pública y accesible, revisada para iOS.
-  **No reutilizar sin revisar `public/privacy.html`: actualmente contiene
-  afirmaciones que no reflejan los servicios usados por el código.**
+  Mantener alineados `public/privacy.html` y `docs/malvinas-privacy.html`;
+  comprobar que la URL declarada sirva la versión actual y que los apartados
+  específicos de Android se distingan correctamente del funcionamiento en iOS.
 - Explicar la consulta a ipapi.co (IP), a Nominatim (coordenadas o ciudad para
   geocodificación) y a Google Fonts, además de los archivos locales.
 - Confirmar un correo real de soporte y las URL públicas del propietario.

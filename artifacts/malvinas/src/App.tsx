@@ -12,6 +12,7 @@ import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { Geolocation } from '@capacitor/geolocation';
 import { locationLabel } from './lib/location-label';
+import { PrivacyNotice } from './components/PrivacyNotice';
 
 interface ShareDirectPlugin {
   share(options: { pkg: string; base64: string; mimeType: string; text: string }): Promise<void>;
@@ -917,6 +918,7 @@ function MainScreen() {
             {generatingStory ? 'Generando...' : 'Compartir'}
           </button>
 
+          <PrivacyNotice />
         </div>
       </div>
 
