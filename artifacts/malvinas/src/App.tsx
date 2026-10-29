@@ -11,6 +11,7 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { Geolocation } from '@capacitor/geolocation';
+import { locationLabel } from './lib/location-label';
 
 interface ShareDirectPlugin {
   share(options: { pkg: string; base64: string; mimeType: string; text: string }): Promise<void>;
@@ -114,7 +115,7 @@ async function fetchByIP(): Promise<{ lat: number; lon: number; city: string; co
   return {
     lat: data.latitude,
     lon: data.longitude,
-    city: data.city ?? '',
+    city: locationLabel({ city: data.city, state: data.region, country: data.country_name }) ?? '',
     country: data.country_name ?? '',
   };
 }
@@ -130,7 +131,7 @@ async function reverseGeocode(lat: number, lon: number): Promise<string | null> 
     if (!res.ok) return null;
     const data = await res.json();
     const a = data.address ?? {};
-    return a.city || a.town || a.village || a.suburb || a.county || a.state || null;
+    return locationLabel(a);
   } catch {
     return null;
   }
@@ -138,7 +139,7 @@ async function reverseGeocode(lat: number, lon: number): Promise<string | null> 
 
 /** Geocode a city name using OpenStreetMap Nominatim (free, no key). */
 async function geocodeCity(query: string): Promise<{ lat: number; lon: number; displayName: string }> {
-  const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=1`;
+  const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&addressdetails=1&limit=1`;
   const res = await fetch(url, {
     headers: { 'Accept-Language': 'es', 'User-Agent': 'MalvinasApp/1.0' },
     signal: AbortSignal.timeout(8000),
@@ -149,7 +150,7 @@ async function geocodeCity(query: string): Promise<{ lat: number; lon: number; d
   return {
     lat: parseFloat(data[0].lat),
     lon: parseFloat(data[0].lon),
-    displayName: data[0].display_name,
+    displayName: locationLabel(data[0].address ?? {}) || data[0].display_name,
   };
 }
 
@@ -404,7 +405,7 @@ function SourceBadge({ source, city }: { source: LocationSource; city: string | 
     },
     manual: {
       icon: <Edit3 className="w-3 h-3" />,
-      label: 'Ubicacion ingresada manualmente',
+      label: city ? `Ubicación ingresada — ${city}` : 'Ubicación ingresada manualmente',
       cls: 'bg-sky-500/20 border-sky-400/30 text-sky-300',
     },
   };
@@ -433,7 +434,7 @@ function ManualForm({ onConfirm }: { onConfirm: (lat: number, lon: number, label
     setError(null);
     try {
       const result = await geocodeCity(q);
-      onConfirm(result.lat, result.lon, q);
+      onConfirm(result.lat, result.lon, result.displayName);
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : '';
       setError(msg === 'not-found'

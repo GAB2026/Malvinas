@@ -1455,3 +1455,17 @@ mtime_ms = 1792849883399
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/535564df-e8fc-4f43-bddb-3df1e7af6c18/9385769b-40b9-4be7-942d-1dd14e32273c"
 storage_version_token = "1792849894918138"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "ZJLsflDYWJosESZ5SxNkz"
+uri = "file://generated-artifacts/distancia-malvinas-v1.2.11-code24.aab"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.11 — AAB firmado"
+description = "Código 24. Aviso de actualización mediante Google Play y ubicación con localidad, provincia o jurisdicción y país. Mantiene Monte Longdon como destino."
+logical_id = "f0ad68d2-7460-4415-b58e-772e246a2ae7"
+content_hash = "sha256:76b83a8ccbcff4b39367700607a2100a4d83852f7a94a39bd1f72d978720aa20"
+size = 2912110
+mtime_ms = 1793298211998
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/f0ad68d2-7460-4415-b58e-772e246a2ae7/f58c1c4d-a9bf-485b-a9ed-549af8a478ec"
+storage_version_token = "1793298224181373"
+content_type = "application/octet-stream"
