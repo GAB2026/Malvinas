@@ -1469,3 +1469,17 @@ mtime_ms = 1793298211998
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/f0ad68d2-7460-4415-b58e-772e246a2ae7/f58c1c4d-a9bf-485b-a9ed-549af8a478ec"
 storage_version_token = "1793298224181373"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "4yAuIJmkdAMIJc6go0J5l"
+uri = "file://generated-artifacts/distancia-malvinas-v1.2.11-code24.apk"
+type = "unspecified"
+title = "Distancia a Las Malvinas 1.2.11 — APK firmada"
+description = "Instalación directa para probar la versión 1.2.11, código 24. Mismo contenido que el AAB preparado para Google Play."
+logical_id = "a462fb54-9c69-4784-9248-538319e9919c"
+content_hash = "sha256:d1465edcfc565e83cb85538a58b35729b1cc7b1e8dbe4d6a3840b4f11b213590"
+size = 2247934
+mtime_ms = 1793307108430
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/a462fb54-9c69-4784-9248-538319e9919c/129a30ce-d18a-436b-a11e-9e6fe7b4ff3d"
+storage_version_token = "1793307115906187"
+content_type = "application/octet-stream"
