@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Política de Privacidad — Warm</title>
+  <meta name="description" content="Política de privacidad de Warmie: compras de Premium, datos locales del dispositivo y servicios externos." />
+  <title>Política de Privacidad — Warmie</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -41,22 +42,25 @@
 <div class="wrap">
 
   <h1>Política de Privacidad</h1>
-  <p class="meta">Aplicación: <strong>Warm</strong> &nbsp;·&nbsp; Desarrollador: <strong>FunApp SAS</strong> &nbsp;·&nbsp; Última actualización: 17 de agosto de 2026</p>
+  <p class="meta">Aplicación: <strong>Warmie</strong> (paquete com.funapp.warm) &nbsp;·&nbsp; Desarrollador: <strong>FunApp SAS</strong> &nbsp;·&nbsp; Última actualización: 31 de octubre de 2026</p>
 
-  <p>Esta Política de Privacidad describe cómo la aplicación <strong>Warm</strong> ("la App") maneja la información de los usuarios. Al instalar o utilizar la App, el usuario acepta los términos aquí establecidos.</p>
+  <p>Esta Política de Privacidad describe cómo <strong>Warmie</strong> ("la App") trata la información para ofrecer sesiones de calentamiento y gestionar la compra opcional de Premium. La App no ofrece cuentas propias ni inicio de sesión.</p>
 
   <h2>1. Datos que recopilamos</h2>
-  <p>Warm <strong>no recopila, almacena ni transmite datos personales</strong> a ningún servidor externo. La App funciona completamente en el dispositivo del usuario.</p>
-  <p>Los únicos datos generados son:</p>
+  <p>El calentamiento y los controles de sesión se ejecutan en el dispositivo. Warmie no solicita ubicación, contactos, mensajes ni información sanitaria del usuario. Esto no significa que no existan conexiones externas: la App utiliza Google Play para las compras y puede descargar fuentes de Google Fonts.</p>
+  <p>En el almacenamiento local pueden permanecer:</p>
   <ul>
-    <li>Preferencias de sesión (duración seleccionada, idioma) — guardadas localmente en el dispositivo.</li>
-    <li>Estado de la compra Premium — gestionado exclusivamente por Google Play Billing y almacenado en el dispositivo.</li>
+    <li>Estado y configuración de sesión, y registro de los usos gratuitos consumidos.</li>
+    <li>Una copia local del estado de Premium. En Android, Google Play es la autoridad para confirmar y restaurar la compra.</li>
   </ul>
 
   <h2>2. Compras integradas (Premium)</h2>
-  <p>La App ofrece una compra única opcional ("Warm Premium") procesada íntegramente a través de <strong>Google Play Billing</strong>. FunApp SAS no tiene acceso a los datos de pago del usuario. Para consultas sobre facturación, reembolsos o historial de compras, el usuario debe dirigirse a Google Play.</p>
+  <p>La compra única de Premium es opcional; se puede utilizar la prueba gratuita sin comprar. Google Play procesa el pago conforme a sus propias condiciones. Warmie no accede al número de tarjeta ni a los datos bancarios introducidos en Google Play.</p>
+  <p>Mediante <strong>Google Play Billing</strong>, la App consulta las compras de su producto, recibe su estado y utiliza el token de compra para confirmar una compra pendiente de reconocimiento. Esto permite habilitar, verificar y restaurar Premium, incluso al volver a abrir la App. No enviamos estos registros a un servidor propio ni los utilizamos para publicidad o perfiles de usuario.</p>
+  <p>El registro de compra no es efímero: Google lo conserva según sus condiciones y políticas. La información de pago proporcionada directamente a Google y el estado de compra que utiliza Warmie son datos distintos.</p>
 
   <h2>3. Uso de la temperatura del dispositivo</h2>
+  <p>La App consulta localmente, cuando están disponibles, el nivel y estado de carga de la batería y las lecturas térmicas del dispositivo. Son datos del teléfono, no mediciones de temperatura corporal ni historiales médicos. Se usan para controlar las sesiones y detenerlas por batería baja; el umbral configurado es del 20 %. No se transmiten como telemetría desde la aplicación Android. Durante la sesión puede mantenerse la pantalla encendida y solicitarse la fijación de la App con los controles de Android.</p>
   <p>Warm utiliza la capacidad natural del dispositivo de generar calor durante operación de alta carga del procesador con el fin de asistir sesiones de termoterapia suave. La App <strong>no modifica ningún parámetro interno del sistema</strong>; se limita a ejecutar cómputo en el dispositivo dentro de los límites establecidos por el fabricante.</p>
 
   <div class="box">
@@ -79,16 +83,25 @@
   <p>La App está destinada a usuarios mayores de 18 años. No recopilamos intencionalmente información de menores. Si un menor ha instalado la App sin supervisión de un adulto, recomendamos desinstalarla.</p>
 
   <h2>6. Servicios de terceros</h2>
-  <p>La App utiliza <strong>Google Play Services</strong> para la gestión de compras in-app. Dicho servicio está sujeto a la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>. Warm no integra analytics, publicidad, redes sociales ni ningún otro servicio de terceros.</p>
+  <ul>
+    <li><strong>Google Play Billing:</strong> procesa y permite verificar las compras. El tratamiento de Google se rige por su <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad</a>.</li>
+    <li><strong>Google Fonts:</strong> al descargar las tipografías de la interfaz, Google recibe la dirección IP y datos técnicos de la solicitud, como el navegador, sistema operativo y recurso solicitado. No enviamos lecturas térmicas, batería ni registros de compra en estas solicitudes. Consultá la <a href="https://fonts.google.com/faq#privacy" target="_blank" rel="noopener">información de privacidad de Google Fonts</a>.</li>
+  </ul>
+  <p>Las conexiones identificadas utilizan HTTPS y los mecanismos seguros de Google Play. No podemos garantizar que los proveedores no conserven registros: sus plazos y usos se rigen por sus propias políticas.</p>
+  <p>La aplicación Android no integra anuncios ni envía eventos de uso a nuestro servicio de analíticas. La versión web es distinta: si el sitio dispone del servicio de analíticas de Replit, puede registrar eventos como inicio y fin de sesión, duración seleccionada y finalización del calentamiento. Ese envío está deshabilitado en la aplicación Android.</p>
 
-  <h2>7. Cambios a esta política</h2>
-  <p>FunApp SAS puede actualizar esta Política de Privacidad en cualquier momento. La fecha de última actualización se indica al inicio del documento. El uso continuado de la App tras cualquier modificación implica la aceptación de los nuevos términos.</p>
+  <h2>7. Conservación y eliminación</h2>
+  <p>Podés borrar las preferencias, el registro local de usos y la copia del estado de Premium mediante los ajustes de almacenamiento de Android. Esto no borra la compra de Google Play, no la reembolsa ni elimina los registros de Google. Al consultar de nuevo Google Play, una compra válida puede restaurar el acceso a Premium.</p>
+  <p>No ofrecemos actualmente un procedimiento propio de solicitud de eliminación de datos. Para los registros de compras y de los servicios externos, utilizá los controles y canales de Google descritos en sus políticas. No prometemos un borrado automático en 90 días.</p>
 
-  <h2>8. Contacto</h2>
+  <h2>8. Cambios a esta política</h2>
+  <p>Si cambia el tratamiento de datos, actualizaremos esta política y su fecha. Si un cambio requiere información o consentimiento adicional, deberá facilitarse antes de realizar el nuevo tratamiento; el mero uso continuado no sustituye ese consentimiento.</p>
+
+  <h2>9. Contacto</h2>
   <p>Para cualquier consulta relacionada con esta política, podés escribirnos a:<br>
-  <strong>funapp.sas@gmail.com</strong></p>
+  <a href="mailto:gabengoa@gmail.com">gabengoa@gmail.com</a>.</p>
 
-  <footer>© 2026 FunApp SAS &nbsp;·&nbsp; Warm &nbsp;·&nbsp; Todos los derechos reservados</footer>
+  <footer>© 2026 FunApp SAS &nbsp;·&nbsp; Warmie &nbsp;·&nbsp; Todos los derechos reservados</footer>
 </div>
 </body>
 </html>
