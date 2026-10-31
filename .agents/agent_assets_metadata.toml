@@ -1567,3 +1567,17 @@ mtime_ms = 1793316734766
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/ca8f9934-047a-440b-b589-07b5a5365722/a4b39a9d-f03b-4dbd-8c28-eb5d059e44ba"
 storage_version_token = "1793316741644178"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "bKOJ0EiEMF0qo04y_A_Ho"
+uri = "file://docs/warm-privacy.html"
+type = "html"
+title = "Política de privacidad de Warmie actualizada"
+description = "Archivo HTML para reemplazar warm-privacy.html en GitHub Pages. Incluye el contacto confirmado y las prácticas actuales de datos."
+logical_id = "63bc8c45-2009-48eb-bd45-5429eb90c48b"
+content_hash = "sha256:d2700d397a1f6473853a76b6ba5982c686d258f088105cb8b913a853464d8b61"
+size = 8900
+mtime_ms = 1793480554095
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/63bc8c45-2009-48eb-bd45-5429eb90c48b/269054b8-35fe-4e25-8f0e-ff22db0ad982"
+storage_version_token = "1793480624972375"
+content_type = "text/html"

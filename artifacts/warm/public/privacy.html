@@ -1,110 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Warm – Privacy Policy</title>
+  <meta name="description" content="Política de privacidad de Warmie: compras de Premium, datos locales del dispositivo y servicios externos." />
+  <title>Política de Privacidad — Warmie</title>
   <style>
-    :root { --bg: #0d0a06; --fg: #f5e6d0; --muted: #8a7060; --accent: #f45b26; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 15px;
-      line-height: 1.7;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 48px 24px 80px;
-    }
-    header { display: flex; align-items: center; gap: 10px; margin-bottom: 40px; }
-    header svg { color: var(--accent); }
-    header h1 { font-size: 22px; font-weight: 600; }
-    header p { color: var(--muted); font-size: 13px; }
-    h2 { font-size: 16px; font-weight: 600; margin: 32px 0 8px; color: var(--fg); }
-    p, li { color: #c9b89e; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 4px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .updated { color: var(--muted); font-size: 12px; margin-top: 40px; }
-    hr { border: none; border-top: 1px solid #2a1f14; margin: 32px 0; }
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 720px; padding: 32px 24px 64px; background: #0d0a06; color: #e6d6c2; font: 16px/1.7 system-ui, sans-serif; overflow-wrap: anywhere; }
+    h1, h2 { color: #f5e6d0; line-height: 1.3; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 20px; margin-top: 32px; }
+    a { color: #ffab83; }
+    .meta { font-size: 14px; color: #c0a995; }
   </style>
 </head>
 <body>
-  <header>
-    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6
-               .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3
-               a2.5 2.5 0 0 0 2.5 2.5z"/>
-    </svg>
-    <div>
-      <h1>Warm</h1>
-      <p>Privacy Policy</p>
-    </div>
-  </header>
+  <main>
+    <h1>Política de Privacidad — Warmie</h1>
+    <p class="meta">Aplicación: Warmie (com.funapp.warm) · Desarrollador: FunApp SAS<br>Última actualización: 31 de octubre de 2026</p>
+    <p>Esta política describe cómo Warmie trata la información para ofrecer sesiones de calentamiento y gestionar la compra opcional de Premium. La App no ofrece cuentas propias ni inicio de sesión.</p>
 
-  <p>
-    Warm ("the App") is a thermal therapy utility that uses your device's CPU and GPU
-    to generate heat. This policy explains what data the App accesses and how it is used.
-  </p>
+    <h2>Datos locales y controles del dispositivo</h2>
+    <p>El calentamiento y los controles de sesión se ejecutan en el dispositivo. Warmie no solicita ubicación, contactos, mensajes ni información sanitaria del usuario.</p>
+    <p>Cuando están disponibles, se consultan localmente el nivel y estado de carga de la batería y las lecturas térmicas del teléfono. No son mediciones de temperatura corporal ni historiales médicos. Se usan para controlar las sesiones y detenerlas por batería baja; el umbral configurado es del 20 %. No se transmiten como telemetría desde la aplicación Android. Durante una sesión puede mantenerse encendida la pantalla y solicitarse la fijación de la App mediante los controles de Android.</p>
+    <p>En el almacenamiento local pueden permanecer el estado y configuración de sesión, el registro de usos gratuitos consumidos y una copia del estado de Premium. En Android, Google Play es la autoridad para confirmar y restaurar la compra.</p>
 
-  <h2>Data we do NOT collect</h2>
-  <ul>
-    <li>We do not collect, store, or transmit any personal information.</li>
-    <li>We do not use analytics or crash-reporting services.</li>
-    <li>We do not display advertisements.</li>
-    <li>We do not use tracking technologies of any kind.</li>
-  </ul>
+    <h2>Compra opcional de Premium</h2>
+    <p>La compra única es opcional y se puede utilizar la prueba gratuita sin comprar. Google Play procesa el pago conforme a sus condiciones. Warmie no accede al número de tarjeta ni a los datos bancarios introducidos en Google Play.</p>
+    <p>Google Play Billing permite consultar las compras del producto de Warmie y recibir su estado. La App utiliza el token de compra para confirmar una compra pendiente de reconocimiento y así habilitar, verificar y restaurar Premium, incluso al volver a abrirse. No enviamos estos registros a un servidor propio ni los usamos para publicidad o perfiles de usuario.</p>
+    <p>El registro de compra no es efímero: Google lo conserva conforme a sus condiciones y políticas. La información de pago proporcionada directamente a Google y el estado de compra utilizado por Warmie son datos distintos.</p>
 
-  <h2>Device permissions used</h2>
-  <ul>
-    <li>
-      <strong>Wake Lock</strong> — keeps the screen on during a session so the
-      device does not sleep mid-therapy. No data is read or transmitted.
-    </li>
-    <li>
-      <strong>Battery status</strong> — read locally to auto-stop the session
-      when the battery is critically low (≤ 15 %). This value is never stored
-      or sent anywhere.
-    </li>
-  </ul>
+    <h2>Servicios externos y conexiones</h2>
+    <ul>
+      <li><strong>Google Play Billing:</strong> procesa y permite verificar las compras. Consultá la <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a>.</li>
+      <li><strong>Google Fonts:</strong> al descargar las tipografías, Google recibe la dirección IP y datos técnicos, como navegador, sistema operativo y recurso solicitado. No enviamos lecturas térmicas, batería ni registros de compra en estas solicitudes. Consultá la <a href="https://fonts.google.com/faq#privacy">información de privacidad de Google Fonts</a>.</li>
+    </ul>
+    <p>Las conexiones identificadas utilizan HTTPS y los mecanismos seguros de Google Play. No podemos garantizar que los proveedores no conserven registros: sus plazos y usos se rigen por sus propias políticas.</p>
+    <p>La aplicación Android no integra anuncios ni envía eventos de uso a nuestro servicio de analíticas. La versión web es distinta: si el sitio dispone del servicio de analíticas de Replit, puede registrar eventos de inicio y fin de sesión, duración seleccionada y finalización del calentamiento. Ese envío está deshabilitado en Android.</p>
 
-  <h2>Local storage</h2>
-  <p>
-    The App stores a single boolean flag in the device's local storage
-    (<code>warm_premium_v1</code>) to remember whether you have purchased
-    the Premium upgrade. This value never leaves your device.
-  </p>
+    <h2>Conservación y eliminación</h2>
+    <p>Podés borrar las preferencias, el registro local de usos y la copia del estado de Premium mediante los ajustes de almacenamiento de Android. Esto no borra la compra de Google Play, no la reembolsa ni elimina los registros de Google. Al consultar de nuevo Google Play, una compra válida puede restaurar Premium.</p>
+    <p>No ofrecemos actualmente un procedimiento propio de solicitud de eliminación. Para los registros de compras y servicios externos, utilizá los controles y canales de Google descritos en sus políticas. No prometemos un borrado automático en 90 días.</p>
 
-  <h2>In-App Purchases</h2>
-  <p>
-    Premium features are sold as a one-time purchase through Google Play.
-    Payment processing is handled entirely by Google; we do not receive or
-    store any payment or billing information.
-  </p>
+    <h2>Uso responsable y menores</h2>
+    <p>Warmie está destinada a mayores de 18 años. Es una herramienta de bienestar personal, no un dispositivo médico ni un sustituto del consejo, diagnóstico o tratamiento profesional. La App ejecuta cómputo dentro de los límites del sistema; el uso prolongado puede aumentar la temperatura superficial y afectar el dispositivo. Detené su uso si resulta incómodo o aparece una advertencia del fabricante. Las personas con afecciones médicas, piel sensible o implantes electrónicos deben consultar a un profesional antes de usarla.</p>
 
-  <h2>Children's privacy</h2>
-  <p>
-    The App is not directed at children under 13. We do not knowingly collect
-    information from anyone under 13.
-  </p>
+    <h2>Cambios a esta política</h2>
+    <p>Si cambia el tratamiento de datos, actualizaremos esta política y su fecha. Si se requiere información o consentimiento adicional, deberá facilitarse antes del nuevo tratamiento; el mero uso continuado no lo sustituye.</p>
 
-  <h2>Changes to this policy</h2>
-  <p>
-    If we update this policy, we will revise the date below and publish the
-    updated version at the same URL. Continued use of the App after any
-    change constitutes acceptance of the new policy.
-  </p>
-
-  <h2>Contact</h2>
-  <p>
-    Questions about this policy? Contact us at
-    <a href="mailto:privacy@warm.app">privacy@warm.app</a>.
-  </p>
-
-  <hr />
-  <p class="updated">Last updated: July 26, 2026</p>
+    <h2>Contacto</h2>
+    <p>Para consultas sobre privacidad: <a href="mailto:gabengoa@gmail.com">gabengoa@gmail.com</a>.</p>
+  </main>
 </body>
 </html>
