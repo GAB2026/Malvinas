@@ -25,4 +25,4 @@ Para usuarios ubicados en cualquier parte de las Islas, el usuario pidió un rec
 
 **Why:** El usuario indicó que quien está en las Islas ya llegó y no debe ver «estoy a tantos kilómetros».
 
-**How to apply:** La imagen de llegada debe mostrar las islas, la referencia de la Orden del Libertador San Martín aportada por el usuario y «Estás en las Islas Malvinas Argentina». El pedido inicial es solo diseñar y mostrar la imagen: no implementar el comportamiento hasta que el usuario lo solicite.
+**How to apply:** La imagen de llegada debe mostrar las islas, la referencia de la Orden del Libertador San Martín aportada por el usuario y «Estoy en las Islas Malvinas Argentina» (el usuario corrigió el mensaje a primera persona). El pedido inicial es solo diseñar y mostrar la imagen: no implementar el comportamiento hasta que el usuario lo solicite.
