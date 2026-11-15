@@ -25,10 +25,16 @@ Para usuarios ubicados en cualquier parte de las Islas, el usuario pidió un rec
 
 **Why:** El usuario indicó que quien está en las Islas ya llegó y no debe ver «estoy a tantos kilómetros».
 
-**How to apply:** La imagen de llegada debe mostrar las islas, la referencia de la Orden del Libertador San Martín aportada por el usuario y «Estoy en las Islas Malvinas Argentina» (el usuario corrigió el mensaje a primera persona). El pedido inicial es solo diseñar y mostrar la imagen: no implementar el comportamiento hasta que el usuario lo solicite.
+**How to apply:** La imagen de llegada debe mostrar las islas, la referencia de la Orden del Libertador San Martín aportada por el usuario y «Estoy en las Islas Malvinas Argentina» (el usuario corrigió el mensaje a primera persona). El usuario aprobó el diseño y pidió integrarlo en el AAB.
 
 El reconocimiento debe incluir lugar, fecha y hora, sin la leyenda «Un encuentro con nuestra historia». Mostrar «Puerto Argentino» cuando el lugar se detecte como Port Stanley/Puerto Stanley; para otras localidades conservar la regla de no nombrarlas.
 
 **Why:** El usuario pidió sustituir esa leyenda por lugar, fecha y hora.
 
 **How to apply:** En las propuestas gráficas distinguir los datos de ejemplo de una ubicación y un momento reales; no presentar una imagen estática como detección ya implementada.
+
+Las capas de países de Natural Earth por sí solas no incluyen todas las islas exteriores; además, la costa generalizada puede omitir istmos estrechos.
+
+**Why:** Al comprobar la llegada, la capa de países omitía Beauchêne y Leones Marinos y dejaba una coordenada real de Borbón fuera del polígono costero.
+
+**How to apply:** Al cambiar la fuente geográfica, comprobar islas exteriores e istmos además de las dos islas principales. Conservar una tolerancia costera acotada para la generalización cartográfica, sin usar un radio respecto de Monte Longdon como sustituto del archipiélago.

@@ -1623,3 +1623,17 @@ mtime_ms = 1794784435953
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/3f23a434-ca92-47e3-a612-3686d8f0d453/85dbdf40-5ff1-4f4a-81dd-6812e809fe2b"
 storage_version_token = "1794784458487526"
 content_type = "image/png"
+
+[[outputs]]
+id = "GSM1UiL6XfD3nesaXSCxL"
+uri = "file://generated-artifacts/distancia-malvinas-v1.2.15-code28.aab"
+type = "unspecified"
+title = "Malvinas 1.2.15 · AAB firmado · código 28"
+description = "Actualización Android con reconocimiento dentro de las Islas, Puerto Argentino y fecha y hora reales. Firma y estructura verificadas. No se subió a Google Play."
+logical_id = "eb9b1ae3-0114-4b26-a1ae-9c925cb83188"
+content_hash = "sha256:9d4bbe9a7d341371bd021124e62f43797963150d8c53f473f16ee51e5b979c54"
+size = 3279419
+mtime_ms = 1794785104305
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/eb9b1ae3-0114-4b26-a1ae-9c925cb83188/040a1592-3172-45a8-83d6-173866ec8c87"
+storage_version_token = "1794785156944276"
+content_type = "application/octet-stream"

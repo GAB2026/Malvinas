@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import defaultBgUrl from './assets/default-bg.jpg';
 import iconWhatsApp from './assets/icon-whatsapp.jpg';
 import iconInstagram from './assets/icon-instagram.jpg';
@@ -13,6 +13,9 @@ import { Share } from '@capacitor/share';
 import { Geolocation } from '@capacitor/geolocation';
 import { locationLabel } from './lib/location-label';
 import { PrivacyNotice } from './components/PrivacyNotice';
+import { ArrivalRecognition } from './components/ArrivalRecognition';
+import { arrivalPlace, isInMalvinas, locationShareText } from './lib/islands-arrival';
+import { generateArrivalImage } from './lib/arrival-image';
 
 interface ShareDirectPlugin {
   share(options: { pkg: string; base64: string; mimeType: string; text: string }): Promise<void>;
@@ -560,6 +563,7 @@ function MainScreen() {
   const [storyBlob, setStoryBlob] = useState<Blob | null>(null);
   const [sharingIOS, setSharingIOS] = useState(false);
   const [shareError, setShareError] = useState('');
+  const [storyText, setStoryText] = useState('');
   const isIOS = Capacitor.getPlatform() === 'ios';
   const [storyPreviewUrl, setStoryPreviewUrl] = useState<string | null>(null);
   const retryAfterSettingsRef = useRef(false);
@@ -704,19 +708,29 @@ function MainScreen() {
   const formattedDistance = distanceKm !== null
     ? (distanceKm >= 1000 ? Math.round(distanceKm).toLocaleString('es-AR') : Math.round(distanceKm).toString())
     : '--';
+  const arrived = location ? isInMalvinas(location.lat, location.lon) : false;
+  const place = arrived && location
+    ? arrivalPlace(location.lat, location.lon, locationCity)
+    : null;
+  const arrivalAt = useMemo(() => new Date(), [location]);
 
   const onCreate = async () => {
     if (!location || distanceKm === null) return;
     setGeneratingStory(true);
+    setShareError('');
     try {
       const label = locationCity
         ? locationCity
         : `${formatDegrees(location.lat, 'N', 'S')}  |  ${formatDegrees(location.lon, 'E', 'O')}`;
-      const blob = await generateStoryImage(backgroundImg, distanceKm, label);
+      const blob = arrived && place
+        ? await generateArrivalImage(place)
+        : await generateStoryImage(backgroundImg, distanceKm, label);
       const url = URL.createObjectURL(blob);
+      setStoryText(locationShareText(arrived, formattedDistance));
       setStoryBlob(blob);
       setStoryPreviewUrl(url);
     } catch (err) {
+      setShareError('No se pudo generar la imagen. Volvé a intentarlo.');
       console.error(err);
     } finally {
       setGeneratingStory(false);
@@ -742,10 +756,9 @@ function MainScreen() {
       const { uri } = await Filesystem.writeFile({
         path, data: await blobToBase64(blob), directory: Directory.Cache,
       });
-      const distance = Math.round(distanceKm).toLocaleString('es-AR');
       await Share.share({
         title: 'Las Malvinas son Argentinas',
-        text: `Estoy a ${distance} km de Islas Malvinas. Las Malvinas son Argentinas.`,
+        text: storyText,
         files: [uri],
         dialogTitle: 'Compartir imagen',
       });
@@ -763,10 +776,7 @@ function MainScreen() {
 
   const onShareToApp = async (pkg: string) => {
     if (!storyBlob || distanceKm === null) return;
-    const distText = distanceKm >= 1000
-      ? Math.round(distanceKm).toLocaleString('es-AR')
-      : Math.round(distanceKm).toString();
-    const shareText = `Estoy a ${distText} km de Islas Malvinas. Las Malvinas son Argentinas.`;
+    const shareText = storyText;
     const isInstagram = pkg === 'com.instagram.android';
     let blobToShare = storyBlob;
     let shareMimeType = 'image/png';
@@ -844,7 +854,13 @@ function MainScreen() {
           )}
 
           {/* Distance display — shown when we have a location */}
-          {!loading && location && (
+          {!loading && location && arrived && place && (
+            <div className="flex w-full flex-col items-center gap-3">
+              <ArrivalRecognition place={place} at={arrivalAt} />
+              <SourceBadge source={locationSource} city={place} />
+            </div>
+          )}
+          {!loading && location && !arrived && (
             <div className="flex flex-col items-center text-center animate-in zoom-in-95 fade-in duration-700">
               <div className="flex items-center gap-2 text-[#74ACDF] mb-3 opacity-90">
                 <Navigation className="w-4 h-4 -mt-0.5" />
@@ -916,8 +932,11 @@ function MainScreen() {
             ) : (
               <Share2 className="w-5 h-5 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
             )}
-            {generatingStory ? 'Generando...' : 'Compartir'}
+            {generatingStory ? 'Generando...' : arrived ? 'Compartir reconocimiento' : 'Compartir'}
           </button>
+          {shareError && !storyPreviewUrl && (
+            <p role="alert" className="text-center text-sm text-white">{shareError}</p>
+          )}
 
           <PrivacyNotice />
         </div>
