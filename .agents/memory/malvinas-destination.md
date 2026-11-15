@@ -26,3 +26,9 @@ Para usuarios ubicados en cualquier parte de las Islas, el usuario pidió un rec
 **Why:** El usuario indicó que quien está en las Islas ya llegó y no debe ver «estoy a tantos kilómetros».
 
 **How to apply:** La imagen de llegada debe mostrar las islas, la referencia de la Orden del Libertador San Martín aportada por el usuario y «Estoy en las Islas Malvinas Argentina» (el usuario corrigió el mensaje a primera persona). El pedido inicial es solo diseñar y mostrar la imagen: no implementar el comportamiento hasta que el usuario lo solicite.
+
+El reconocimiento debe incluir lugar, fecha y hora, sin la leyenda «Un encuentro con nuestra historia». Mostrar «Puerto Argentino» cuando el lugar se detecte como Port Stanley/Puerto Stanley; para otras localidades conservar la regla de no nombrarlas.
+
+**Why:** El usuario pidió sustituir esa leyenda por lugar, fecha y hora.
+
+**How to apply:** En las propuestas gráficas distinguir los datos de ejemplo de una ubicación y un momento reales; no presentar una imagen estática como detección ya implementada.

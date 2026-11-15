@@ -1609,3 +1609,17 @@ mtime_ms = 1794784291685
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/4cd2c2ae-dfb1-4d40-b92e-d0bc12445804/a09b2d09-d7d1-49b2-8823-20cf2993f6a6"
 storage_version_token = "1794784310387767"
 content_type = "image/png"
+
+[[outputs]]
+id = "fO097jF494fwt3fVAySUl"
+uri = "file://attached_assets/generated_images/malvinas_reconocimiento_lugar_fecha_hora.png"
+type = "image"
+title = "Reconocimiento con lugar, fecha y hora"
+description = "Sin la leyenda anterior. Puerto Argentino aparece como ejemplo; fecha y hora quedan indicadas con marcadores en esta propuesta."
+logical_id = "3f23a434-ca92-47e3-a612-3686d8f0d453"
+content_hash = "sha256:aa947f3a747c4acdb10de21358326da46bd73805d8b92ab8cacb3268563b2004"
+size = 1580370
+mtime_ms = 1794784435953
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/3f23a434-ca92-47e3-a612-3686d8f0d453/85dbdf40-5ff1-4f4a-81dd-6812e809fe2b"
+storage_version_token = "1794784458487526"
+content_type = "image/png"
