@@ -20,3 +20,9 @@ Usar únicamente «Islas Malvinas» en los textos visibles, incluida la polític
 **Why:** El usuario pidió quitar ese agregado de la política.
 
 **How to apply:** Conservar el nombre elegido al modificar textos o documentación visible.
+
+Para usuarios ubicados en cualquier parte de las Islas, el usuario pidió un reconocimiento de llegada en lugar del mensaje de distancia. Si se detecta Puerto Stanley, mostrar «Puerto Argentino»; en otras localidades de las Islas, no mencionar la localidad.
+
+**Why:** El usuario indicó que quien está en las Islas ya llegó y no debe ver «estoy a tantos kilómetros».
+
+**How to apply:** La imagen de llegada debe mostrar las islas, la referencia de la Orden del Libertador San Martín aportada por el usuario y «Estás en las Islas Malvinas Argentina». El pedido inicial es solo diseñar y mostrar la imagen: no implementar el comportamiento hasta que el usuario lo solicite.

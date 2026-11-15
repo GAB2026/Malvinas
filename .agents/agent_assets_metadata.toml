@@ -1581,3 +1581,17 @@ mtime_ms = 1793480554095
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/63bc8c45-2009-48eb-bd45-5429eb90c48b/269054b8-35fe-4e25-8f0e-ff22db0ad982"
 storage_version_token = "1793480624972375"
 content_type = "text/html"
+
+[[outputs]]
+id = "S2lCJeqsdZc3VNt8vQ7WU"
+uri = "file://attached_assets/generated_images/malvinas_reconocimiento.png"
+type = "image"
+title = "Reconocimiento de llegada a las Islas Malvinas"
+description = "Propuesta con las islas, la condecoración de referencia y el mensaje de llegada. Sin distancia ni localidad. La app no fue modificada."
+logical_id = "5827c5ff-ca1b-406d-b053-e3ac27a22f44"
+content_hash = "sha256:056ac2487e60e44616bfbfb5461302200f205661c12f4a5d920d7c9bd96f9343"
+size = 1580051
+mtime_ms = 1794784059165
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/5827c5ff-ca1b-406d-b053-e3ac27a22f44/90f5780b-6701-40c9-8197-7b5f1a2b6c7c"
+storage_version_token = "1794784087657417"
+content_type = "image/png"
