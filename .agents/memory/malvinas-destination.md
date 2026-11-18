@@ -45,8 +45,8 @@ Las capas de países de Natural Earth por sí solas no incluyen todas las islas 
 
 **How to apply:** Al cambiar la fuente geográfica, comprobar islas exteriores e istmos además de las dos islas principales. Conservar una tolerancia costera acotada para la generalización cartográfica, sin usar un radio respecto de Monte Longdon como sustituto del archipiélago.
 
-El fondo debe conservar la imagen de la bandera que apareció tras el partido contra Inglaterra, no una bandera parecida generada de nuevo.
+La referencia visual del fondo es la bandera que apareció tras el partido contra Inglaterra. El usuario permite crear una nueva bandera imitando las letras de la original.
 
-**Why:** El usuario rechazó el sustituto porque «la gracia es usar la bandera que vio miles de millones de personas tras el partido con Inglaterra». Indicó que recortó la imagen de una publicación sobre la transmisión televisiva.
+**Why:** El usuario valora su vínculo con ese partido, rechazó una propuesta con letras gruesas y franjas celestes, y luego pidió «hace una bandera con la misma fuente de la original, imitándola».
 
-**How to apply:** No sustituir esa fotografía sin una nueva aprobación. Investigar la procedencia y las condiciones de uso de la captura concreta, sin confundir la autoría de la bandera con los derechos de una fotografía o transmisión.
+**How to apply:** Priorizar la tela blanca y las letras negras altas, estrechas, irregulares y pintadas a mano; mostrar la propuesta antes de sustituir el fondo. No presentar una recreación como la fotografía histórica ni como garantía jurídica.

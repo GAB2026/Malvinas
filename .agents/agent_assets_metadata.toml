@@ -1749,3 +1749,17 @@ mtime_ms = 1795027971749
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/76a3ce05-cef1-4838-9256-41fc8b6a213d/8ed0c03c-1351-409e-b214-f95db20481d9"
 storage_version_token = "1795027988509779"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "sY2Lo_W-N5j_9ia2pgNF-"
+uri = "file://generated-artifacts/malvinas-bandera-letras-originales.jpg"
+type = "image"
+title = "Bandera con letras similares a la original"
+description = "Nueva recreación con letras negras altas y estrechas pintadas a mano sobre tela blanca, sin franjas celestes. Todavía no aplicada a la app."
+logical_id = "6a99a733-ab43-4db3-a5e4-eb0323eea0a5"
+content_hash = "sha256:49508b4b3bf482a29fd34928f161402e1d27e7531f4840921c2da637cd10e3dd"
+size = 251490
+mtime_ms = 1795040724257
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/6a99a733-ab43-4db3-a5e4-eb0323eea0a5/9256d6e5-2219-4817-a038-d311fa3221f4"
+storage_version_token = "1795040748390387"
+content_type = "image/jpeg"
