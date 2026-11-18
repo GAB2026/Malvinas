@@ -1679,3 +1679,17 @@ mtime_ms = 1794783999465
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/f8fbab53-1530-42ca-8be8-3f6aaecaf6ee/7981e5de-e865-4070-bd27-372e139e86e5"
 storage_version_token = "1795023327016664"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "EsKq2vcBYIslQkLGOo1t4"
+uri = "file://generated-artifacts/orden-libertador-ilustracion-propia.png"
+type = "image"
+title = "Orden del Libertador — ilustración nueva"
+description = "Propuesta ilustrada generada desde una descripción, sin retocar ni incorporar la fotografía subida. Todavía no se integró a la app."
+logical_id = "4f398f61-8c31-453d-be9d-7bc2e2449d73"
+content_hash = "sha256:1654da7ccc47b5ab2db3b3a91731185a9c8676e87bdaab1d8c55a77f6e3fb45f"
+size = 1633385
+mtime_ms = 1795025088406
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/4f398f61-8c31-453d-be9d-7bc2e2449d73/7b1b83fb-ee68-4da9-8f41-90abb3b4ff83"
+storage_version_token = "1795025104127978"
+content_type = "image/png"
