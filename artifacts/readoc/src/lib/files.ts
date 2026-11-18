@@ -33,6 +33,8 @@ export function kindOf(name: string): Kind | null {
 }
 
 export function validate(name: string, size: number, buf?: ArrayBuffer): Kind {
+  if (!Number.isSafeInteger(size) || size < 0 || (buf && buf.byteLength !== size))
+    throw new ReaError('corrupt', 'El tamaño del archivo no es válido o el documento está incompleto.');
   const kind = kindOf(name);
   if (!kind) {
     const e = name.toLowerCase().split('.').pop();

@@ -32,11 +32,18 @@
                 <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
                 <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
             </intent-filter>
-            <!-- Some file managers use a generic MIME type but keep the extension. -->
+            <!-- Providers may use opaque content URIs and a generic MIME.
+                 The importer checks DISPLAY_NAME, size and actual bytes. -->
             <intent-filter android:label="Leer con ReaDoc">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="content" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+            <!-- Legacy file URIs with a generic MIME must keep the extension. -->
+            <intent-filter android:label="Leer con ReaDoc">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="file" />
                 <data android:host="*" />
                 <data android:mimeType="application/octet-stream" />

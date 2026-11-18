@@ -25,6 +25,7 @@ public class IncomingDocumentsPlugin extends Plugin {
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private final ConcurrentHashMap<String, File> copies = new ConcurrentHashMap<>();
     private volatile Request pending;
+    private volatile boolean destroyed;
 
     private static final class Request {
         final String id = UUID.randomUUID().toString();
@@ -49,7 +50,7 @@ public class IncomingDocumentsPlugin extends Plugin {
 
     @Override
     @SuppressWarnings("deprecation")
-    protected void handleOnNewIntent(Intent intent) {
+    protected synchronized void handleOnNewIntent(Intent intent) {
         if (intent == null) return;
         String action = intent.getAction();
         Uri uri;
@@ -60,6 +61,7 @@ public class IncomingDocumentsPlugin extends Plugin {
                 uri = intent.getClipData().getItemAt(0).getUri();
         } else return;
         if (uri == null) return;
+        if (destroyed) return;
         pending = new Request(uri, intent.getType());
         JSObject event = new JSObject();
         event.put("id", pending.id);
@@ -75,6 +77,7 @@ public class IncomingDocumentsPlugin extends Plugin {
     }
 
     private static String extensionForMime(String mime) {
+        if (mime != null) mime = mime.split(";", 2)[0].trim().toLowerCase(Locale.ROOT);
         if ("application/pdf".equals(mime)) return ".pdf";
         if ("application/vnd.openxmlformats-officedocument.wordprocessingml.document".equals(mime)) return ".docx";
         if ("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet".equals(mime)) return ".xlsx";
@@ -115,6 +118,8 @@ public class IncomingDocumentsPlugin extends Plugin {
                             if (n >= 0 && !c.isNull(n)) name = c.getString(n);
                             if (s >= 0 && !c.isNull(s)) declaredSize = c.getLong(s);
                         }
+                    } catch (UnsupportedOperationException | IllegalArgumentException ignored) {
+                        // Some attachment providers expose a stream but no metadata.
                     }
                 }
                 if (name == null || name.trim().isEmpty()) name = "Documento";
@@ -136,6 +141,12 @@ public class IncomingDocumentsPlugin extends Plugin {
                     name += ext;
                     lower = name.toLowerCase(Locale.ROOT);
                 }
+                // A concrete supported MIME must agree with the selected reader.
+                String mimeExtension = extensionForMime(request.mime);
+                if (!mimeExtension.isEmpty() && !lower.endsWith(mimeExtension)) {
+                    call.reject("El tipo del adjunto no coincide con su extensión.", "UNSUPPORTED");
+                    return;
+                }
                 long limit = (lower.endsWith(".xlsx") ? 12 : 40) * MB;
                 if (declaredSize > limit) {
                     call.reject("El adjunto supera el límite de tamaño de ReaDoc.", "TOO_LARGE");
@@ -149,7 +160,8 @@ public class IncomingDocumentsPlugin extends Plugin {
                     byte[] buffer = new byte[32768];
                     int read;
                     while ((read = in.read(buffer)) != -1) {
-                        if (Thread.currentThread().isInterrupted()) throw new java.io.IOException("Cancelled");
+                        if (Thread.currentThread().isInterrupted() || destroyed || pending != request)
+                            throw new java.io.IOException("Cancelled");
                         size += read;
                         if (size > limit) {
                             copy.delete();
@@ -164,7 +176,14 @@ public class IncomingDocumentsPlugin extends Plugin {
                     call.reject("El adjunto está vacío. Descárgalo e inténtalo otra vez.", "CORRUPT");
                     return;
                 }
-                copies.put(request.id, copy);
+                synchronized (this) {
+                    if (destroyed || pending != request) {
+                        copy.delete();
+                        call.reject("Este documento fue reemplazado o cancelado.", "REPLACED");
+                        return;
+                    }
+                    copies.put(request.id, copy);
+                }
                 JSObject result = new JSObject();
                 result.put("name", name);
                 result.put("size", size);
@@ -181,7 +200,7 @@ public class IncomingDocumentsPlugin extends Plugin {
     }
 
     @PluginMethod
-    public void releaseDocument(PluginCall call) {
+    public synchronized void releaseDocument(PluginCall call) {
         String id = call.getString("id");
         File copy = id == null ? null : copies.remove(id);
         if (copy != null) copy.delete();
@@ -190,7 +209,9 @@ public class IncomingDocumentsPlugin extends Plugin {
     }
 
     @Override
-    protected void handleOnDestroy() {
+    protected synchronized void handleOnDestroy() {
+        destroyed = true;
+        pending = null;
         io.shutdownNow();
         for (File copy : copies.values()) copy.delete();
         copies.clear();

@@ -11,7 +11,7 @@
     "android:apk": "cd android && ./gradlew :app:assembleDebug",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "tsx --test src/lib/files.test.ts"
+    "test": "tsx --test src/lib/*.test.ts"
   },
   "devDependencies": {
     "@capacitor/cli": "8.4.2",
