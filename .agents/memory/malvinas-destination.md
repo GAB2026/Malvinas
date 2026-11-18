@@ -27,7 +27,7 @@ Para usuarios ubicados en cualquier parte de las Islas, el usuario pidió un rec
 
 **How to apply:** La imagen de llegada debe mostrar las islas, la referencia de la Orden del Libertador San Martín aportada por el usuario y «Estoy en las Islas Malvinas Argentina» (el usuario corrigió el mensaje a primera persona). El usuario aprobó el diseño y pidió integrarlo en el AAB.
 
-El reconocimiento debe incluir lugar, fecha y hora, sin la leyenda «Un encuentro con nuestra historia». Mostrar «Puerto Argentino» cuando el lugar se detecte como Port Stanley/Puerto Stanley; para otras localidades conservar la regla de no nombrarlas.
+El reconocimiento debe incluir lugar, fecha y hora, sin la leyenda «Un encuentro con nuestra historia». Mostrar «Puerto Argentino» solamente si el usuario está en ese lugar (Port Stanley/Puerto Stanley); para cualquier otro punto dentro de las Islas no aclarar la localidad. La inscripción del ejemplo gráfico no debe quedar fija.
 
 **Why:** El usuario pidió sustituir esa leyenda por lugar, fecha y hora.
 
