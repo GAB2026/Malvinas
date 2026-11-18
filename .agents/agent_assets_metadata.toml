@@ -1693,3 +1693,17 @@ mtime_ms = 1795025088406
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/4f398f61-8c31-453d-be9d-7bc2e2449d73/7b1b83fb-ee68-4da9-8f41-90abb3b4ff83"
 storage_version_token = "1795025104127978"
 content_type = "image/png"
+
+[[outputs]]
+id = "0JLbLHaRXQNH5cBcm4oIL"
+uri = "file://generated-artifacts/malvinas-reconocimiento-orden-ilustrada-final.png"
+type = "image"
+title = "Malvinas — mención honorífica Orden del Libertador"
+description = "Propuesta final con la nueva ilustración, lugar, fecha y hora, y aclaración de reconocimiento simbólico. La app aún no fue modificada."
+logical_id = "200aba83-4f70-4dad-b37c-60995fb9f3ee"
+content_hash = "sha256:61cad3a6c62eb5700e708be99de4024d47cd49c22799b136693722c3afe1a5dc"
+size = 1618686
+mtime_ms = 1795025242318
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/200aba83-4f70-4dad-b37c-60995fb9f3ee/a364c760-7b0b-4a6d-8a6a-f18f07835c20"
+storage_version_token = "1795025258011945"
+content_type = "image/png"
