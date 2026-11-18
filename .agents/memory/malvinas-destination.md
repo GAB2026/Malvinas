@@ -44,3 +44,9 @@ Las capas de países de Natural Earth por sí solas no incluyen todas las islas 
 **Why:** Al comprobar la llegada, la capa de países omitía Beauchêne y Leones Marinos y dejaba una coordenada real de Borbón fuera del polígono costero.
 
 **How to apply:** Al cambiar la fuente geográfica, comprobar islas exteriores e istmos además de las dos islas principales. Conservar una tolerancia costera acotada para la generalización cartográfica, sin usar un radio respecto de Monte Longdon como sustituto del archipiélago.
+
+El fondo debe conservar la imagen de la bandera que apareció tras el partido contra Inglaterra, no una bandera parecida generada de nuevo.
+
+**Why:** El usuario rechazó el sustituto porque «la gracia es usar la bandera que vio miles de millones de personas tras el partido con Inglaterra». Indicó que recortó la imagen de una publicación sobre la transmisión televisiva.
+
+**How to apply:** No sustituir esa fotografía sin una nueva aprobación. Investigar la procedencia y las condiciones de uso de la captura concreta, sin confundir la autoría de la bandera con los derechos de una fotografía o transmisión.
