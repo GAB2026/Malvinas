@@ -723,7 +723,7 @@ function MainScreen() {
         ? locationCity
         : `${formatDegrees(location.lat, 'N', 'S')}  |  ${formatDegrees(location.lon, 'E', 'O')}`;
       const blob = arrived && place
-        ? await generateArrivalImage(place)
+        ? await generateArrivalImage(place, new Date(), isIOS)
         : await generateStoryImage(backgroundImg, distanceKm, label);
       const url = URL.createObjectURL(blob);
       setStoryText(locationShareText(arrived, formattedDistance));
@@ -856,8 +856,8 @@ function MainScreen() {
           {/* Distance display — shown when we have a location */}
           {!loading && location && arrived && place && (
             <div className="flex w-full flex-col items-center gap-3">
-              <ArrivalRecognition place={place} at={arrivalAt} />
-              <SourceBadge source={locationSource} city={place} />
+              <ArrivalRecognition place={place} at={arrivalAt} ios={isIOS} />
+              <SourceBadge source={locationSource} city={isIOS && place !== 'Puerto Argentino' ? null : place} />
             </div>
           )}
           {!loading && location && !arrived && (

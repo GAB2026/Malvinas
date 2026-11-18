@@ -1,5 +1,18 @@
 # Distancia Malvinas iOS
 
+## Reconocimiento de llegada para iPhone
+
+El proyecto incorpora la ilustración nueva aprobada por el usuario, con
+«Mención honorífica» y «Orden del Libertador», sin la leyenda inferior.
+Solo iOS utiliza esta variante; no se regeneraron los binarios Android.
+En Puerto Argentino se muestra «Lugar: Puerto Argentino». En cualquier otro
+punto de las Islas se omite completamente la línea de lugar. Fecha y hora
+locales se conservan en pantalla y en la imagen compartida, sin texto de ejemplo.
+Fuera de las Islas se mantiene el cálculo de distancia existente.
+
+Las comprobaciones de TypeScript, lógica y renderizado web no sustituyen
+la compilación firmada con Xcode ni las pruebas en un iPhone real.
+
 ## Estado
 
 Proyecto Capacitor para iOS 15 o superior, destinado a iPhone.

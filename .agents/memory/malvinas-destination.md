@@ -33,6 +33,12 @@ El reconocimiento debe incluir fecha y hora, sin la leyenda «Un encuentro con n
 
 **How to apply:** En las propuestas gráficas distinguir los datos de ejemplo de una ubicación y un momento reales; no presentar una imagen estática como detección ya implementada.
 
+Para iPhone el usuario eligió la nueva ilustración de la Orden, con «Mención honorífica» y «Orden del Libertador», y pidió quitar la aclaración inferior sobre reconocimiento simbólico.
+
+**Why:** El usuario aprobó expresamente ese diseño para iPhone, no un cambio de la versión Android.
+
+**How to apply:** Conservar esa elección gráfica para iOS, sin interpretar la generación de una ilustración nueva como una garantía legal sobre el uso de una condecoración oficial.
+
 Las capas de países de Natural Earth por sí solas no incluyen todas las islas exteriores; además, la costa generalizada puede omitir istmos estrechos.
 
 **Why:** Al comprobar la llegada, la capa de países omitía Beauchêne y Leones Marinos y dejaba una coordenada real de Borbón fuera del polígono costero.

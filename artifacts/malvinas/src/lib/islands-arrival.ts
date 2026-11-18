@@ -64,6 +64,11 @@ export function arrivalDateTime(at: Date): { date: string; time: string } {
   };
 }
 
+/** iPhone recognition omits the entire place row outside Puerto Argentino. */
+export function arrivalPlaceLine(place: string, ios = false): string | null {
+  return ios && place !== 'Puerto Argentino' ? null : `Lugar: ${place}`;
+}
+
 export function locationShareText(arrived: boolean, formattedDistance: string): string {
   return arrived
     ? 'Estoy en las Islas Malvinas Argentina. Las Malvinas son Argentinas.'

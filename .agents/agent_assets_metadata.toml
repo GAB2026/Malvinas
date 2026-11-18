@@ -1721,3 +1721,17 @@ mtime_ms = 1795025484490
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/0ce954c1-3d26-4831-b4f3-e3a20b8211e2/429ffc8c-df52-4f4e-bad1-925633583990"
 storage_version_token = "1795025499044320"
 content_type = "image/png"
+
+[[outputs]]
+id = "y_N7OYH4p2rgXyhavR39f"
+uri = "file://generated-artifacts/malvinas-ios-reconocimiento-verificado.jpg"
+type = "image"
+title = "Comprobación del reconocimiento para iPhone"
+description = "Comparación con datos de ejemplo: pantalla e imagen para compartir, en Puerto Argentino y en el resto de las Islas. No es una prueba en un iPhone físico."
+logical_id = "8ae04d3e-69e0-4da8-81b5-1d30d05b78a0"
+content_hash = "sha256:b37e35774564eb2857fa80db20f8b1243045af09de041e61036e59cd7e6aba95"
+size = 121634
+mtime_ms = 1795026048722
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/8ae04d3e-69e0-4da8-81b5-1d30d05b78a0/86b9cdd8-46f4-4faf-b936-2e4f3df82706"
+storage_version_token = "1795026118384443"
+content_type = "image/jpeg"

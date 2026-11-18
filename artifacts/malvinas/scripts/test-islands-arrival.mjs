@@ -10,7 +10,7 @@ const source = readFileSync(new URL('src/lib/islands-arrival.ts', root), 'utf8')
 const { outputText } = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 });
-const { isInMalvinas, arrivalPlace, arrivalDateTime, locationShareText } =
+const { isInMalvinas, arrivalPlace, arrivalPlaceLine, arrivalDateTime, locationShareText } =
   await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
 
 const inside = [
@@ -24,6 +24,10 @@ const inside = [
   ['Isla de los Leones Marinos', -52.43, -59.08],
   ['Isla Beauchêne', -52.916, -59.2],
 ];
+assert.equal(arrivalPlaceLine('Puerto Argentino', true), 'Lugar: Puerto Argentino');
+assert.equal(arrivalPlaceLine('Islas Malvinas, Argentina', true), null);
+assert.equal(arrivalPlaceLine('Darwin', true), null);
+assert.equal(arrivalPlaceLine('Islas Malvinas, Argentina', false), 'Lugar: Islas Malvinas, Argentina');
 const outside = [
   ['Buenos Aires', -34.6037, -58.3816],
   ['Ushuaia', -54.8019, -68.303],
