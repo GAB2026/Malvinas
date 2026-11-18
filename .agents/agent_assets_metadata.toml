@@ -1665,3 +1665,17 @@ mtime_ms = 1795007197316
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/3e1066d8-5866-4cf4-9791-e8ae00dd14c2/ba36f913-adba-46f5-a46f-ef5776fbaabd"
 storage_version_token = "1795007247889290"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "HHCYsTdTGMgJ7f2JzIn1N"
+uri = "file://attached_assets/orden_1794783999161.jpg"
+type = "image"
+title = "Orden del Libertador San Martín"
+description = "Imagen original que adjuntaste para el reconocimiento de llegada a las Islas Malvinas."
+logical_id = "f8fbab53-1530-42ca-8be8-3f6aaecaf6ee"
+content_hash = "sha256:5f8e949d584bd591ff1d71b06e68b7125acff015e584c6d17572da887bf47c3d"
+size = 24486
+mtime_ms = 1794783999465
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/f8fbab53-1530-42ca-8be8-3f6aaecaf6ee/9b0b65ef-35b6-4d12-902b-67a71a7c029b"
+storage_version_token = "1795023155261805"
+content_type = "image/jpeg"
