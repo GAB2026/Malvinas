@@ -3,6 +3,8 @@ workflows:
     name: Distancia Malvinas iOS
     max_build_duration: 60
     instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Malvinas iOS
     environment:
       xcode: 26.2
       ios_signing:
@@ -32,7 +34,9 @@ workflows:
           pnpm --filter @workspace/malvinas run ios:sync
 
       - name: Apply the App Store signing profile
-        script: xcode-project use-profiles
+        script: >-
+          xcode-project use-profiles
+          --custom-export-options='{"testFlightInternalTestingOnly": true}'
 
       - name: Archive and export the signed iPhone app
         script: |
@@ -47,3 +51,11 @@ workflows:
       - artifacts/malvinas/ios/App/build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
       - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        # Upload the build to App Store Connect only. Add it to an internal
+        # TestFlight group manually after Apple finishes processing it.
+        submit_to_testflight: false
+        submit_to_app_store: false
