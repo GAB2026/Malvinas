@@ -1,4 +1,5 @@
 import path from 'path';
+import { copyFileSync, readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
@@ -21,6 +22,7 @@ if (Number.isNaN(port) || port <= 0) {
 }
 
 const basePath = process.env.BASE_PATH;
+const iosBuild = process.env.MALVINAS_TARGET === 'ios';
 
 if (!basePath) {
   throw new Error(
@@ -30,11 +32,53 @@ if (!basePath) {
 
 export default defineConfig({
   base: basePath,
+  define: {
+    __MALVINAS_IOS_BUILD__: JSON.stringify(iosBuild),
+  },
   plugins: [
+    {
+      name: 'malvinas-ios-resources',
+      enforce: 'pre',
+      transform(code, id) {
+        if (iosBuild && id.split('?')[0] === path.resolve(import.meta.dirname, 'src/index.css')) {
+          return code.replace(/^@import url\('https:\/\/fonts\.googleapis\.com[^']+'\);\s*/m,
+            "@import './ios-fonts.css';\n");
+        }
+      },
+      transformIndexHtml(html) {
+        return iosBuild
+          ? html.replace(/^\s*<link[^>]+https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*$/gm, '')
+          : html;
+      },
+      generateBundle() {
+        if (!iosBuild) return;
+        this.emitFile({
+          type: 'asset', fileName: 'ios-build.json',
+          source: JSON.stringify({ target: 'ios', localFonts: true }),
+        });
+        for (const font of ['inter', 'merriweather']) {
+          this.emitFile({
+            type: 'asset', fileName: `licenses/${font}-OFL.txt`,
+            source: readFileSync(path.resolve(import.meta.dirname,
+              `node_modules/@fontsource-variable/${font}/LICENSE`), 'utf8'),
+          });
+        }
+      },
+      closeBundle() {
+        if (!iosBuild) return;
+        const output = path.resolve(import.meta.dirname, 'dist/public');
+        // Vite copies public/ verbatim. Replace its legacy photo and Android policy too.
+        copyFileSync(path.resolve(import.meta.dirname, 'src/assets/default-bg-ios.jpg'),
+          path.join(output, 'default-bg.jpg'));
+        copyFileSync(path.resolve(import.meta.dirname, 'public/privacy-ios.html'),
+          path.join(output, 'privacy.html'));
+      },
+    },
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
     VitePWA({
+      disable: iosBuild,
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'],
       manifest: {
@@ -103,6 +147,12 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
+      '@malvinas/background.jpg': path.resolve(import.meta.dirname,
+        iosBuild ? 'src/assets/default-bg-ios.jpg' : 'src/assets/default-bg.jpg'),
+      ...(iosBuild ? {
+        '../assets/arrival-recognition.jpg': path.resolve(import.meta.dirname, 'src/assets/arrival-recognition-ios.jpg'),
+        './assets/arrival-recognition.jpg': path.resolve(import.meta.dirname, 'src/assets/arrival-recognition-ios.jpg'),
+      } : {}),
       '@': path.resolve(import.meta.dirname, 'src'),
       '@assets': path.resolve(
         import.meta.dirname,

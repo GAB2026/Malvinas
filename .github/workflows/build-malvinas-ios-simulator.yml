@@ -64,7 +64,7 @@ jobs:
       - name: Compilar los archivos web
         env:
           PORT: '26085'
-        run: pnpm --filter @workspace/malvinas run build:cap
+        run: pnpm --filter @workspace/malvinas run build:ios
 
       - name: Sincronizar iOS y dependencias Swift
         run: pnpm --filter @workspace/malvinas run ios:sync
