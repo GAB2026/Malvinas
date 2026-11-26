@@ -17,7 +17,7 @@ import { PrivacyNotice } from './components/PrivacyNotice';
 import { ArrivalRecognition } from './components/ArrivalRecognition';
 import { arrivalPlace, isInMalvinas, locationShareText } from './lib/islands-arrival';
 import { generateArrivalImage } from './lib/arrival-image';
-import { ipOnIOS, reverseOnIOS, searchOnIOS } from './lib/ios-location';
+import { ipOnIOS, iosSearchError, reverseOnIOS, searchOnIOS } from './lib/ios-location';
 
 interface ShareDirectPlugin {
   share(options: { pkg: string; base64: string; mimeType: string; text: string }): Promise<void>;
@@ -448,6 +448,10 @@ function ManualForm({ onConfirm }: { onConfirm: (lat: number, lon: number, label
       const result = await geocodeCity(q);
       onConfirm(result.lat, result.lon, result.displayName);
     } catch (e: unknown) {
+      if (Capacitor.getPlatform() === 'ios') {
+        setError(iosSearchError(e));
+        return;
+      }
       const msg = e && typeof e === 'object' && 'code' in e && e.code === 'not-found'
         ? 'not-found' : e instanceof Error ? e.message : '';
       setError(msg === 'not-found'
@@ -915,7 +919,7 @@ function MainScreen() {
             <div className="w-full flex flex-col items-center gap-4 animate-in fade-in duration-500">
               <div className="flex flex-col items-center gap-2 text-center" data-testid="status-location">
                 <MapPin className="w-7 h-7 text-amber-400" />
-                <p className="text-white font-semibold text-sm">No se pudo detectar tu ubicacion</p>
+                <p className="text-white font-semibold text-sm">{isIOS && location ? 'Ingresar otra ubicación' : 'No se pudo detectar tu ubicacion'}</p>
                 <p className="text-white/60 text-xs">Ingresala manualmente para continuar</p>
               </div>
               <ManualForm onConfirm={handleManualConfirm} />
@@ -925,6 +929,15 @@ function MainScreen() {
 
         {/* Action Buttons */}
         <div className="w-full flex flex-col gap-3 animate-in slide-in-from-bottom-8 fade-in duration-700 delay-300 fill-mode-both pb-4">
+          {isIOS && !loading && !showManualForm && (
+            <button
+              onClick={() => setShowManualForm(true)}
+              data-testid="button-manual-location"
+              className="min-h-11 rounded-xl border border-white/30 px-4 py-3 text-white font-semibold"
+            >
+              Ingresar ubicación manualmente
+            </button>
+          )}
           <button
             onClick={fetchLocation}
             disabled={loading}

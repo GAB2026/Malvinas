@@ -13,6 +13,19 @@ const LocalGeocoder = registerPlugin<{
   search(options: { query: string }): Promise<GeocodedPlace>;
 }>('LocalGeocoder');
 
+/** Keep native retry/foreground instructions instead of calling every error a network failure. */
+export function iosSearchError(error: unknown): string {
+  const code = error && typeof error === 'object' && 'code' in error ? error.code : null;
+  switch (code) {
+    case 'not-found': return 'No se encontró esa ciudad. Intentá con un nombre más específico.';
+    case 'busy': return 'Esperá un momento antes de volver a buscar.';
+    case 'timeout': return 'La búsqueda tardó demasiado. Podés ingresar las coordenadas.';
+    case 'inactive': return 'Volvé a la app e intentá buscar de nuevo.';
+    case 'invalid-query': return 'Ingresá una localidad de hasta 300 caracteres.';
+    default: return 'Error al buscar. Verificá tu conexión e intentá de nuevo.';
+  }
+}
+
 /** Native Apple geocoding: no request to the public Nominatim service on iOS. */
 export async function reverseOnIOS(lat: number, lon: number): Promise<string | null> {
   try {

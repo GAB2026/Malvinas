@@ -57,8 +57,8 @@ final class IOSValidation: XCTestCase {
 
     @MainActor private func manual() async throws {
         _ = try await js("""
-        const buttons = [...document.querySelectorAll('button')];
-        buttons.find(b => /Ingresar.*manual|Cambiar ubicaci/i.test(b.textContent))?.click();
+        if (!document.querySelector('[data-testid="manual-form"]'))
+          document.querySelector('[data-testid="button-manual-location"]').click();
         return true;
         """)
         try await until("document.querySelector('[data-testid=\"manual-form\"]')")
@@ -84,7 +84,7 @@ final class IOSValidation: XCTestCase {
           return 'unexpected-success';
         } catch(e) { return String(e.code); }
         """)
-        XCTAssertNotEqual(denied as? String, "unexpected-success")
+        XCTAssertEqual(denied as? String, "OS-PLUG-GLOC-0003")
 
         // Actual JS -> registered Swift -> JS rejection, not a mocked implementation.
         for (method, options, code) in [
@@ -107,6 +107,14 @@ final class IOSValidation: XCTestCase {
         try await until("!document.querySelector('[data-testid=\"manual-form\"]')", seconds: 30)
         let label = try await js("return document.body.textContent")
         XCTAssertTrue((label as? String ?? "").contains("Buenos Aires"))
+
+        try await manual()
+        try await Task.sleep(nanoseconds: 1_100_000_000)
+        try await input("city", "zzqxxvvzznonexistentplace999999")
+        try await click("[data-testid=\"button-search-city\"]")
+        try await until("document.querySelector('[data-testid=\"manual-form-error\"]')", seconds: 30)
+        let notFound = try await js("return document.querySelector('[data-testid=\"manual-form-error\"]').textContent")
+        XCTAssertTrue((notFound as? String ?? "").contains("No se encontró"))
 
         for (lat, lon, place) in [
             ("-51,6938", "-57,86", true),  // Puerto Argentino
@@ -164,5 +172,17 @@ final class IOSValidation: XCTestCase {
         let attachment = XCTAttachment(image: snapshot)
         attachment.lifetime = .keepAlways
         add(attachment)
+
+        // Denied native GPS + unavailable IP: test the real fallback to manual input.
+        // Only the IP network failure is injected, not GPS, geocoding or app logic.
+        webView.configuration.userContentController.addUserScript(WKUserScript(source: """
+        const originalFetch = window.fetch;
+        window.fetch = (input, options) => String(input).includes('get.geojs.io')
+          ? Promise.reject(new TypeError('Simulated IP network unavailable'))
+          : originalFetch(input, options);
+        """, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        webView.reload()
+        try await ready()
+        try await until("document.querySelector('[data-testid=\"manual-form\"]')")
     }
 }

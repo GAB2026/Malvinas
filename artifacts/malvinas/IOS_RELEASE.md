@@ -27,8 +27,12 @@ Android conserva su nombre, identidad y secuencia de versiones; no se generó
 ni se actualizó un APK/AAB como parte de esta preparación de iPhone.
 
 La preparación del proyecto, el bundle web y las comprobaciones estáticas
-se pueden realizar aquí. **Todavía no hay un IPA firmado ni una compilación
-validada por Xcode.** No se debe afirmar que está aprobado para App Store.
+se pueden realizar aquí. **El target App, incluido el plugin local de
+geocodificación, ya compiló sin firma con Xcode 26.2 para simulador.**
+Eso no significa que todos los flujos estén validados ni que exista un IPA
+firmado. No se debe afirmar que está aprobado para App Store.
+El alcance y la evidencia de la ejecución están en
+[`docs/malvinas-ios-validation.md`](../../docs/malvinas-ios-validation.md).
 
 ### Actualización de ubicación y privacidad — 26 de noviembre de 2026
 
@@ -42,8 +46,8 @@ validada por Xcode.** No se debe afirmar que está aprobado para App Store.
   No hay consultas a Google Fonts en la compilación iOS.
 - `CLGeocoder` conserva compatibilidad con iOS 15–25 y sigue disponible, aunque
   está marcado como deprecado, en iOS 26. Su integración y el plugin local requieren
-  una compilación real de Xcode y pruebas en dispositivo; el chequeo TypeScript
-  no verifica Swift.
+  pruebas nativas y en dispositivo. El chequeo TypeScript no verifica Swift;
+  la compilación nativa de simulador se controla por separado.
 - La política de iPhone está en `public/privacy-ios.html` y
   `docs/malvinas-privacy-ios.html`. La compilación iOS también la sirve como
   `privacy.html`. **No se publicó en GitHub Pages ni se modificó App Store Connect.**
@@ -87,7 +91,11 @@ Los resultados se conservan 14 días. Si falla, revisar el log del paso y el
 diagnóstico descargable; la existencia de un artefacto no implica éxito.
 
 **No es un IPA para instalar en un iPhone, no está firmado y no se envía a
-TestFlight ni App Store.** Tampoco ejecuta pruebas de GPS o de compartir.
+TestFlight ni App Store.** Después de empaquetar, el workflow ejecuta las pruebas
+XCTest de GPS concedido/denegado, puente Swift, ingreso manual, llegada y panel
+de compartir. Revisar también ese resultado: un ZIP puede existir aunque una
+prueba haya fallado. No sustituye la prueba física de precisión reducida ni de
+las extensiones de WhatsApp, Instagram o TikTok.
 
 ## Compilar localmente con Xcode
 
