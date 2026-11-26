@@ -153,16 +153,32 @@ En el target App, sección Signing & Capabilities:
 Hace falta una membresía Apple Developer habilitada para distribuir.
 Crear el registro en App Store Connect con el identificador indicado y el nombre
 **Distancia Malvinas iOS** (sujeto a disponibilidad del nombre en Apple).
-Como el propietario solo tiene iPhone, la vía de compilación propuesta es
-**Xcode Cloud**: el script `ci_scripts/ci_post_clone.sh` instala el entorno
-necesario y prepara el bundle iOS después de que Apple clone el repositorio.
-Xcode Cloud administra la firma automáticamente al configurar el flujo en
-App Store Connect. No requiere poner certificados privados ni claves Apple en
-este repositorio. La configuración en Apple todavía debe hacerse y probarse.
-Crear el registro de la app y asociar el repositorio antes de configurar un
-flujo Xcode Cloud para el esquema `App`. Configurar TestFlight para distribución
-interna antes de cualquier distribución externa.
+Como el propietario solo tiene iPhone y eligió un servicio en la nube, se preparó
+`codemagic.yaml` para Codemagic, con un flujo manual de iOS que crea un IPA firmado
+para App Store y TestFlight. Usa la rama `ios-simulator-ci`, Node 22 y Xcode 26.2.
+No tiene una etapa de publicación ni inicia compilaciones automáticamente.
+
+Antes de iniciar el flujo, hay que añadir el repositorio a Codemagic, crear una
+clave de App Store Connect desde Users and Access > Integrations > App Store
+Connect API y guardarla directamente en la integración Developer Portal de
+Codemagic. No enviar el archivo `.p8` por chat, correo ni repositorio.
+Después, en Codemagic, crear un certificado Apple Distribution y obtener un
+perfil App Store para `ar.malvinas.distancia`; usar sus referencias de firma
+configuradas en Code signing identities. La clave y la firma se mantienen en
+Codemagic, no en GitHub ni en Replit. No revocar certificados existentes.
+
+El plan individual de Codemagic incluye 500 minutos de Mac M2 por mes; el uso
+excedente cuesta USD 0,095 por minuto si se habilita la facturación. No habilitar
+la facturación para este flujo. Consultar siempre los precios vigentes antes de
+iniciar builds.
+
+La generación del IPA no lo envía a Apple. La publicación posterior en TestFlight
+requiere agregar una etapa de publicación y aprobación explícita del usuario.
 La revisión de Apple es independiente de Google Play; no garantiza aprobación.
+
+Guías del proveedor: [compilar Ionic/Capacitor](https://docs.codemagic.io/yaml-quick-start/building-an-ionic-app/),
+[firma iOS](https://docs.codemagic.io/yaml-code-signing/signing-ios/) y
+[precios](https://docs.codemagic.io/billing/pricing/).
 
 La compilación no se sube automáticamente desde este repositorio. No activar
 la distribución TestFlight hasta revisar la ficha, App Privacy, la política

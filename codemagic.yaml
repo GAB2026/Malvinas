@@ -1,0 +1,49 @@
+workflows:
+  malvinas-ios-ipa:
+    name: Distancia Malvinas iOS
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: 26.2
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: ar.malvinas.distancia
+    scripts:
+      - name: Prepare and build the iOS web bundle
+        script: |
+          set -euo pipefail
+
+          if ! command -v node >/dev/null 2>&1 || [[ "$(node -p 'process.versions.node.split(`.`)[0]')" != "22" ]]; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install node@22
+            export PATH="$(brew --prefix node@22)/bin:$PATH"
+          fi
+          if [[ "$(node -p 'process.versions.node.split(`.`)[0]')" != "22" ]]; then
+            echo "Node.js 22 is required." >&2
+            exit 1
+          fi
+
+          npm install --global --prefix "$CM_BUILD_DIR/.codemagic-tools" pnpm@10.26.1
+          export PATH="$CM_BUILD_DIR/.codemagic-tools/bin:$PATH"
+
+          cd "$CM_BUILD_DIR"
+          pnpm install --frozen-lockfile
+          pnpm --filter @workspace/malvinas run typecheck
+          PORT=26085 pnpm --filter @workspace/malvinas run build:ios
+          pnpm --filter @workspace/malvinas run ios:sync
+
+      - name: Apply the App Store signing profile
+        script: xcode-project use-profiles
+
+      - name: Archive and export the signed iPhone app
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/artifacts/malvinas/ios/App"
+          xcode-project build-ipa \
+            --project App.xcodeproj \
+            --scheme App \
+            --archive-xcargs "CURRENT_PROJECT_VERSION=$BUILD_NUMBER"
+
+    artifacts:
+      - artifacts/malvinas/ios/App/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM

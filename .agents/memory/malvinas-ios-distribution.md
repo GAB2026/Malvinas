@@ -20,3 +20,9 @@ La revisión de servicios y privacidad para iPhone no autoriza a trasladar los c
 **Why:** Se eligió resolver la geocodificación de iPhone con el servicio nativo de Apple para evitar que el envío a App Store dependa de cumplir las condiciones del servidor público de Nominatim. Los proveedores anteriores de Android/web quedaron fuera de este cambio.
 
 **How to apply:** Evaluar y describir cada edición por los servicios que realmente usa. No afirmar que la revisión de iOS saneó las condiciones o la declaración de privacidad de Android.
+
+El usuario eligió Codemagic con el plan personal gratuito para compilar iOS porque solo dispone de iPhone. No habilitar facturación ni publicar en TestFlight sin aprobación explícita.
+
+**Why:** Xcode Cloud requiere una Mac para configurar el primer flujo; el usuario prefiere un servicio remoto y aprobó Codemagic usando el plan gratuito.
+
+**How to apply:** Mantener la compilación manual y separada de la distribución. El usuario debe conectar el repositorio y configurar la clave/firma de Apple directamente en Codemagic; nunca pedirlas por chat ni guardarlas en el repositorio.
