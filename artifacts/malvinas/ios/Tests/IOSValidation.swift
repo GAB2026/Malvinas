@@ -16,7 +16,11 @@ final class IOSValidation: XCTestCase {
 
     @MainActor private func js(_ body: String) async throws -> Any {
         let webView = try XCTUnwrap(findWebView(root.view))
-        return try await webView.callAsyncJavaScript(body, arguments: [:], in: nil, in: .page)
+        return try await withCheckedThrowingContinuation { continuation in
+            webView.callAsyncJavaScript(body, arguments: [:], in: nil, in: .page) { result in
+                continuation.resume(with: result)
+            }
+        }
     }
 
     @MainActor private func until(_ expression: String, seconds: Int = 30) async throws {
@@ -163,7 +167,9 @@ final class IOSValidation: XCTestCase {
             XCTAssertEqual(image.size.height, CGFloat(height))
             // Simulate the share controller's documented cancellation callback.
             sheet.completionWithItemsHandler?(nil, false, nil, nil)
-            await sheet.dismiss(animated: false)
+            await withCheckedContinuation { continuation in
+                sheet.dismiss(animated: false) { continuation.resume() }
+            }
             try await until("[...document.querySelectorAll('button')].find(b=>b.textContent==='Compartir historia')?.disabled === false")
             XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
         }
