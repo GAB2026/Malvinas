@@ -14,3 +14,9 @@ La edición iOS debe tener una denominación y numeración de versión diferenci
 **Why:** El usuario pidió cambiar el número de versión y la denominación para que no se confunda con la de Android.
 
 **How to apply:** Mantener la identificación y la secuencia de versiones de iPhone separadas; no renombrar ni renumerar Android al preparar una edición iOS.
+
+La revisión de servicios y privacidad para iPhone no autoriza a trasladar los cambios ni las conclusiones a Android.
+
+**Why:** Se eligió resolver la geocodificación de iPhone con el servicio nativo de Apple para evitar que el envío a App Store dependa de cumplir las condiciones del servidor público de Nominatim. Los proveedores anteriores de Android/web quedaron fuera de este cambio.
+
+**How to apply:** Evaluar y describir cada edición por los servicios que realmente usa. No afirmar que la revisión de iOS saneó las condiciones o la declaración de privacidad de Android.

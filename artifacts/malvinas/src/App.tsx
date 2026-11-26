@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import defaultBgUrl from './assets/default-bg.jpg';
+import defaultBgUrl from '@malvinas/background.jpg';
+import iosBgUrl from './assets/default-bg-ios.jpg';
 import iconWhatsApp from './assets/icon-whatsapp.jpg';
 import iconInstagram from './assets/icon-instagram.jpg';
 import iconTikTok from './assets/icon-tiktok.jpg';
@@ -16,6 +17,7 @@ import { PrivacyNotice } from './components/PrivacyNotice';
 import { ArrivalRecognition } from './components/ArrivalRecognition';
 import { arrivalPlace, isInMalvinas, locationShareText } from './lib/islands-arrival';
 import { generateArrivalImage } from './lib/arrival-image';
+import { ipOnIOS, reverseOnIOS, searchOnIOS } from './lib/ios-location';
 
 interface ShareDirectPlugin {
   share(options: { pkg: string; base64: string; mimeType: string; text: string }): Promise<void>;
@@ -108,8 +110,9 @@ async function fetchByGPS(): Promise<{ lat: number; lon: number }> {
   });
 }
 
-/** Try IP-based geolocation using ipapi.co (free, HTTPS, no key required). */
+/** Preserve Android/web behavior; iPhone uses the separately reviewed provider. */
 async function fetchByIP(): Promise<{ lat: number; lon: number; city: string; country: string }> {
+  if (__MALVINAS_IOS_BUILD__ || Capacitor.getPlatform() === 'ios') return ipOnIOS();
   const res = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(8000) });
   if (!res.ok) throw new Error('ip-api-failed');
   const data = await res.json();
@@ -127,6 +130,7 @@ async function fetchByIP(): Promise<{ lat: number; lon: number; city: string; co
 
 /** Reverse geocode coordinates to a locality and administrative-area label. */
 async function reverseGeocode(lat: number, lon: number): Promise<string | null> {
+  if (__MALVINAS_IOS_BUILD__ || Capacitor.getPlatform() === 'ios') return reverseOnIOS(lat, lon);
   try {
     const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&accept-language=es`;
     const res = await fetch(url, {
@@ -144,6 +148,7 @@ async function reverseGeocode(lat: number, lon: number): Promise<string | null> 
 
 /** Geocode a city name using OpenStreetMap Nominatim (free, no key). */
 async function geocodeCity(query: string): Promise<{ lat: number; lon: number; displayName: string }> {
+  if (__MALVINAS_IOS_BUILD__ || Capacitor.getPlatform() === 'ios') return searchOnIOS(query);
   const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&addressdetails=1&limit=1`;
   const res = await fetch(url, {
     headers: { 'Accept-Language': 'es', 'User-Agent': 'MalvinasApp/1.0' },
@@ -441,7 +446,8 @@ function ManualForm({ onConfirm }: { onConfirm: (lat: number, lon: number, label
       const result = await geocodeCity(q);
       onConfirm(result.lat, result.lon, result.displayName);
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : '';
+      const msg = e && typeof e === 'object' && 'code' in e && e.code === 'not-found'
+        ? 'not-found' : e instanceof Error ? e.message : '';
       setError(msg === 'not-found'
         ? 'No se encontró esa ciudad. Intentá con un nombre más específico.'
         : 'Error al buscar. Verificá tu conexion e intentá de nuevo.');
@@ -669,12 +675,16 @@ function MainScreen() {
   };
 
   useEffect(() => {
-    const savedBg = localStorage.getItem('malvinas-bg');
-    const bgSrc = savedBg ?? defaultBgUrl;
+    // An old saved photo must not override the approved iPhone illustration.
+    // The development-only preview changes the artwork, not the location provider.
+    const previewIOS = import.meta.env.DEV
+      && new URLSearchParams(window.location.search).get('preview') === 'iphone';
+    const savedBg = isIOS || previewIOS ? null : localStorage.getItem('malvinas-bg');
+    const bgSrc = isIOS || previewIOS ? iosBgUrl : savedBg ?? defaultBgUrl;
     setBackgroundUrl(bgSrc);
     const img = new Image();
-    img.src = bgSrc;
     img.onload = () => setBackgroundImage(img);
+    img.src = bgSrc;
     fetchLocation();
   }, []);
 

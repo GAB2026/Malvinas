@@ -2,6 +2,42 @@
 
 Fecha de consulta de fuentes: 18 de noviembre de 2026.
 
+## Actualización para la edición de iPhone — 26 de noviembre de 2026
+
+Las observaciones del cuerpo de este informe documentan el código anterior.
+La compilación específica de iPhone ahora:
+
+- Incluye una recreación nueva de la bandera, adaptada a retrato, no la fotografía
+  histórica; excluye del paquete las imágenes antiguas de bandera y medalla.
+- Usa geocodificación nativa de Apple para nombres y búsquedas de localidades.
+  No consulta Nominatim ni ipapi.co desde el paquete de iPhone.
+- Conserva la alternativa por IP usando GeoJS. Los términos consultados no la
+  limitan a evaluación ni a uso no comercial; prohíben usos ilícitos/abusivos y
+  permiten limitar o suspender el servicio. No se contrató ningún plan.
+- Incluye las tipografías localmente y sus licencias, sin consultas a Google Fonts.
+- Incorpora una política propia de iPhone, todavía no publicada en GitHub Pages.
+
+Fuentes consultadas para esta actualización:
+
+- https://www.geojs.io/tos/
+- https://www.geojs.io/privacy/
+- https://www.geojs.io/docs/general/
+- https://www.geojs.io/docs/v1/endpoints/geo/
+- https://developer.apple.com/documentation/corelocation/clgeocoder
+
+GeoJS indica que no conserva registros de acceso, mantiene registros de error
+anonimizados y utiliza Cloudflare. No se deduce de ello un borrado inmediato en toda
+la cadena de proveedores. Apple advierte que la geocodificación usa la red y está
+limitada por frecuencia. La app reutiliza resultados en memoria y evita peticiones
+simultáneas; no realiza consultas en segundo plano.
+
+**No equivale a una autorización jurídica general ni a una aprobación de Apple.**
+Sigue pendiente revisar la presentación de la Orden, validar los datos y el plugin
+nativo con Xcode/iPhone, publicar la política de iOS y contrastar la ficha App Privacy
+con el comportamiento final. No se publicó ninguna declaración ni se subió un IPA.
+Los problemas descritos a continuación siguen siendo pertinentes para Android/web,
+cuyo comportamiento no se modificó en esta preparación.
+
 ## Alcance y conclusión
 
 Revisión del código actual y de las condiciones públicas de los proveedores.

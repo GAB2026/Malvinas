@@ -1,10 +1,12 @@
 import {
   Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger,
 } from '@/components/ui/dialog';
+import { Capacitor } from '@capacitor/core';
 
-/** Bundled HTML is available offline in Android, without leaving the current screen. */
+/** Bundled platform-specific HTML is available offline, in the current screen. */
 export function PrivacyNotice() {
-  const policyUrl = `${import.meta.env.BASE_URL}privacy.html`;
+  const policyUrl = `${import.meta.env.BASE_URL}${Capacitor.getPlatform() === 'ios'
+    ? 'privacy-ios.html' : 'privacy.html'}`;
   return (
     <Dialog>
       <DialogTrigger asChild>

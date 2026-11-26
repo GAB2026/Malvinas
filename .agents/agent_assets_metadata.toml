@@ -1763,3 +1763,17 @@ mtime_ms = 1795040724257
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/6a99a733-ab43-4db3-a5e4-eb0323eea0a5/9256d6e5-2219-4817-a038-d311fa3221f4"
 storage_version_token = "1795040748390387"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "pqJrhmJiTIr8zNnYXH6pO"
+uri = "file://generated-artifacts/malvinas-iphone-vista-fondo.jpg"
+type = "image"
+title = "Vista del fondo nuevo para iPhone"
+description = "Comprobación visual en navegador con la nueva bandera. No es una captura de una app compilada en iPhone."
+logical_id = "307121b6-08df-422f-885a-f72f41511a3d"
+content_hash = "sha256:4c248eed4bef06c7720ab9526918d3ebc2e7cf6c427a30ca73768f9f85f1ab8f"
+size = 31800
+mtime_ms = 1795700315327
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/307121b6-08df-422f-885a-f72f41511a3d/4f820b53-b8d0-4897-b0b0-9e016a94fb39"
+storage_version_token = "1795700356511263"
+content_type = "image/jpeg"
