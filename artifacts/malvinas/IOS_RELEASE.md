@@ -153,9 +153,21 @@ En el target App, sección Signing & Capabilities:
 Hace falta una membresía Apple Developer habilitada para distribuir.
 Crear el registro en App Store Connect con el identificador indicado y el nombre
 **Distancia Malvinas iOS** (sujeto a disponibilidad del nombre en Apple).
-En Xcode: Product > Archive > Distribute App > App Store Connect.
-Probar primero mediante TestFlight y luego enviar a revisión.
+Como el propietario solo tiene iPhone, la vía de compilación propuesta es
+**Xcode Cloud**: el script `ci_scripts/ci_post_clone.sh` instala el entorno
+necesario y prepara el bundle iOS después de que Apple clone el repositorio.
+Xcode Cloud administra la firma automáticamente al configurar el flujo en
+App Store Connect. No requiere poner certificados privados ni claves Apple en
+este repositorio. La configuración en Apple todavía debe hacerse y probarse.
+Crear el registro de la app y asociar el repositorio antes de configurar un
+flujo Xcode Cloud para el esquema `App`. Configurar TestFlight para distribución
+interna antes de cualquier distribución externa.
 La revisión de Apple es independiente de Google Play; no garantiza aprobación.
+
+La compilación no se sube automáticamente desde este repositorio. No activar
+la distribución TestFlight hasta revisar la ficha, App Privacy, la política
+pública y las pruebas del paquete. El usuario deberá aprobar explícitamente
+cualquier envío o distribución.
 
 Antes del envío se deben completar:
 
