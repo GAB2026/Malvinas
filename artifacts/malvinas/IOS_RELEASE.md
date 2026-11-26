@@ -72,7 +72,9 @@ carpeta ios: Swift Package Manager referencia dependencias de node_modules.
 ## Compilación de simulador en GitHub
 
 El workflow **Malvinas iOS - Simulador sin firma** usa un servidor macOS con
-Xcode 26.2, Node 22 y pnpm 10.26.1. No usa certificados, perfiles, secretos de
+Xcode 26.2 en `macos-15-intel`, Node 22 y pnpm 10.26.1. El servidor Intel
+compila para el simulador ARM64; el archivo sigue destinado a Mac Apple Silicon.
+No usa certificados, perfiles, secretos de
 Apple ni publica releases. No ejecuta el workflow de Android.
 
 En GitHub, abrir **Actions**, elegir ese workflow y consultar su ejecución.
