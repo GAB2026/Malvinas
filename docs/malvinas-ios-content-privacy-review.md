@@ -32,8 +32,10 @@ limitada por frecuencia. La app reutiliza resultados en memoria y evita peticion
 simultáneas; no realiza consultas en segundo plano.
 
 **No equivale a una autorización jurídica general ni a una aprobación de Apple.**
+La compilación nativa con Xcode 26.2 para simulador pasó el 26 de noviembre de 2026
+([resultado](https://github.com/GAB2026/Malvinas/actions/runs/45838645200)).
 Sigue pendiente revisar la presentación de la Orden, validar los datos y el plugin
-nativo con Xcode/iPhone, publicar la política de iOS y contrastar la ficha App Privacy
+nativo en ejecución, probar un iPhone real, publicar la política de iOS y contrastar la ficha App Privacy
 con el comportamiento final. No se publicó ninguna declaración ni se subió un IPA.
 Los problemas descritos a continuación siguen siendo pertinentes para Android/web,
 cuyo comportamiento no se modificó en esta preparación.

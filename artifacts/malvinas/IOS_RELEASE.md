@@ -27,8 +27,24 @@ Android conserva su nombre, identidad y secuencia de versiones; no se generó
 ni se actualizó un APK/AAB como parte de esta preparación de iPhone.
 
 La preparación del proyecto, el bundle web y las comprobaciones estáticas
-se pueden realizar aquí. **Todavía no hay un IPA firmado ni una compilación
-validada por Xcode.** No se debe afirmar que está aprobado para App Store.
+se pueden realizar aquí. **La edición actual compiló correctamente con Xcode
+26.2 para el simulador ARM64. Todavía no hay un IPA firmado ni pruebas de
+ejecución en simulador o iPhone real.** No se debe afirmar que está aprobado para App Store.
+
+### Validación nativa — 26 de noviembre de 2026
+
+- [Ejecución correcta de Xcode](https://github.com/GAB2026/Malvinas/actions/runs/45838645200).
+- Pasaron instalación con lockfile, TypeScript, compilación web específica,
+  sincronización iOS, compilación nativa y comprobación de identidad.
+- El nuevo plugin Swift de geocodificación y el controlador registrado en el
+  storyboard quedaron incluidos en la compilación.
+- Se generó `malvinas-ios-1.0.0-simulator-arm64`, descargable desde esa ejecución.
+  Contiene una app para el simulador, no un IPA instalable en un iPhone.
+- El primer intento no consiguió servidor ARM64 por falta de capacidad de GitHub.
+  El reintento usó un servidor Intel para compilar el destino ARM64.
+- Esto comprueba compilación y empaquetado, no comunicación del plugin en ejecución,
+  permisos GPS, exactitud de ubicación ni el panel de compartir.
+- No se ejecutó la compilación Android ni se publicó la política o un envío a Apple.
 
 ### Actualización de ubicación y privacidad — 26 de noviembre de 2026
 
@@ -42,8 +58,8 @@ validada por Xcode.** No se debe afirmar que está aprobado para App Store.
   No hay consultas a Google Fonts en la compilación iOS.
 - `CLGeocoder` conserva compatibilidad con iOS 15–25 y sigue disponible, aunque
   está marcado como deprecado, en iOS 26. Su integración y el plugin local requieren
-  una compilación real de Xcode y pruebas en dispositivo; el chequeo TypeScript
-  no verifica Swift.
+  pruebas en dispositivo. La compilación de Xcode pasó; el chequeo TypeScript
+  por sí solo no verifica Swift ni su ejecución.
 - La política de iPhone está en `public/privacy-ios.html` y
   `docs/malvinas-privacy-ios.html`. La compilación iOS también la sirve como
   `privacy.html`. **No se publicó en GitHub Pages ni se modificó App Store Connect.**
@@ -72,7 +88,9 @@ carpeta ios: Swift Package Manager referencia dependencias de node_modules.
 ## Compilación de simulador en GitHub
 
 El workflow **Malvinas iOS - Simulador sin firma** usa un servidor macOS con
-Xcode 26.2, Node 22 y pnpm 10.26.1. No usa certificados, perfiles, secretos de
+Xcode 26.2 en `macos-15-intel`, Node 22 y pnpm 10.26.1. El servidor Intel
+compila para el simulador ARM64; el archivo sigue destinado a Mac Apple Silicon.
+No usa certificados, perfiles, secretos de
 Apple ni publica releases. No ejecuta el workflow de Android.
 
 En GitHub, abrir **Actions**, elegir ese workflow y consultar su ejecución.
