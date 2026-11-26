@@ -1,17 +1,54 @@
 # Distancia Malvinas iOS
 
+## Reconocimiento de llegada para iPhone
+
+El proyecto incorpora la ilustración nueva aprobada por el usuario, con
+«Mención honorífica» y «Orden del Libertador», sin la leyenda inferior.
+Solo iOS utiliza esta variante; no se regeneraron los binarios Android.
+También incorpora una recreación nueva de la bandera: tela blanca y letras negras
+altas y estrechas. No es la fotografía del partido ni se presenta como tal.
+La adaptación a retrato conserva todas las letras. No se incluyen las dos
+fotografías antiguas en el paquete específico de iPhone.
+En Puerto Argentino se muestra «Lugar: Puerto Argentino». En cualquier otro
+punto de las Islas se omite completamente la línea de lugar. Fecha y hora
+locales se conservan en pantalla y en la imagen compartida, sin texto de ejemplo.
+Fuera de las Islas se mantiene el cálculo de distancia existente.
+
+Las comprobaciones de TypeScript, lógica y renderizado web no sustituyen
+la compilación firmada con Xcode ni las pruebas en un iPhone real.
+
 ## Estado
 
 Proyecto Capacitor para iOS 15 o superior, destinado a iPhone.
 Nombre para iPhone y App Store: **Distancia Malvinas iOS**.
 Versión iOS **1.0.0**, compilación **1**, identificador `ar.malvinas.distancia`.
 Está basada en las funciones de Android 1.2.10, pero su numeración es independiente.
-Android conserva el nombre **Distancia a Las Malvinas**, la versión **1.2.10**
-y el código de versión **23**.
+Android conserva su nombre, identidad y secuencia de versiones; no se generó
+ni se actualizó un APK/AAB como parte de esta preparación de iPhone.
 
 La preparación del proyecto, el bundle web y las comprobaciones estáticas
 se pueden realizar aquí. **Todavía no hay un IPA firmado ni una compilación
 validada por Xcode.** No se debe afirmar que está aprobado para App Store.
+
+### Actualización de ubicación y privacidad — 26 de noviembre de 2026
+
+- iPhone usa el servicio nativo de Apple para geocodificar coordenadas y buscar
+  localidades; no utiliza el servidor público de Nominatim.
+- Conserva GPS → ubicación aproximada por IP → ingreso manual. La alternativa IP
+  usa GeoJS por HTTPS, sin cuenta, clave ni contratación de un plan. Se revisaron
+  sus términos públicos: https://www.geojs.io/tos/ y privacidad:
+  https://www.geojs.io/privacy/ . No se garantiza disponibilidad ni exactitud.
+- Las fuentes Inter y Merriweather se incluyen localmente con sus licencias OFL.
+  No hay consultas a Google Fonts en la compilación iOS.
+- `CLGeocoder` conserva compatibilidad con iOS 15–25 y sigue disponible, aunque
+  está marcado como deprecado, en iOS 26. Su integración y el plugin local requieren
+  una compilación real de Xcode y pruebas en dispositivo; el chequeo TypeScript
+  no verifica Swift.
+- La política de iPhone está en `public/privacy-ios.html` y
+  `docs/malvinas-privacy-ios.html`. La compilación iOS también la sirve como
+  `privacy.html`. **No se publicó en GitHub Pages ni se modificó App Store Connect.**
+- La política Android/web original no se cambió. Sus servicios y las cuestiones
+  pendientes de esa edición no se consideran resueltos por estos cambios de iOS.
 
 ## Funciones conservadas
 
@@ -58,13 +95,17 @@ Desde la raíz del repositorio:
 
 ```sh
 pnpm install --frozen-lockfile
-PORT=26085 pnpm --filter @workspace/malvinas run build:cap
+PORT=26085 pnpm --filter @workspace/malvinas run build:ios
 pnpm --filter @workspace/malvinas run ios:sync
 pnpm --filter @workspace/malvinas run ios:open
 ```
 
 Se abre `ios/App/App.xcodeproj`; el proyecto usa Swift Package Manager,
 no necesita CocoaPods. Dejar que Xcode resuelva las dependencias.
+
+Usar siempre `build:ios`, no `build:cap`, para preparar el contenido de iPhone.
+`ios:sync` comprueba la marca de compilación, las imágenes, las fuentes locales
+y la política antes de copiar recursos. Se detiene ante un bundle genérico.
 
 En el target App, sección Signing & Capabilities:
 
@@ -79,6 +120,9 @@ En el target App, sección Signing & Capabilities:
 
 - Primer inicio: conceder GPS, comprobar la distancia y generar una imagen.
 - Denegar GPS: comprobar IP o ingreso manual sin cierre de la aplicación.
+- Probar Ubicación exacta desactivada, una búsqueda por localidad y una búsqueda
+  sin resultados. Verificar que Apple devuelva los niveles administrativos
+  disponibles y que no se invente un partido cuando el proveedor no lo informa.
 - Probar con Localización global desactivada y sin conexión.
 - Reabrir desde segundo plano y comprobar botones/estado.
 - Compartir historia 9:16 e imagen Feed 4:5 con cada app instalada.
@@ -97,14 +141,16 @@ La revisión de Apple es independiente de Google Play; no garantiza aprobación.
 
 Antes del envío se deben completar:
 
-- Política de privacidad pública y accesible, revisada para iOS.
-  **No reutilizar sin revisar `public/privacy.html`: actualmente contiene
-  afirmaciones que no reflejan los servicios usados por el código.**
-- Explicar la consulta a ipapi.co (IP), a Nominatim (coordenadas o ciudad para
-  geocodificación) y a Google Fonts, además de los archivos locales.
+- Publicar la política específica de iPhone desde `docs/malvinas-privacy-ios.html`
+  y verificar su URL antes de actualizar App Store Connect. No declarar que la URL
+  actual de Android ya muestra este texto. Mantener alineadas las dos copias de iOS.
+- Explicar la geocodificación de Apple, GeoJS/Cloudflare para IP y los archivos locales.
 - Confirmar un correo real de soporte y las URL públicas del propietario.
 - Completar App Privacy con las prácticas reales, incluidas las de terceros.
   El manifiesto de APIs requerido no sustituye esas declaraciones.
+- Revalidar las categorías de ubicación y el vínculo con la identidad con los
+  proveedores definitivos. No reutilizar automáticamente las respuestas anteriores,
+  ni marcar «no recopilamos datos» solo porque el cálculo es local.
 - Capturas reales de iPhone, descripción, categoría, clasificación de edad,
   derechos de las imágenes y notas para el revisor.
 - Verificar requisitos vigentes de SDK y privacidad en App Store Connect.

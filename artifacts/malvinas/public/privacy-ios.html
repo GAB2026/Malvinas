@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malvinas para iPhone — Política de privacidad</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; padding: 32px 22px 64px; max-width: 720px; background: #0a1628; color: #dbe6f5; font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    h1 { font-size: 23px; line-height: 1.3; }
+    h2 { margin-top: 28px; font-size: 18px; }
+    p, li { color: #b6c6dc; }
+    a { color: #8dc9ff; overflow-wrap: anywhere; }
+    li { margin-bottom: 8px; }
+    .summary { background: #152c48; border-left: 3px solid #74acdf; padding: 14px; }
+    .updated { margin-top: 36px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>Malvinas para iPhone<br>Política de privacidad</h1>
+  <p>Esta política corresponde a la edición para iPhone de Distancia a Las Malvinas,
+    presentada como Distancia Malvinas iOS. Explica el uso de ubicación y de los servicios externos.
+    La edición Android y la web tienen su <a href="https://gab2026.github.io/Malvinas/malvinas-privacy.html">política específica</a>.</p>
+  <p class="summary"><strong>Resumen:</strong> la distancia se calcula en tu iPhone.
+    Para identificar una localidad o buscarla por su nombre, la app utiliza los servicios de
+    geocodificación de Apple. Cuando no obtiene la ubicación del dispositivo, intenta una
+    ubicación aproximada por IP mediante GeoJS; si falla, permite el ingreso manual.
+    Las tipografías y las imágenes incluidas se cargan desde la app, sin descargarlas de Google Fonts.</p>
+
+  <h2>Ubicación y finalidad</h2>
+  <p>La app solicita acceso a la ubicación mientras está en uso. iOS puede proporcionar una
+    ubicación precisa o aproximada, según el permiso que elijas. Se utiliza para calcular
+    la distancia a las Islas Malvinas, identificar la localidad, partido o jurisdicción equivalente,
+    provincia o región y país y, si corresponde, mostrar el reconocimiento de llegada.
+    No se solicita ubicación en segundo plano ni se realiza seguimiento continuo.</p>
+  <ul>
+    <li>El cálculo de distancia y la detección geográfica de llegada se realizan en el dispositivo.</li>
+    <li>La consulta de nombre de lugar transmite latitud y longitud al servicio de geocodificación de Apple.
+      Si escribís una localidad en la búsqueda manual, se transmite ese texto a Apple.</li>
+    <li>Si no obtenemos ubicación del dispositivo, se consulta GeoJS por HTTPS. GeoJS recibe tu
+      dirección IP y los datos técnicos de la conexión; no se envían las coordenadas GPS ni
+      la localidad escrita en la búsqueda a ese servicio.</li>
+    <li>La ubicación por IP es aproximada y puede corresponder al proveedor de Internet o a una VPN,
+      no a tu ubicación real. Podés corregirla con el ingreso manual.</li>
+    <li>Ingresar latitud y longitud manualmente no necesita una búsqueda de localidad en Internet.</li>
+  </ul>
+
+  <h2>Servicios externos</h2>
+  <p>Las conexiones de estos servicios pueden transmitir la IP y metadatos técnicos.
+    Sus prácticas y plazos de conservación se rigen por sus propias políticas; no prometemos
+    que todos los datos se eliminen en tiempo real.</p>
+  <ul>
+    <li><strong>Apple:</strong> proporciona los servicios de Localización y geocodificación.
+      Las consultas de geocodificación requieren acceso a la red.
+      <a href="https://www.apple.com/legal/privacy/data/es/location-services/">Localización y privacidad</a>
+      y <a href="https://www.apple.com/legal/privacy/es/">política de privacidad de Apple</a>.</li>
+    <li><strong>GeoJS:</strong> devuelve una ubicación aproximada de la IP. Su política indica
+      que no mantiene registros de acceso, que conserva registros de errores anonimizados
+      y que el tráfico pasa por Cloudflare. Esto no equivale a una garantía sobre los
+      registros técnicos de todos sus proveedores.
+      <a href="https://www.geojs.io/privacy/">Política de privacidad de GeoJS</a>
+      y <a href="https://www.cloudflare.com/privacypolicy/">privacidad de Cloudflare</a>.</li>
+  </ul>
+  <p>La edición de iPhone no consulta el servidor público de Nominatim ni ipapi.co,
+    no descarga tipografías desde Google Fonts y no utiliza la comprobación de
+    actualizaciones de Google Play. Apple gestiona las descargas y actualizaciones mediante App Store.</p>
+
+  <h2>Imágenes y función de compartir</h2>
+  <p>Las imágenes se generan en tu iPhone. Según tu ubicación, incluyen distancia o el
+    reconocimiento de llegada, descripción geográfica cuando corresponde, fecha y hora.
+    La vista previa no publica nada. Solo se entrega una imagen a otra app cuando elegís
+    compartirla en el panel de iOS. La aplicación destinataria trata el archivo y su contenido
+    según sus propias condiciones.</p>
+  <p>No solicitamos acceso a toda tu fototeca. El archivo temporal usado para compartir se
+    intenta eliminar al cerrar el panel. Una imagen guardada o compartida fuera de la app
+    permanece en la galería o aplicación destinataria hasta que la elimines allí.</p>
+
+  <h2>Almacenamiento, conservación y eliminación</h2>
+  <p>No ofrecemos cuentas ni administramos una base de datos de ubicaciones. Las coordenadas,
+    nombres y resultados de las búsquedas se mantienen en la memoria de la sesión.
+    Las respuestas del proveedor de IP pueden reutilizarse durante un minuto para reducir
+    consultas, sin guardar la dirección IP en un historial propio. La app no utiliza
+    una caché web de funcionamiento sin conexión en la edición nativa de iPhone.</p>
+  <p>Pueden existir preferencias locales y archivos temporales de las funciones de compartir.
+    Para retirar la app y sus datos locales en iOS, usá <strong>Eliminar app</strong>, no
+    <strong>Desinstalar app</strong>, que puede conservar documentos y datos.
+    Esto no elimina copias compartidas ni registros que correspondan a los proveedores externos.</p>
+
+  <h2>Permisos y controles</h2>
+  <p>Podés cambiar el permiso en Ajustes de iPhone → Privacidad y seguridad → Localización
+    → la app, incluida la opción Ubicación exacta. Si denegás el permiso, la app puede usar
+    la alternativa por IP descrita arriba o permitir el ingreso manual. Para no realizar
+    conexiones, desactivá el acceso a la red del dispositivo; el ingreso de coordenadas y
+    el cálculo de distancia pueden funcionar sin conexión.</p>
+
+  <h2>Publicidad, seguimiento y menores</h2>
+  <p>No incorporamos publicidad, IDFA, cuentas ni SDKs propios de analíticas o reportes de errores.
+    No vendemos ubicaciones ni las utilizamos para publicidad dirigida o seguimiento entre apps.
+    Estas afirmaciones no sustituyen las políticas de los proveedores externos.</p>
+  <p>La app no está dirigida específicamente a menores de 13 años, no solicita la edad y no crea
+    perfiles de menores. La clasificación por edades del contenido no elimina las prácticas
+    de ubicación descritas en esta política.</p>
+
+  <h2>Contacto y cambios</h2>
+  <p>Para consultas sobre privacidad, escribinos a
+    <a href="mailto:gabengoa@gmail.com">gabengoa@gmail.com</a>.
+    Si cambian las prácticas, actualizaremos esta política y su fecha. Un uso nuevo que
+    requiera consentimiento deberá informarse antes de comenzar.</p>
+  <p class="updated">Última actualización: 26 de noviembre de 2026.</p>
+</body>
+</html>

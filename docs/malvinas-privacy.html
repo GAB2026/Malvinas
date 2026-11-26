@@ -53,68 +53,121 @@
 
   <p>
     Distancia a Las Malvinas ("la App") es una aplicación que calcula y muestra
-    la distancia desde tu ubicación actual hasta las Islas Malvinas (Falkland Islands).
+    la distancia desde tu ubicación actual hasta las Islas Malvinas.
     Esta política explica qué datos accede la App y cómo los utiliza.
   </p>
 
   <div class="highlight">
-    <strong>Resumen:</strong> La App usa tu ubicación para calcular la distancia.
-    Esa información nunca abandona tu dispositivo ni se envía a ningún servidor externo.
+    <strong>Resumen:</strong> la distancia se calcula en tu dispositivo. Para identificar
+    la localidad, partido o jurisdicción equivalente, provincia o región y país, la App envía las coordenadas a
+    Nominatim (OpenStreetMap). Si corresponde usar ubicación aproximada por IP,
+    consulta ipapi.co. También puede descargar tipografías de Google Fonts.
   </div>
 
-  <h2>Datos que NO recopilamos</h2>
-  <ul>
-    <li>No recopilamos, almacenamos ni transmitimos datos personales.</li>
-    <li>No usamos servicios de analíticas ni reportes de errores.</li>
-    <li>No mostramos publicidad.</li>
-    <li>No utilizamos tecnologías de seguimiento (cookies, fingerprinting, etc.).</li>
-    <li>No creamos perfiles de usuario ni compartimos datos con terceros.</li>
-  </ul>
-
-  <h2>Permiso de ubicación</h2>
+  <h2>Ubicación y finalidad de uso</h2>
   <p>
-    La App solicita acceso a tu ubicación (<code>ACCESS_FINE_LOCATION</code> y
-    <code>ACCESS_COARSE_LOCATION</code>) exclusivamente para calcular la distancia
-    en tiempo real desde donde te encontrás hasta las Islas Malvinas.
+    La App solicita ubicación precisa o aproximada
+    (<code>ACCESS_FINE_LOCATION</code> y <code>ACCESS_COARSE_LOCATION</code>)
+    para calcular la distancia hasta las Islas Malvinas e identificar tu jurisdicción.
+    Realiza consultas puntuales al abrirse o al actualizar la ubicación; no solicita
+    permiso de ubicación en segundo plano ni realiza seguimiento continuo.
+    Las coordenadas y la etiqueta de ubicación se usan en la sesión actual.
   </p>
   <ul>
-    <li>La ubicación se procesa localmente en el dispositivo.</li>
-    <li>No se envía a ningún servidor externo.</li>
-    <li>No se almacena ni registra en ningún momento.</li>
-    <li>Podés denegar o revocar el permiso en cualquier momento desde los ajustes del sistema;
-        la App seguirá funcionando pero sin actualizar la distancia en tiempo real.</li>
+    <li>El cálculo de distancia se realiza localmente.</li>
+    <li>Para obtener la descripción geográfica, se envían latitud y longitud a Nominatim.</li>
+    <li>Si ingresás una localidad manualmente, ese texto se envía a Nominatim para buscar sus coordenadas.</li>
+    <li>Podés rechazar o revocar el permiso en los ajustes de Android. Si lo rechazás,
+        la App intenta estimar tu ubicación por IP. Si no puede obtenerla,
+        ofrece el ingreso manual.</li>
   </ul>
 
-  <h2>Mapa y tiles de mapa</h2>
+  <h2>Servicios externos y datos transmitidos</h2>
   <p>
-    El mapa interactivo utiliza tiles provistos por
-    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
-    a través de servidores públicos de teselas. Al cargar el mapa, tu dispositivo realiza
-    solicitudes estándar HTTPS a esos servidores para descargar las imágenes del mapa.
-    Esas solicitudes no incluyen tu ubicación — solo las coordenadas del área del mapa
-    que estás visualizando.
+    Estas conexiones usan HTTPS. Como parte de una conexión a Internet, los proveedores
+    reciben la dirección IP y los metadatos técnicos de la solicitud. No podemos
+    garantizar que no mantengan registros: su tratamiento y conservación se rigen
+    por las políticas de cada proveedor.
+  </p>
+  <ul>
+    <li><strong>Nominatim / OpenStreetMap:</strong> recibe las coordenadas para obtener
+        una descripción geográfica, o el nombre de localidad que ingresás para buscarla.
+        <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">Política de privacidad de OpenStreetMap Foundation</a>.</li>
+    <li><strong>ipapi.co:</strong> recibe la conexión desde tu IP y devuelve una ubicación
+        aproximada cuando se usa esa alternativa. La consulta por IP no incluye tus
+        coordenadas GPS.
+        <a href="https://ipapi.co/privacy/" target="_blank" rel="noopener noreferrer">Política de privacidad de ipapi.co</a>.</li>
+    <li><strong>Google Fonts:</strong> puede recibir tu IP y datos técnicos al descargar
+        las tipografías de la interfaz. No se incluyen las coordenadas en esas solicitudes.
+        <a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener noreferrer">Privacidad de Google Fonts</a>.</li>
+    <li><strong>Google Play:</strong> en Android, la App consulta si hay una actualización
+        disponible. La consulta la gestiona la biblioteca de Google Play; no le enviamos
+        las coordenadas a través de esa función.
+        <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">Política de privacidad de Google</a>.</li>
+  </ul>
+
+  <h2>Imágenes y función de compartir</h2>
+  <p>
+    La imagen para compartir se genera en tu dispositivo e incluye distancia,
+    descripción de ubicación, fecha y hora. Solo se entrega a otra aplicación cuando
+    elegís compartirla. La aplicación destinataria, como WhatsApp, Instagram o TikTok,
+    trata la imagen y los datos que contiene conforme a sus propias condiciones.
+    Crear una vista previa no publica automáticamente la imagen.
+  </p>
+
+  <h2>Almacenamiento, conservación y eliminación</h2>
+  <p>
+    No ofrecemos cuentas de usuario ni administramos una base de datos de ubicaciones.
+    Esto no elimina las solicitudes a los proveedores descritos arriba.
+    Las imágenes generadas para compartir pueden guardarse como archivos temporales
+    en la caché de la App. Las preferencias o un fondo previamente guardado pueden
+    permanecer en el almacenamiento local del dispositivo.
+  </p>
+  <p>
+    En la versión web instalable, la caché de funcionamiento sin conexión puede
+    conservar respuestas de ipapi.co y Nominatim que contienen información de ubicación.
+    Está configurada para reutilizar respuestas de ipapi.co durante una hora y de
+    Nominatim durante un día, y tipografías durante treinta días. Estos plazos regulan
+    la reutilización de la caché, no la conservación de datos en los servidores de
+    los proveedores ni una garantía de borrado físico inmediato.
+  </p>
+  <p>
+    Podés borrar la caché o los datos de la App desde los ajustes del dispositivo.
+    Borrar los datos también elimina las preferencias locales. Si descargás o
+    compartís una imagen, sus copias fuera de la App no se eliminan al borrar la caché
+    o desinstalar; debés gestionarlas en la galería o aplicación destinataria.
+    Para los registros conservados por los proveedores, consultá sus políticas y
+    canales de contacto.
+  </p>
+
+  <h2>Publicidad y seguimiento</h2>
+  <p>
+    No integramos publicidad, cuentas de usuario ni SDKs propios de analíticas o
+    reportes de errores. No vendemos datos de ubicación. Estas afirmaciones no
+    sustituyen las prácticas de los servicios externos indicados en esta política.
   </p>
 
   <h2>Privacidad de menores</h2>
   <p>
-    La App no está dirigida a niños menores de 13 años. No recopilamos conscientemente
-    información de personas menores de 13 años.
+    La App no está dirigida específicamente a niños menores de 13 años.
+    No solicita la edad ni crea perfiles de menores. Las consultas de ubicación
+    a proveedores externos descritas arriba forman parte de su funcionamiento.
   </p>
 
   <h2>Cambios a esta política</h2>
   <p>
     Si actualizamos esta política, revisaremos la fecha de "Última actualización" y
-    publicaremos la versión actualizada en la misma URL. El uso continuo de la App
-    después de cualquier cambio constituye aceptación de la nueva política.
+    publicaremos la versión actualizada. Si un cambio requiere un consentimiento
+    adicional, deberá solicitarse antes de usar los datos para esa nueva finalidad.
   </p>
 
   <h2>Contacto</h2>
   <p>
     ¿Preguntas sobre esta política? Escribinos a
-    <a href="mailto:privacy@malvinas.app">privacy@malvinas.app</a>.
+    <a href="mailto:gabengoa@gmail.com">gabengoa@gmail.com</a>.
   </p>
 
   <hr />
-  <p class="updated">Última actualización: 27 de julio de 2026</p>
+  <p class="updated">Última actualización: 29 de octubre de 2026</p>
 </body>
 </html>

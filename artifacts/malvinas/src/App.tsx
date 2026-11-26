@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import defaultBgUrl from './assets/default-bg.jpg';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import defaultBgUrl from '@malvinas/background.jpg';
+import iosBgUrl from './assets/default-bg-ios.jpg';
 import iconWhatsApp from './assets/icon-whatsapp.jpg';
 import iconInstagram from './assets/icon-instagram.jpg';
 import iconTikTok from './assets/icon-tiktok.jpg';
@@ -11,6 +12,12 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { Geolocation } from '@capacitor/geolocation';
+import { locationLabel } from './lib/location-label';
+import { PrivacyNotice } from './components/PrivacyNotice';
+import { ArrivalRecognition } from './components/ArrivalRecognition';
+import { arrivalPlace, isInMalvinas, locationShareText } from './lib/islands-arrival';
+import { generateArrivalImage } from './lib/arrival-image';
+import { ipOnIOS, reverseOnIOS, searchOnIOS } from './lib/ios-location';
 
 interface ShareDirectPlugin {
   share(options: { pkg: string; base64: string; mimeType: string; text: string }): Promise<void>;
@@ -103,8 +110,9 @@ async function fetchByGPS(): Promise<{ lat: number; lon: number }> {
   });
 }
 
-/** Try IP-based geolocation using ipapi.co (free, HTTPS, no key required). */
+/** Preserve Android/web behavior; iPhone uses the separately reviewed provider. */
 async function fetchByIP(): Promise<{ lat: number; lon: number; city: string; country: string }> {
+  if (__MALVINAS_IOS_BUILD__ || Capacitor.getPlatform() === 'ios') return ipOnIOS();
   const res = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(8000) });
   if (!res.ok) throw new Error('ip-api-failed');
   const data = await res.json();
@@ -114,13 +122,15 @@ async function fetchByIP(): Promise<{ lat: number; lon: number; city: string; co
   return {
     lat: data.latitude,
     lon: data.longitude,
-    city: data.city ?? '',
+    // IP data provides a locality and region, but does not establish a partido/county.
+    city: locationLabel({ city: data.city, state: data.region, country: data.country_name, country_code: data.country_code }) ?? '',
     country: data.country_name ?? '',
   };
 }
 
-/** Reverse geocode coordinates to a locality name using Nominatim. */
+/** Reverse geocode coordinates to a locality and administrative-area label. */
 async function reverseGeocode(lat: number, lon: number): Promise<string | null> {
+  if (__MALVINAS_IOS_BUILD__ || Capacitor.getPlatform() === 'ios') return reverseOnIOS(lat, lon);
   try {
     const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&accept-language=es`;
     const res = await fetch(url, {
@@ -130,7 +140,7 @@ async function reverseGeocode(lat: number, lon: number): Promise<string | null> 
     if (!res.ok) return null;
     const data = await res.json();
     const a = data.address ?? {};
-    return a.city || a.town || a.village || a.suburb || a.county || a.state || null;
+    return locationLabel(a);
   } catch {
     return null;
   }
@@ -138,7 +148,8 @@ async function reverseGeocode(lat: number, lon: number): Promise<string | null> 
 
 /** Geocode a city name using OpenStreetMap Nominatim (free, no key). */
 async function geocodeCity(query: string): Promise<{ lat: number; lon: number; displayName: string }> {
-  const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=1`;
+  if (__MALVINAS_IOS_BUILD__ || Capacitor.getPlatform() === 'ios') return searchOnIOS(query);
+  const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&addressdetails=1&limit=1`;
   const res = await fetch(url, {
     headers: { 'Accept-Language': 'es', 'User-Agent': 'MalvinasApp/1.0' },
     signal: AbortSignal.timeout(8000),
@@ -149,7 +160,7 @@ async function geocodeCity(query: string): Promise<{ lat: number; lon: number; d
   return {
     lat: parseFloat(data[0].lat),
     lon: parseFloat(data[0].lon),
-    displayName: data[0].display_name,
+    displayName: locationLabel(data[0].address ?? {}) || 'Ubicación seleccionada',
   };
 }
 
@@ -272,7 +283,7 @@ async function generateStoryImage(
 
   ctx.fillStyle = 'rgba(255,255,255,0.75)';
   ctx.font      = '44px Arial, sans-serif';
-  ctx.fillText(locationLabel, 540, 1780);
+  ctx.fillText(locationLabel, 540, 1780, 940);
 
   ctx.fillStyle = 'rgba(255,255,255,0.5)';
   ctx.font      = '38px Arial, sans-serif';
@@ -394,7 +405,9 @@ function SourceBadge({ source, city }: { source: LocationSource; city: string | 
   const configs = {
     gps: {
       icon: <Navigation className="w-3 h-3" />,
-      label: city ? `GPS preciso — ${city}` : 'GPS preciso',
+      label: Capacitor.getPlatform() === 'ios'
+        ? (city ? `Ubicación del dispositivo — ${city}` : 'Ubicación del dispositivo')
+        : (city ? `GPS preciso — ${city}` : 'GPS preciso'),
       cls: 'bg-emerald-500/20 border-emerald-400/30 text-emerald-300',
     },
     ip: {
@@ -404,13 +417,13 @@ function SourceBadge({ source, city }: { source: LocationSource; city: string | 
     },
     manual: {
       icon: <Edit3 className="w-3 h-3" />,
-      label: 'Ubicacion ingresada manualmente',
+      label: city ? `Ubicación ingresada — ${city}` : 'Ubicación ingresada manualmente',
       cls: 'bg-sky-500/20 border-sky-400/30 text-sky-300',
     },
   };
   const cfg = configs[source];
   return (
-    <span className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full border ${cfg.cls}`}>
+    <span className={`inline-flex max-w-full items-center gap-1.5 text-center text-xs font-medium px-2.5 py-1 rounded-full border [&>svg]:shrink-0 ${cfg.cls}`}>
       {cfg.icon}
       {cfg.label}
     </span>
@@ -433,9 +446,10 @@ function ManualForm({ onConfirm }: { onConfirm: (lat: number, lon: number, label
     setError(null);
     try {
       const result = await geocodeCity(q);
-      onConfirm(result.lat, result.lon, q);
+      onConfirm(result.lat, result.lon, result.displayName);
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : '';
+      const msg = e && typeof e === 'object' && 'code' in e && e.code === 'not-found'
+        ? 'not-found' : e instanceof Error ? e.message : '';
       setError(msg === 'not-found'
         ? 'No se encontró esa ciudad. Intentá con un nombre más específico.'
         : 'Error al buscar. Verificá tu conexion e intentá de nuevo.');
@@ -445,8 +459,10 @@ function ManualForm({ onConfirm }: { onConfirm: (lat: number, lon: number, label
   };
 
   const handleCoordsConfirm = () => {
-    const lat = parseFloat(latInput.replace(',', '.'));
-    const lon = parseFloat(lonInput.replace(',', '.'));
+    // iPhone rejects partial numbers such as "51abc"; preserve Android's parser.
+    const parse = Capacitor.getPlatform() === 'ios' ? Number : parseFloat;
+    const lat = parse(latInput.trim().replace(',', '.'));
+    const lon = parse(lonInput.trim().replace(',', '.'));
     if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
       setError('Coordenadas inválidas. Latitud: -90 a 90. Longitud: -180 a 180.');
       return;
@@ -557,6 +573,7 @@ function MainScreen() {
   const [storyBlob, setStoryBlob] = useState<Blob | null>(null);
   const [sharingIOS, setSharingIOS] = useState(false);
   const [shareError, setShareError] = useState('');
+  const [storyText, setStoryText] = useState('');
   const isIOS = Capacitor.getPlatform() === 'ios';
   const [storyPreviewUrl, setStoryPreviewUrl] = useState<string | null>(null);
   const retryAfterSettingsRef = useRef(false);
@@ -662,12 +679,16 @@ function MainScreen() {
   };
 
   useEffect(() => {
-    const savedBg = localStorage.getItem('malvinas-bg');
-    const bgSrc = savedBg ?? defaultBgUrl;
+    // An old saved photo must not override the approved iPhone illustration.
+    // The development-only preview changes the artwork, not the location provider.
+    const previewIOS = import.meta.env.DEV
+      && new URLSearchParams(window.location.search).get('preview') === 'iphone';
+    const savedBg = isIOS || previewIOS ? null : localStorage.getItem('malvinas-bg');
+    const bgSrc = isIOS || previewIOS ? iosBgUrl : savedBg ?? defaultBgUrl;
     setBackgroundUrl(bgSrc);
     const img = new Image();
-    img.src = bgSrc;
     img.onload = () => setBackgroundImage(img);
+    img.src = bgSrc;
     fetchLocation();
   }, []);
 
@@ -701,19 +722,29 @@ function MainScreen() {
   const formattedDistance = distanceKm !== null
     ? (distanceKm >= 1000 ? Math.round(distanceKm).toLocaleString('es-AR') : Math.round(distanceKm).toString())
     : '--';
+  const arrived = location ? isInMalvinas(location.lat, location.lon) : false;
+  const place = arrived && location
+    ? arrivalPlace(location.lat, location.lon, locationCity)
+    : null;
+  const arrivalAt = useMemo(() => new Date(), [location]);
 
   const onCreate = async () => {
     if (!location || distanceKm === null) return;
     setGeneratingStory(true);
+    setShareError('');
     try {
       const label = locationCity
         ? locationCity
         : `${formatDegrees(location.lat, 'N', 'S')}  |  ${formatDegrees(location.lon, 'E', 'O')}`;
-      const blob = await generateStoryImage(backgroundImg, distanceKm, label);
+      const blob = arrived && place
+        ? await generateArrivalImage(place, new Date(), isIOS)
+        : await generateStoryImage(backgroundImg, distanceKm, label);
       const url = URL.createObjectURL(blob);
+      setStoryText(locationShareText(arrived, formattedDistance));
       setStoryBlob(blob);
       setStoryPreviewUrl(url);
     } catch (err) {
+      setShareError('No se pudo generar la imagen. Volvé a intentarlo.');
       console.error(err);
     } finally {
       setGeneratingStory(false);
@@ -739,10 +770,9 @@ function MainScreen() {
       const { uri } = await Filesystem.writeFile({
         path, data: await blobToBase64(blob), directory: Directory.Cache,
       });
-      const distance = Math.round(distanceKm).toLocaleString('es-AR');
       await Share.share({
         title: 'Las Malvinas son Argentinas',
-        text: `Estoy a ${distance} km de Islas Malvinas. Las Malvinas son Argentinas.`,
+        text: storyText,
         files: [uri],
         dialogTitle: 'Compartir imagen',
       });
@@ -760,10 +790,7 @@ function MainScreen() {
 
   const onShareToApp = async (pkg: string) => {
     if (!storyBlob || distanceKm === null) return;
-    const distText = distanceKm >= 1000
-      ? Math.round(distanceKm).toLocaleString('es-AR')
-      : Math.round(distanceKm).toString();
-    const shareText = `Estoy a ${distText} km de Islas Malvinas. Las Malvinas son Argentinas.`;
+    const shareText = storyText;
     const isInstagram = pkg === 'com.instagram.android';
     let blobToShare = storyBlob;
     let shareMimeType = 'image/png';
@@ -841,7 +868,13 @@ function MainScreen() {
           )}
 
           {/* Distance display — shown when we have a location */}
-          {!loading && location && (
+          {!loading && location && arrived && place && (
+            <div className="flex w-full flex-col items-center gap-3">
+              <ArrivalRecognition place={place} at={arrivalAt} ios={isIOS} />
+              <SourceBadge source={locationSource} city={isIOS && place !== 'Puerto Argentino' ? null : place} />
+            </div>
+          )}
+          {!loading && location && !arrived && (
             <div className="flex flex-col items-center text-center animate-in zoom-in-95 fade-in duration-700">
               <div className="flex items-center gap-2 text-[#74ACDF] mb-3 opacity-90">
                 <Navigation className="w-4 h-4 -mt-0.5" />
@@ -868,7 +901,7 @@ function MainScreen() {
 
               <div className="w-16 h-[3px] bg-[#74ACDF]/60 my-5 rounded-full" />
 
-              <div className="flex flex-col items-center gap-3">
+              <div className="flex w-full flex-col items-center gap-3">
                 <SourceBadge source={locationSource} city={locationCity} />
                 {/* lat/lon hidden — kept in DOM for data-testid consumers */}
                 <span data-testid="text-latitude" className="hidden">{formatDegrees(location.lat, 'N', 'S')}</span>
@@ -913,9 +946,13 @@ function MainScreen() {
             ) : (
               <Share2 className="w-5 h-5 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
             )}
-            {generatingStory ? 'Generando...' : 'Compartir'}
+            {generatingStory ? 'Generando...' : arrived ? 'Compartir reconocimiento' : 'Compartir'}
           </button>
+          {shareError && !storyPreviewUrl && (
+            <p role="alert" className="text-center text-sm text-white">{shareError}</p>
+          )}
 
+          <PrivacyNotice />
         </div>
       </div>
 

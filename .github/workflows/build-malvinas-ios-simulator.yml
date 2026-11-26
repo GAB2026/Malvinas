@@ -3,7 +3,7 @@ name: Malvinas iOS - Simulador sin firma
 on:
   workflow_dispatch:
   push:
-    branches: [main, ios-simulator-ci]
+    branches: [main, ios-simulator-ci, 'ios-validation/**']
     paths:
       - artifacts/malvinas/**
       - pnpm-lock.yaml
@@ -61,10 +61,15 @@ jobs:
       - name: Comprobar TypeScript
         run: pnpm --filter @workspace/malvinas run typecheck
 
+      - name: Comprobar lógica y privacidad
+        run: |
+          node --experimental-strip-types --experimental-specifier-resolution=node --test artifacts/malvinas/src/lib/*.test.mjs
+          node artifacts/malvinas/scripts/test-islands-arrival.mjs
+
       - name: Compilar los archivos web
         env:
           PORT: '26085'
-        run: pnpm --filter @workspace/malvinas run build:cap
+        run: pnpm --filter @workspace/malvinas run build:ios
 
       - name: Sincronizar iOS y dependencias Swift
         run: pnpm --filter @workspace/malvinas run ios:sync
@@ -113,6 +118,57 @@ jobs:
             echo 'Descargá el artefacto malvinas-ios-1.0.0-simulator-arm64.'
             echo '**No se puede instalar en un iPhone ni subir a App Store.**'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Preparar pruebas nativas alojadas en la app
+        run: |
+          gem install xcodeproj -v 1.27.0 --no-document --user-install
+          ruby artifacts/malvinas/scripts/prepare-ios-tests.rb
+          xcodebuild \
+            -project artifacts/malvinas/ios/App/App.xcodeproj \
+            -scheme IOSValidation -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/malvinas-ios-derived" \
+            CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+            build-for-testing 2>&1 | tee "$OUTPUT/build-tests.log"
+
+      - name: Ejecutar en iPhone simulado con GPS concedido y denegado
+        run: |
+          set -euo pipefail
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          devices=json.load(sys.stdin)["devices"]
+          for runtime in sorted(devices, reverse=True):
+              if "iOS-26" in runtime:
+                  for device in devices[runtime]:
+                      if "iPhone" in device["name"]:
+                          print(device["udid"]); sys.exit(0)
+          sys.exit("No hay un simulador iPhone con iOS 26 disponible")')
+          xcrun simctl boot "$DEVICE" || true
+          xcrun simctl bootstatus "$DEVICE" -b
+          APP="$RUNNER_TEMP/malvinas-ios-derived/Build/Products/Debug-iphonesimulator/App.app"
+          xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl location "$DEVICE" set -- -34.6037,-58.3816
+          status=0
+          for CASE in GrantedGPS DeniedManualArrivalAndShare; do
+            if [ "$CASE" = GrantedGPS ]; then
+              xcrun simctl privacy "$DEVICE" grant location ar.malvinas.distancia
+              xcrun simctl privacy "$DEVICE" grant location-always ar.malvinas.distancia
+            else
+              xcrun simctl privacy "$DEVICE" revoke location ar.malvinas.distancia
+              xcrun simctl privacy "$DEVICE" revoke location-always ar.malvinas.distancia
+            fi
+            xcodebuild \
+              -project artifacts/malvinas/ios/App/App.xcodeproj \
+              -scheme IOSValidation -configuration Debug \
+              -destination "platform=iOS Simulator,id=$DEVICE" \
+              -derivedDataPath "$RUNNER_TEMP/malvinas-ios-derived" \
+              -resultBundlePath "$OUTPUT/$CASE.xcresult" \
+              "-only-testing:IOSValidation/IOSValidation/test$CASE" \
+              CODE_SIGNING_ALLOWED=NO test-without-building \
+              2>&1 | tee "$OUTPUT/$CASE.log" || status=1
+          done
+          xcrun simctl io "$DEVICE" screenshot "$OUTPUT/simulator.png"
+          exit "$status"
 
       - name: Guardar app de simulador y diagnóstico
         if: always()
