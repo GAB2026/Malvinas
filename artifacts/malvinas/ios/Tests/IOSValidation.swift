@@ -164,7 +164,7 @@ final class IOSValidation: XCTestCase {
             // Simulate the share controller's documented cancellation callback.
             sheet.completionWithItemsHandler?(nil, false, nil, nil)
             await sheet.dismiss(animated: false)
-            try await until("![...document.querySelectorAll('button')].find(b=>b.textContent==='Compartir historia')?.disabled")
+            try await until("[...document.querySelectorAll('button')].find(b=>b.textContent==='Compartir historia')?.disabled === false")
             XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
         }
         let webView = try XCTUnwrap(findWebView(root.view))

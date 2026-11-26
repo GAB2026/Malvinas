@@ -148,7 +148,7 @@ jobs:
           xcrun simctl bootstatus "$DEVICE" -b
           APP="$RUNNER_TEMP/malvinas-ios-derived/Build/Products/Debug-iphonesimulator/App.app"
           xcrun simctl install "$DEVICE" "$APP"
-          xcrun simctl location "$DEVICE" set -- -34.6037,-58.3816
+          xcrun simctl location "$DEVICE" set -34.6037,-58.3816
           status=0
           for CASE in GrantedGPS DeniedManualArrivalAndShare; do
             if [ "$CASE" = GrantedGPS ]; then
