@@ -176,6 +176,16 @@ La generación del IPA no lo envía a Apple. La publicación posterior en TestFl
 requiere agregar una etapa de publicación y aprobación explícita del usuario.
 La revisión de Apple es independiente de Google Play; no garantiza aprobación.
 
+### Envío interno aprobado
+
+El usuario autorizó subir una compilación a App Store Connect para pruebas
+internas por TestFlight, no para revisión externa ni App Store. El flujo usa
+la integración `Malvinas iOS`, exporta el IPA como TestFlight Internal Only,
+y lo carga a App Store Connect sin asignarlo a un grupo automáticamente.
+Después de que Apple lo procese, se debe seleccionar el build en TestFlight y
+agregarlo al grupo interno del usuario. Cada carga requiere iniciar el flujo
+manualmente; la rama no tiene triggers automáticos.
+
 Guías del proveedor: [compilar Ionic/Capacitor](https://docs.codemagic.io/yaml-quick-start/building-an-ionic-app/),
 [firma iOS](https://docs.codemagic.io/yaml-code-signing/signing-ios/) y
 [precios](https://docs.codemagic.io/billing/pricing/).
