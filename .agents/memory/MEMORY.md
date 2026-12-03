@@ -16,3 +16,4 @@
 - [Malvinas APK comparison](malvinas-apk-comparison.md) — comparar binarios reales antes de atribuir cambios al código; el permiso Android puede alterar el flujo con bundles idénticos.
 - [ReaDoc scope](readoc-scope.md) — lector Android independiente; el usuario eligió DOCX, XLSX y PDF, no los formatos antiguos DOC/XLS.
 - [Google Play adaptive quality](google-play-adaptive-quality.md) — desde abril de 2027, revisar nivel 3 en plegables y tres capturas plegables para las fichas Android.
+- [Permiso de ubicación Google Play](google-play-location-permission.md) — desde el 27 de enero de 2027, justificar ACCESS_FINE_LOCATION; SDK 37+ requiere el botón del sistema para accesos infrecuentes.
