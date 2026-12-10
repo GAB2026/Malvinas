@@ -67,9 +67,11 @@ sobre el origen del fondo. La nueva ilustración no resuelve esos problemas.
 
 El archivo usado actualmente coincide byte por byte con el adjunto
 `attached_assets/bandera_abajo_1785209086748.jpg`.
-El 10 de diciembre de 2026 el usuario confirmó que tomó o creó la foto. La duda
-sobre los derechos de uso de este fondo queda resuelta para esta imagen; no
-demuestra por sí sola los derechos de otros recursos del paquete.
+El 10 de diciembre de 2026 el usuario aclaró que la imagen de fondo fue generada
+por el asistente precisamente para no depender de una autorización de derechos
+de una fotografía de terceros. No debe describirse como una foto tomada por el
+usuario ni como una obra de un fotógrafo externo. Esta aclaración corresponde a
+este archivo; no demuestra por sí sola los derechos de otros recursos del paquete.
 El símbolo de la bandera no equivale a los derechos sobre una fotografía concreta.
 
 ### Ilustración de la Orden
@@ -207,8 +209,8 @@ https://developer.apple.com/app-store/app-privacy-details/
 
 ## Orden de resolución
 
-1. Confirmar origen del fondo o aprobar su sustitución — resuelto por el usuario
-   el 10 de diciembre de 2026 para la foto indicada.
+1. Confirmar origen del fondo o aprobar su sustitución — resuelto por la
+   aclaración del usuario del 10 de diciembre de 2026 para la imagen generada.
 2. Corregir el acceso a geocodificación y ubicación por IP con servicios autorizados;
    agregar los créditos correspondientes.
 3. Reducir conexiones innecesarias y actualizar la política pública para iOS.

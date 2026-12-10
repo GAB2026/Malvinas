@@ -37,9 +37,10 @@ ni se actualizó un APK/AAB como parte de esta preparación de iPhone.
 - App Store Connect bloquea el envío hasta completar: derechos del contenido en
   Información de la app, selección de la compilación probada, prácticas de privacidad,
   nivel de precio y URL de soporte para Español (España).
-- El usuario confirmó que tomó o creó la foto de fondo. Al declarar derechos,
-  incluye también los demás recursos: las fuentes Inter y Merriweather se distribuyen
-  con licencia SIL Open Font License.
+- El usuario aclaró que la imagen de fondo fue generada por el asistente para
+  evitar depender de autorización sobre una foto de terceros. No describirla como
+  foto tomada por el usuario. Las fuentes Inter y Merriweather son recursos distintos
+  y se distribuyen con licencia SIL Open Font License.
 - La vista previa de App Privacy muestra ubicación exacta y aproximada, para
   funcionalidad de la app y vinculadas con la identidad. La captura muestra el
   botón «Publicar»; todavía hay que confirmar la clasificación y publicar esas
