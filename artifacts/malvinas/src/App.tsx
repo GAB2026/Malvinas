@@ -919,34 +919,16 @@ function MainScreen() {
             <div className="w-full flex flex-col items-center gap-4 animate-in fade-in duration-500">
               <div className="flex flex-col items-center gap-2 text-center" data-testid="status-location">
                 <MapPin className="w-7 h-7 text-amber-400" />
-                <p className="text-white font-semibold text-sm">{isIOS && location ? 'Ingresar otra ubicación' : 'No se pudo detectar tu ubicacion'}</p>
+                <p className="text-white font-semibold text-sm">No se pudo detectar tu ubicacion</p>
                 <p className="text-white/60 text-xs">Ingresala manualmente para continuar</p>
               </div>
               <ManualForm onConfirm={handleManualConfirm} />
-              {isIOS && location && (
-                <button
-                  onClick={() => setShowManualForm(false)}
-                  data-testid="button-cancel-manual-location"
-                  className="min-h-11 px-4 py-2 text-white/70 text-sm font-semibold underline underline-offset-4"
-                >
-                  Cancelar
-                </button>
-              )}
             </div>
           )}
         </div>
 
         {/* Action Buttons */}
         <div className="w-full flex flex-col gap-3 animate-in slide-in-from-bottom-8 fade-in duration-700 delay-300 fill-mode-both pb-4">
-          {isIOS && !loading && !showManualForm && (
-            <button
-              onClick={() => setShowManualForm(true)}
-              data-testid="button-manual-location"
-              className="min-h-11 rounded-xl border border-white/30 px-4 py-3 text-white font-semibold"
-            >
-              Ingresar ubicación manualmente
-            </button>
-          )}
           <button
             onClick={fetchLocation}
             disabled={loading}

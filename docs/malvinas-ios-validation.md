@@ -30,7 +30,8 @@ Correcciones limitadas a iPhone:
 
 - La etiqueta de GPS ya no promete precisión exacta cuando iOS puede entregar
   una ubicación reducida.
-- El usuario puede abrir el ingreso manual aunque GPS o IP hayan funcionado.
+- Se conserva el flujo original de la pantalla principal: el formulario manual
+  aparece únicamente cuando fallan GPS e IP (sin botones extra en la interfaz).
 - Las coordenadas manuales rechazan números incompletos como `51abc`.
 - El error de Apple `geocodeFoundNoResult` se devuelve como `not-found` para
   mostrar «No se encontró esa ciudad», no un error genérico de conexión.
@@ -76,6 +77,15 @@ commit `732d4198`, rama aislada `ios-validation/pre-testflight`).
 - `testDeniedManualArrivalAndShare`: aprobado (14,6 s), con permiso revocado,
   búsqueda/coordenadas manuales, llegadas a islas y compartir 9:16/4:5.
 - 0 fallos. Artefacto conservado: `malvinas-ios-1.0.0-simulator-arm64`.
+
+**Repetición tras la revisión (10/12/2026):** con el runner ARM64 `macos-15`
+y el botón «Cancelar» del ingreso manual, la
+[ejecución 48550847093](https://github.com/GAB2026/Malvinas/actions/runs/48550847093)
+(commit `4a56d1dc`) aprobó ambas pruebas en iPhone 17 Pro simulado (12,1 s y
+18,0 s). El primer intento falló porque el servicio de geocodificación de Apple
+respondió «no encontrado» para «Buenos Aires, Argentina» en 57 ms; el reintento
+sin cambios pasó. Esa prueba depende de la red de Apple y puede fallar de forma
+intermitente.
 
 Este resultado valida compilación nativa, registro del plugin y comunicación
 Swift–JavaScript en el simulador. No valida firma, TestFlight ni los puntos de

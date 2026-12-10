@@ -60,11 +60,21 @@ final class IOSValidation: XCTestCase {
     }
 
     @MainActor private func manual() async throws {
+        // Trigger the real GPS denied -> IP unavailable -> manual form fallback
+        // without adding extra UI buttons to the app screen.
         _ = try await js("""
-        if (!document.querySelector('[data-testid="manual-form"]'))
-          document.querySelector('[data-testid="button-manual-location"]').click();
+        if (!window.__origFetchForValidation) {
+          window.__origFetchForValidation = window.fetch;
+          window.fetch = (input, options) => String(input).includes('get.geojs.io')
+            ? Promise.reject(new TypeError('Simulated IP network unavailable'))
+            : window.__origFetchForValidation(input, options);
+        }
         return true;
         """)
+        let alreadyOpen = try await js("return !!document.querySelector('[data-testid=\"manual-form\"]')")
+        if (alreadyOpen as? Bool) != true {
+            try await click("[data-testid=\"button-refresh\"]")
+        }
         try await until("document.querySelector('[data-testid=\"manual-form\"]')")
     }
 
