@@ -43,12 +43,11 @@ ni se actualizó un APK/AAB como parte de esta preparación de iPhone.
   respuestas. La URL de política configurada es la de Android/web
   (`malvinas-privacy.html`), no la política específica para iPhone.
 - El usuario autorizó mostrar `gabengoa@gmail.com` en una página pública de soporte.
-  Esa página está preparada en `docs/malvinas-support-ios.html`; la URL prevista es
-  `https://gab2026.github.io/Malvinas/malvinas-support-ios.html`, pero no se ha
-  publicado ni verificado todavía.
-- La política específica para iPhone también debe publicarse y comprobarse en
-  `https://gab2026.github.io/Malvinas/malvinas-privacy-ios.html` antes de depender
-  de esa dirección en App Store Connect.
+  La página está publicada y verificada en
+  `https://gab2026.github.io/Malvinas/malvinas-support-ios.html`.
+- La política específica para iPhone está publicada y verificada en
+  `https://gab2026.github.io/Malvinas/malvinas-privacy-ios.html`. App Store Connect
+  todavía muestra la URL de Android/web; reemplazarla por la dirección de iPhone.
 - La página de App Store Connect mostró además avisos sobre la declaración de
   comerciante de la UE y el cuestionario actualizado por edades; revisar el primero
   si se ofrecerá la app en la UE y completar el segundo cuando Apple lo requiera.
@@ -236,11 +235,11 @@ cualquier envío o distribución.
 Antes del envío se deben completar:
 
 - Publicar la política específica de iPhone desde `docs/malvinas-privacy-ios.html`
-  y verificar su URL antes de actualizar App Store Connect. No declarar que la URL
-  actual de Android ya muestra este texto. Mantener alineadas las dos copias de iOS.
+  ya se completó. La URL pública está verificada; actualizar App Store Connect para
+  usarla, no la URL de Android. Mantener alineadas las dos copias de iOS.
 - Explicar la geocodificación de Apple, GeoJS/Cloudflare para IP y los archivos locales.
-- El contacto `gabengoa@gmail.com` ya fue autorizado para soporte público. Publicar
-  y comprobar la página `docs/malvinas-support-ios.html` antes de usar su URL.
+- El contacto `gabengoa@gmail.com` ya fue autorizado para soporte público. La página
+  está publicada y verificada en `https://gab2026.github.io/Malvinas/malvinas-support-ios.html`.
 - Completar App Privacy con las prácticas reales, incluidas las de terceros.
   El manifiesto de APIs requerido no sustituye esas declaraciones.
 - Revalidar las categorías de ubicación y el vínculo con la identidad con los
