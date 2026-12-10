@@ -17,7 +17,7 @@ import { PrivacyNotice } from './components/PrivacyNotice';
 import { ArrivalRecognition } from './components/ArrivalRecognition';
 import { arrivalPlace, isInMalvinas, locationShareText } from './lib/islands-arrival';
 import { generateArrivalImage } from './lib/arrival-image';
-import { ipOnIOS, reverseOnIOS, searchOnIOS } from './lib/ios-location';
+import { ipOnIOS, iosSearchError, reverseOnIOS, searchOnIOS } from './lib/ios-location';
 
 interface ShareDirectPlugin {
   share(options: { pkg: string; base64: string; mimeType: string; text: string }): Promise<void>;
@@ -405,7 +405,9 @@ function SourceBadge({ source, city }: { source: LocationSource; city: string | 
   const configs = {
     gps: {
       icon: <Navigation className="w-3 h-3" />,
-      label: city ? `GPS preciso — ${city}` : 'GPS preciso',
+      label: Capacitor.getPlatform() === 'ios'
+        ? (city ? `Ubicación del dispositivo — ${city}` : 'Ubicación del dispositivo')
+        : (city ? `GPS preciso — ${city}` : 'GPS preciso'),
       cls: 'bg-emerald-500/20 border-emerald-400/30 text-emerald-300',
     },
     ip: {
@@ -446,6 +448,10 @@ function ManualForm({ onConfirm }: { onConfirm: (lat: number, lon: number, label
       const result = await geocodeCity(q);
       onConfirm(result.lat, result.lon, result.displayName);
     } catch (e: unknown) {
+      if (Capacitor.getPlatform() === 'ios') {
+        setError(iosSearchError(e));
+        return;
+      }
       const msg = e && typeof e === 'object' && 'code' in e && e.code === 'not-found'
         ? 'not-found' : e instanceof Error ? e.message : '';
       setError(msg === 'not-found'
@@ -457,8 +463,10 @@ function ManualForm({ onConfirm }: { onConfirm: (lat: number, lon: number, label
   };
 
   const handleCoordsConfirm = () => {
-    const lat = parseFloat(latInput.replace(',', '.'));
-    const lon = parseFloat(lonInput.replace(',', '.'));
+    // iPhone rejects partial numbers such as "51abc"; preserve Android's parser.
+    const parse = Capacitor.getPlatform() === 'ios' ? Number : parseFloat;
+    const lat = parse(latInput.trim().replace(',', '.'));
+    const lon = parse(lonInput.trim().replace(',', '.'));
     if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
       setError('Coordenadas inválidas. Latitud: -90 a 90. Longitud: -180 a 180.');
       return;

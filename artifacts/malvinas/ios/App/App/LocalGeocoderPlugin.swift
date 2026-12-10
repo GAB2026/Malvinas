@@ -88,7 +88,11 @@ class LocalGeocoderPlugin: CAPPlugin, CAPBridgedPlugin {
                     self.activeRequest = nil
                     timeout.cancel()
                     if let error = error {
-                        call.reject("No se pudo buscar la ubicación", "geocode-failed", error)
+                        let noResult = (error as? CLError)?.code == .geocodeFoundNoResult
+                        call.reject(
+                            noResult ? "No se encontró esa localidad" : "No se pudo buscar la ubicación",
+                            noResult ? "not-found" : "geocode-failed", error
+                        )
                         return
                     }
                     guard let place = placemarks?.first, let location = place.location else {

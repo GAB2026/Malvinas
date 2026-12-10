@@ -27,9 +27,13 @@ Android conserva su nombre, identidad y secuencia de versiones; no se generó
 ni se actualizó un APK/AAB como parte de esta preparación de iPhone.
 
 La preparación del proyecto, el bundle web y las comprobaciones estáticas
-se pueden realizar aquí. **La edición actual compiló correctamente con Xcode
-26.2 para el simulador ARM64. Todavía no hay un IPA firmado ni pruebas de
-ejecución en simulador o iPhone real.** No se debe afirmar que está aprobado para App Store.
+se pueden realizar aquí. **El target App, incluido el plugin local de
+geocodificación, ya compiló sin firma con Xcode 26.2 para simulador.**
+Eso no significa que todos los flujos estén validados ni que exista un IPA
+firmado ni pruebas en iPhone real. Las pruebas nativas XCTest pasaron en el
+simulador (Xcode 26.2, iPhone 17 Pro). El alcance y la evidencia están en
+[`docs/malvinas-ios-validation.md`](../../docs/malvinas-ios-validation.md).
+No se debe afirmar que está aprobado para App Store.
 
 ### Validación nativa — 26 de noviembre de 2026
 
@@ -58,8 +62,8 @@ ejecución en simulador o iPhone real.** No se debe afirmar que está aprobado p
   No hay consultas a Google Fonts en la compilación iOS.
 - `CLGeocoder` conserva compatibilidad con iOS 15–25 y sigue disponible, aunque
   está marcado como deprecado, en iOS 26. Su integración y el plugin local requieren
-  pruebas en dispositivo. La compilación de Xcode pasó; el chequeo TypeScript
-  por sí solo no verifica Swift ni su ejecución.
+  pruebas nativas y en dispositivo. La compilación de Xcode y las pruebas en
+  simulador pasaron; el chequeo TypeScript por sí solo no verifica Swift.
 - La política de iPhone está en `public/privacy-ios.html` y
   `docs/malvinas-privacy-ios.html`. La compilación iOS también la sirve como
   `privacy.html`. **No se publicó en GitHub Pages ni se modificó App Store Connect.**
@@ -105,7 +109,11 @@ Los resultados se conservan 14 días. Si falla, revisar el log del paso y el
 diagnóstico descargable; la existencia de un artefacto no implica éxito.
 
 **No es un IPA para instalar en un iPhone, no está firmado y no se envía a
-TestFlight ni App Store.** Tampoco ejecuta pruebas de GPS o de compartir.
+TestFlight ni App Store.** Después de empaquetar, el workflow ejecuta las pruebas
+XCTest de GPS concedido/denegado, puente Swift, ingreso manual, llegada y panel
+de compartir. Revisar también ese resultado: un ZIP puede existir aunque una
+prueba haya fallado. No sustituye la prueba física de precisión reducida ni de
+las extensiones de WhatsApp, Instagram o TikTok.
 
 ## Compilar localmente con Xcode
 
@@ -155,8 +163,10 @@ Crear el registro en App Store Connect con el identificador indicado y el nombre
 **Distancia Malvinas iOS** (sujeto a disponibilidad del nombre en Apple).
 Como el propietario solo tiene iPhone y eligió un servicio en la nube, se preparó
 `codemagic.yaml` para Codemagic, con un flujo manual de iOS que crea un IPA firmado
-para App Store y TestFlight. Usa la rama `ios-simulator-ci`, Node 22 y Xcode 26.2.
-No tiene una etapa de publicación ni inicia compilaciones automáticamente.
+para App Store y TestFlight. Usa Node 22 y Xcode 26.2 y no tiene triggers
+automáticos: cada compilación se inicia manualmente. Incluye una etapa
+`publishing.app_store_connect` que sube el IPA a App Store Connect (ver
+«Envío interno aprobado»).
 
 Antes de iniciar el flujo, hay que añadir el repositorio a Codemagic, crear una
 clave de App Store Connect desde Users and Access > Integrations > App Store
@@ -172,8 +182,8 @@ excedente cuesta USD 0,095 por minuto si se habilita la facturación. No habilit
 la facturación para este flujo. Consultar siempre los precios vigentes antes de
 iniciar builds.
 
-La generación del IPA no lo envía a Apple. La publicación posterior en TestFlight
-requiere agregar una etapa de publicación y aprobación explícita del usuario.
+Iniciar el flujo genera el IPA **y lo sube** a App Store Connect. Por eso cada
+ejecución manual requiere aprobación explícita del usuario.
 La revisión de Apple es independiente de Google Play; no garantiza aprobación.
 
 ### Envío interno aprobado

@@ -13,4 +13,4 @@ La arquitectura del servidor de GitHub y la del simulador compilado no son neces
 
 **Why:** GitHub cambió `macos-15` a ARM64 y canceló una compilación antes de iniciarla por falta de capacidad de esos servidores. La documentación oficial conserva `macos-15-intel` con Xcode 26.2.
 
-**How to apply:** Distinguir una cancelación por capacidad de un error de código. Un servidor Intel puede compilar el destino de simulador ARM64; eso no significa que pueda ejecutarlo. Volver a comprobar las etiquetas y las versiones de Xcode disponibles antes de cambiarlas.
+**How to apply:** Distinguir una cancelación por capacidad de un error de código. Un servidor Intel puede compilar el destino de simulador ARM64; eso no significa que pueda ejecutarlo. Como el workflow ahora ejecuta XCTest en simulador arm64, debe usar `macos-15` (ARM64); ante falta de capacidad, reintentar en vez de volver a Intel. Volver a comprobar las etiquetas y las versiones de Xcode disponibles antes de cambiarlas.

@@ -2,6 +2,17 @@
 
 Fecha de consulta de fuentes: 18 de noviembre de 2026.
 
+## Comprobación técnica posterior — 26 de noviembre de 2026
+
+El target iOS con `LocalGeocoderPlugin` compiló sin firma con Xcode 26.2 para
+simulador. Se añadieron pruebas nativas del registro del controlador, permisos,
+búsqueda, llegada y compartir. La compilación por sí sola no valida esos flujos.
+El resultado y las limitaciones se registran en
+[malvinas-ios-validation.md](malvinas-ios-validation.md).
+No hay por ello una aprobación jurídica, un IPA firmado ni declaraciones nuevas
+en App Store Connect. La publicación de la política específica y el envío a
+TestFlight siguen sujetos a aprobación.
+
 ## Actualización para la edición de iPhone — 26 de noviembre de 2026
 
 Las observaciones del cuerpo de este informe documentan el código anterior.
