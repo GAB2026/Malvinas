@@ -37,6 +37,11 @@ ni se actualizó un APK/AAB como parte de esta preparación de iPhone.
 - App Store Connect bloquea el envío hasta completar: derechos del contenido en
   Información de la app, selección de la compilación probada, prácticas de privacidad,
   nivel de precio y URL de soporte para Español (España).
+- La vista previa de App Privacy muestra ubicación exacta y aproximada, para
+  funcionalidad de la app y vinculadas con la identidad. La captura muestra el
+  botón «Publicar»; todavía hay que confirmar la clasificación y publicar esas
+  respuestas. La URL de política configurada es la de Android/web
+  (`malvinas-privacy.html`), no la política específica para iPhone.
 - El usuario autorizó mostrar `gabengoa@gmail.com` en una página pública de soporte.
   Esa página está preparada en `docs/malvinas-support-ios.html`; la URL prevista es
   `https://gab2026.github.io/Malvinas/malvinas-support-ios.html`, pero no se ha
