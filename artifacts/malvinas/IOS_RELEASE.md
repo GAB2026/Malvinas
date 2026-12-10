@@ -37,6 +37,9 @@ ni se actualizó un APK/AAB como parte de esta preparación de iPhone.
 - App Store Connect bloquea el envío hasta completar: derechos del contenido en
   Información de la app, selección de la compilación probada, prácticas de privacidad,
   nivel de precio y URL de soporte para Español (España).
+- La compilación 2 disponible en TestFlight es interna y no puede enviarse a clientes.
+  Además, su versión es 1.0.0 y la ficha de App Store dice 1.0. Para el envío público,
+  usar una compilación nueva con versión 1.0.0, build superior a 2 y exportación App Store.
 - El usuario aclaró que la imagen de fondo fue generada por el asistente para
   evitar depender de autorización sobre una foto de terceros. No describirla como
   foto tomada por el usuario. Las fuentes Inter y Merriweather son recursos distintos
@@ -217,15 +220,17 @@ Iniciar el flujo genera el IPA **y lo sube** a App Store Connect. Por eso cada
 ejecución manual requiere aprobación explícita del usuario.
 La revisión de Apple es independiente de Google Play; no garantiza aprobación.
 
-### Envío interno aprobado
+### Compilación interna de TestFlight
 
 El usuario autorizó subir una compilación a App Store Connect para pruebas
-internas por TestFlight, no para revisión externa ni App Store. El flujo usa
-la integración `Malvinas iOS`, exporta el IPA como TestFlight Internal Only,
-y lo carga a App Store Connect sin asignarlo a un grupo automáticamente.
-Después de que Apple lo procese, se debe seleccionar el build en TestFlight y
-agregarlo al grupo interno del usuario. Cada carga requiere iniciar el flujo
-manualmente; la rama no tiene triggers automáticos.
+internas por TestFlight. La compilación 2 fue exportada con
+`testFlightInternalTestingOnly: true`; Apple indica que estos builds solo se pueden
+añadir a grupos internos y no se pueden enviar a clientes.
+
+Para el lanzamiento público, el flujo ahora usa la firma App Store sin la opción
+`testFlightInternalTestingOnly`. La próxima compilación debe tener un número de build
+superior a 2 y coincidir con la versión 1.0.0 de App Store Connect. La carga a App
+Store Connect sigue siendo manual y no envía automáticamente la app a revisión.
 
 Guías del proveedor: [compilar Ionic/Capacitor](https://docs.codemagic.io/yaml-quick-start/building-an-ionic-app/),
 [firma iOS](https://docs.codemagic.io/yaml-code-signing/signing-ios/) y
