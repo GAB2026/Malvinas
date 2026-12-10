@@ -116,6 +116,36 @@ jobs:
             echo '**No se puede instalar en un iPhone ni subir a App Store.**'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Capturar pantalla de App Store en iPhone 17 Pro
+        run: |
+          set -euo pipefail
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          devices=json.load(sys.stdin)["devices"]
+          for runtime in sorted(devices, reverse=True):
+              if "iOS-26" in runtime:
+                  for device in devices[runtime]:
+                      if device["name"] == "iPhone 17 Pro":
+                          print(device["udid"]); sys.exit(0)
+          sys.exit("No hay un simulador iPhone 17 Pro con iOS 26 disponible")')
+          xcrun simctl boot "$DEVICE" || true
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl status_bar "$DEVICE" override \
+            --time "9:41" \
+            --wifiMode active --wifiBars 3 \
+            --cellularMode active --cellularBars 4 \
+            --batteryState charged --batteryLevel 100
+          xcrun simctl location "$DEVICE" set -34.6037,-58.3816
+          xcrun simctl privacy "$DEVICE" grant location ar.malvinas.distancia
+          APP="$RUNNER_TEMP/malvinas-ios-derived/Build/Products/Debug-iphonesimulator/App.app"
+          xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl terminate "$DEVICE" ar.malvinas.distancia || true
+          xcrun simctl launch "$DEVICE" ar.malvinas.distancia
+          sleep 20
+          xcrun simctl io "$DEVICE" screenshot "$OUTPUT/app-store-iphone-17-pro.png"
+          sips -g pixelWidth -g pixelHeight "$OUTPUT/app-store-iphone-17-pro.png" \
+            | tee "$OUTPUT/app-store-screenshot-dimensions.txt"
+
       - name: Guardar app de simulador y diagnóstico
         if: always()
         uses: actions/upload-artifact@v4
