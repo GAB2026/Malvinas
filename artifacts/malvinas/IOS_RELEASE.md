@@ -26,14 +26,37 @@ Está basada en las funciones de Android 1.2.10, pero su numeración es independ
 Android conserva su nombre, identidad y secuencia de versiones; no se generó
 ni se actualizó un APK/AAB como parte de esta preparación de iPhone.
 
+### Estado de envío a App Store — 10 de diciembre de 2026
+
+- El usuario confirmó que las pruebas de la versión para iPhone en un dispositivo
+  real terminaron satisfactoriamente.
+- El usuario autorizó enviar esta versión a revisión pública después de las pruebas.
+  Esta autorización corresponde a este lanzamiento, no a versiones futuras.
+- En App Store Connect, **Distancia a Malvinas**, versión 1.0, figura «En preparación
+  para el envío». Apple aún no recibió la versión para revisión.
+- App Store Connect bloquea el envío hasta completar: derechos del contenido en
+  Información de la app, selección de la compilación probada, prácticas de privacidad,
+  nivel de precio y URL de soporte para Español (España).
+- El usuario autorizó mostrar `gabengoa@gmail.com` en una página pública de soporte.
+  Esa página está preparada en `docs/malvinas-support-ios.html`; la URL prevista es
+  `https://gab2026.github.io/Malvinas/malvinas-support-ios.html`, pero no se ha
+  publicado ni verificado todavía.
+- La política específica para iPhone también debe publicarse y comprobarse en
+  `https://gab2026.github.io/Malvinas/malvinas-privacy-ios.html` antes de depender
+  de esa dirección en App Store Connect.
+- La página de App Store Connect mostró además avisos sobre la declaración de
+  comerciante de la UE y el cuestionario actualizado por edades; revisar el primero
+  si se ofrecerá la app en la UE y completar el segundo cuando Apple lo requiera.
+  Los avisos sobre China solo aplican si se elige esa distribución.
+
 La preparación del proyecto, el bundle web y las comprobaciones estáticas
 se pueden realizar aquí. **El target App, incluido el plugin local de
 geocodificación, ya compiló sin firma con Xcode 26.2 para simulador.**
-Eso no significa que todos los flujos estén validados ni que exista un IPA
-firmado ni pruebas en iPhone real. Las pruebas nativas XCTest pasaron en el
-simulador (Xcode 26.2, iPhone 17 Pro). El alcance y la evidencia están en
+Las pruebas nativas XCTest pasaron en el simulador (Xcode 26.2, iPhone 17 Pro).
+El alcance y la evidencia de esas pruebas están en
 [`docs/malvinas-ios-validation.md`](../../docs/malvinas-ios-validation.md).
-No se debe afirmar que está aprobado para App Store.
+La prueba física reportada por el usuario y la prueba del simulador son verificaciones
+distintas. La app todavía no está aprobada ni publicada en App Store.
 
 ### Validación nativa — 26 de noviembre de 2026
 
@@ -211,7 +234,8 @@ Antes del envío se deben completar:
   y verificar su URL antes de actualizar App Store Connect. No declarar que la URL
   actual de Android ya muestra este texto. Mantener alineadas las dos copias de iOS.
 - Explicar la geocodificación de Apple, GeoJS/Cloudflare para IP y los archivos locales.
-- Confirmar un correo real de soporte y las URL públicas del propietario.
+- El contacto `gabengoa@gmail.com` ya fue autorizado para soporte público. Publicar
+  y comprobar la página `docs/malvinas-support-ios.html` antes de usar su URL.
 - Completar App Privacy con las prácticas reales, incluidas las de terceros.
   El manifiesto de APIs requerido no sustituye esas declaraciones.
 - Revalidar las categorías de ubicación y el vínculo con la identidad con los
