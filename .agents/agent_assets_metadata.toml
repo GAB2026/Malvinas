@@ -1791,3 +1791,17 @@ mtime_ms = 1796933946233
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/cbae0940-ec15-4315-a733-b8c7709f8b8d/ab7620c2-23a7-4f6e-bbb7-89c5f006e9fc"
 storage_version_token = "1796933954955285"
 content_type = "image/png"
+
+[[outputs]]
+id = "Q73miDqvHTgMbKvHN_MUt"
+uri = "file://generated-artifacts/app-store-iphone-17-pro.jpg"
+type = "image"
+title = "Captura iPhone Dynamic Island (JPEG 1206 × 2622)"
+description = "Misma captura de Distancia a Malvinas, en JPEG sin transparencia, para reemplazar la carga en App Store Connect."
+logical_id = "1bf91c9d-666b-4f53-8209-5399c783a512"
+content_hash = "sha256:803560a52c1e382bd40d11d61e61b813f69ff9f80c56f299a0c8e57a1dfa3dcd"
+size = 169515
+mtime_ms = 1796935902961
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:9e84a1fd-c488-4f7d-9c70-67a082431dc7/1bf91c9d-666b-4f53-8209-5399c783a512/2acb219c-28d3-4d6e-b7e0-152e63936554"
+storage_version_token = "1796936071312155"
+content_type = "image/jpeg"
