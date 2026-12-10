@@ -62,15 +62,6 @@ final class IOSValidation: XCTestCase {
     @MainActor private func manual() async throws {
         // Trigger the real GPS denied -> IP unavailable -> manual form fallback
         // without adding extra UI buttons to the app screen.
-        _ = try await js("""
-        if (!window.__origFetchForValidation) {
-          window.__origFetchForValidation = window.fetch;
-          window.fetch = (input, options) => String(input).includes('get.geojs.io')
-            ? Promise.reject(new TypeError('Simulated IP network unavailable'))
-            : window.__origFetchForValidation(input, options);
-        }
-        return true;
-        """)
         let alreadyOpen = try await js("return !!document.querySelector('[data-testid=\"manual-form\"]')")
         if (alreadyOpen as? Bool) != true {
             try await click("[data-testid=\"button-refresh\"]")
@@ -114,6 +105,17 @@ final class IOSValidation: XCTestCase {
             XCTAssertEqual(result as? String, code)
         }
 
+        // Denied native GPS + unavailable IP: test the real fallback to manual input.
+        // Only the IP network failure is injected, not GPS, geocoding or app logic.
+        let webView = try XCTUnwrap(findWebView(root.view))
+        webView.configuration.userContentController.addUserScript(WKUserScript(source: """
+        const originalFetch = window.fetch;
+        window.fetch = (input, options) => String(input).includes('get.geojs.io')
+          ? Promise.reject(new TypeError('Simulated IP network unavailable'))
+          : originalFetch(input, options);
+        """, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        webView.reload()
+        try await ready()
         try await manual()
         // Search in the real web UI, backed by Apple's network service.
         try await input("city", "Buenos Aires, Argentina")
@@ -183,22 +185,9 @@ final class IOSValidation: XCTestCase {
             try await until("[...document.querySelectorAll('button')].find(b=>b.textContent==='Compartir historia')?.disabled === false")
             XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
         }
-        let webView = try XCTUnwrap(findWebView(root.view))
         let snapshot = try await webView.takeSnapshot(configuration: nil)
         let attachment = XCTAttachment(image: snapshot)
         attachment.lifetime = .keepAlways
         add(attachment)
-
-        // Denied native GPS + unavailable IP: test the real fallback to manual input.
-        // Only the IP network failure is injected, not GPS, geocoding or app logic.
-        webView.configuration.userContentController.addUserScript(WKUserScript(source: """
-        const originalFetch = window.fetch;
-        window.fetch = (input, options) => String(input).includes('get.geojs.io')
-          ? Promise.reject(new TypeError('Simulated IP network unavailable'))
-          : originalFetch(input, options);
-        """, injectionTime: .atDocumentStart, forMainFrameOnly: true))
-        webView.reload()
-        try await ready()
-        try await until("document.querySelector('[data-testid=\"manual-form\"]')")
     }
 }
