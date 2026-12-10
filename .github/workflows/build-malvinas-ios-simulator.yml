@@ -134,12 +134,15 @@ jobs:
             --wifiMode active --wifiBars 3 \
             --cellularMode active --cellularBars 4 \
             --batteryState charged --batteryLevel 100
-          xcrun simctl location "$DEVICE" set -34.6037,-58.3816
-          xcrun simctl privacy "$DEVICE" grant location ar.malvinas.distancia
           APP="$RUNNER_TEMP/malvinas-ios-derived/Build/Products/Debug-iphonesimulator/App.app"
           xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl privacy "$DEVICE" grant location ar.malvinas.distancia
+          xcrun simctl privacy "$DEVICE" grant location-always ar.malvinas.distancia
+          xcrun simctl location "$DEVICE" set -34.6037,-58.3816
           xcrun simctl terminate "$DEVICE" ar.malvinas.distancia || true
           xcrun simctl launch "$DEVICE" ar.malvinas.distancia
+          sleep 4
+          xcrun simctl location "$DEVICE" set -34.6037,-58.3816
           sleep 20
           xcrun simctl io "$DEVICE" screenshot "$OUTPUT/app-store-iphone-17-pro.png"
           sips -g pixelWidth -g pixelHeight "$OUTPUT/app-store-iphone-17-pro.png" \
