@@ -28,6 +28,9 @@ concurrency:
 jobs:
   simulator:
     name: iOS Simulator - Xcode 26.2
+    # ARM64 runner: the app and XCTest bundle are built for arm64 and must run
+    # on an arm64 simulator. An Intel runner can compile them but not test them.
+    # If the arm64 queue is unavailable, rerun later instead of switching to Intel.
     runs-on: macos-15
     timeout-minutes: 35
     env:

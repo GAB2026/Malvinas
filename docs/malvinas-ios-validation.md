@@ -65,7 +65,21 @@ con encontrar un ZIP de App.app: se empaqueta antes de las pruebas.
 Los casos que dependen de Apple requieren acceso a su servicio; no se sustituyen
 sus respuestas por datos de ejemplo para conseguir un resultado verde.
 
-**Resultado de ejecución:** pendiente de registrar la ejecución de la revisión final.
+**Resultado de ejecución:** aprobado el 26/11/2026 en GitHub Actions
+([ejecución 45842240448](https://github.com/GAB2026/Malvinas/actions/runs/45842240448),
+commit `732d4198`, rama aislada `ios-validation/pre-testflight`).
+
+- Entorno: Xcode 26.2, SDK iPhoneSimulator 26.2, simulador iPhone 17 Pro (arm64),
+  sin firma.
+- `** BUILD SUCCEEDED **` y `** TEST BUILD SUCCEEDED **`.
+- `testGrantedGPS`: aprobado (7,5 s), con permiso de ubicación concedido.
+- `testDeniedManualArrivalAndShare`: aprobado (14,6 s), con permiso revocado,
+  búsqueda/coordenadas manuales, llegadas a islas y compartir 9:16/4:5.
+- 0 fallos. Artefacto conservado: `malvinas-ios-1.0.0-simulator-arm64`.
+
+Este resultado valida compilación nativa, registro del plugin y comunicación
+Swift–JavaScript en el simulador. No valida firma, TestFlight ni los puntos de
+la sección siguiente.
 
 ## Qué sigue requiriendo iPhone real
 

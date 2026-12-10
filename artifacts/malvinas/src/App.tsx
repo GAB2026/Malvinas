@@ -923,6 +923,15 @@ function MainScreen() {
                 <p className="text-white/60 text-xs">Ingresala manualmente para continuar</p>
               </div>
               <ManualForm onConfirm={handleManualConfirm} />
+              {isIOS && location && (
+                <button
+                  onClick={() => setShowManualForm(false)}
+                  data-testid="button-cancel-manual-location"
+                  className="min-h-11 px-4 py-2 text-white/70 text-sm font-semibold underline underline-offset-4"
+                >
+                  Cancelar
+                </button>
+              )}
             </div>
           )}
         </div>

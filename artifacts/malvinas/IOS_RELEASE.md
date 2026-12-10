@@ -30,9 +30,25 @@ La preparación del proyecto, el bundle web y las comprobaciones estáticas
 se pueden realizar aquí. **El target App, incluido el plugin local de
 geocodificación, ya compiló sin firma con Xcode 26.2 para simulador.**
 Eso no significa que todos los flujos estén validados ni que exista un IPA
-firmado. No se debe afirmar que está aprobado para App Store.
-El alcance y la evidencia de la ejecución están en
+firmado ni pruebas en iPhone real. Las pruebas nativas XCTest pasaron en el
+simulador (Xcode 26.2, iPhone 17 Pro). El alcance y la evidencia están en
 [`docs/malvinas-ios-validation.md`](../../docs/malvinas-ios-validation.md).
+No se debe afirmar que está aprobado para App Store.
+
+### Validación nativa — 26 de noviembre de 2026
+
+- [Ejecución correcta de Xcode](https://github.com/GAB2026/Malvinas/actions/runs/45838645200).
+- Pasaron instalación con lockfile, TypeScript, compilación web específica,
+  sincronización iOS, compilación nativa y comprobación de identidad.
+- El nuevo plugin Swift de geocodificación y el controlador registrado en el
+  storyboard quedaron incluidos en la compilación.
+- Se generó `malvinas-ios-1.0.0-simulator-arm64`, descargable desde esa ejecución.
+  Contiene una app para el simulador, no un IPA instalable en un iPhone.
+- El primer intento no consiguió servidor ARM64 por falta de capacidad de GitHub.
+  El reintento usó un servidor Intel para compilar el destino ARM64.
+- Esto comprueba compilación y empaquetado, no comunicación del plugin en ejecución,
+  permisos GPS, exactitud de ubicación ni el panel de compartir.
+- No se ejecutó la compilación Android ni se publicó la política o un envío a Apple.
 
 ### Actualización de ubicación y privacidad — 26 de noviembre de 2026
 
@@ -46,8 +62,8 @@ El alcance y la evidencia de la ejecución están en
   No hay consultas a Google Fonts en la compilación iOS.
 - `CLGeocoder` conserva compatibilidad con iOS 15–25 y sigue disponible, aunque
   está marcado como deprecado, en iOS 26. Su integración y el plugin local requieren
-  pruebas nativas y en dispositivo. El chequeo TypeScript no verifica Swift;
-  la compilación nativa de simulador se controla por separado.
+  pruebas nativas y en dispositivo. La compilación de Xcode y las pruebas en
+  simulador pasaron; el chequeo TypeScript por sí solo no verifica Swift.
 - La política de iPhone está en `public/privacy-ios.html` y
   `docs/malvinas-privacy-ios.html`. La compilación iOS también la sirve como
   `privacy.html`. **No se publicó en GitHub Pages ni se modificó App Store Connect.**
@@ -76,7 +92,9 @@ carpeta ios: Swift Package Manager referencia dependencias de node_modules.
 ## Compilación de simulador en GitHub
 
 El workflow **Malvinas iOS - Simulador sin firma** usa un servidor macOS con
-Xcode 26.2, Node 22 y pnpm 10.26.1. No usa certificados, perfiles, secretos de
+Xcode 26.2 en `macos-15-intel`, Node 22 y pnpm 10.26.1. El servidor Intel
+compila para el simulador ARM64; el archivo sigue destinado a Mac Apple Silicon.
+No usa certificados, perfiles, secretos de
 Apple ni publica releases. No ejecuta el workflow de Android.
 
 En GitHub, abrir **Actions**, elegir ese workflow y consultar su ejecución.
@@ -143,9 +161,49 @@ En el target App, sección Signing & Capabilities:
 Hace falta una membresía Apple Developer habilitada para distribuir.
 Crear el registro en App Store Connect con el identificador indicado y el nombre
 **Distancia Malvinas iOS** (sujeto a disponibilidad del nombre en Apple).
-En Xcode: Product > Archive > Distribute App > App Store Connect.
-Probar primero mediante TestFlight y luego enviar a revisión.
+Como el propietario solo tiene iPhone y eligió un servicio en la nube, se preparó
+`codemagic.yaml` para Codemagic, con un flujo manual de iOS que crea un IPA firmado
+para App Store y TestFlight. Usa Node 22 y Xcode 26.2 y no tiene triggers
+automáticos: cada compilación se inicia manualmente. Incluye una etapa
+`publishing.app_store_connect` que sube el IPA a App Store Connect (ver
+«Envío interno aprobado»).
+
+Antes de iniciar el flujo, hay que añadir el repositorio a Codemagic, crear una
+clave de App Store Connect desde Users and Access > Integrations > App Store
+Connect API y guardarla directamente en la integración Developer Portal de
+Codemagic. No enviar el archivo `.p8` por chat, correo ni repositorio.
+Después, en Codemagic, crear un certificado Apple Distribution y obtener un
+perfil App Store para `ar.malvinas.distancia`; usar sus referencias de firma
+configuradas en Code signing identities. La clave y la firma se mantienen en
+Codemagic, no en GitHub ni en Replit. No revocar certificados existentes.
+
+El plan individual de Codemagic incluye 500 minutos de Mac M2 por mes; el uso
+excedente cuesta USD 0,095 por minuto si se habilita la facturación. No habilitar
+la facturación para este flujo. Consultar siempre los precios vigentes antes de
+iniciar builds.
+
+Iniciar el flujo genera el IPA **y lo sube** a App Store Connect. Por eso cada
+ejecución manual requiere aprobación explícita del usuario.
 La revisión de Apple es independiente de Google Play; no garantiza aprobación.
+
+### Envío interno aprobado
+
+El usuario autorizó subir una compilación a App Store Connect para pruebas
+internas por TestFlight, no para revisión externa ni App Store. El flujo usa
+la integración `Malvinas iOS`, exporta el IPA como TestFlight Internal Only,
+y lo carga a App Store Connect sin asignarlo a un grupo automáticamente.
+Después de que Apple lo procese, se debe seleccionar el build en TestFlight y
+agregarlo al grupo interno del usuario. Cada carga requiere iniciar el flujo
+manualmente; la rama no tiene triggers automáticos.
+
+Guías del proveedor: [compilar Ionic/Capacitor](https://docs.codemagic.io/yaml-quick-start/building-an-ionic-app/),
+[firma iOS](https://docs.codemagic.io/yaml-code-signing/signing-ios/) y
+[precios](https://docs.codemagic.io/billing/pricing/).
+
+La compilación no se sube automáticamente desde este repositorio. No activar
+la distribución TestFlight hasta revisar la ficha, App Privacy, la política
+pública y las pruebas del paquete. El usuario deberá aprobar explícitamente
+cualquier envío o distribución.
 
 Antes del envío se deben completar:
 
