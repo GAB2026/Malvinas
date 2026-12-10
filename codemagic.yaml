@@ -34,9 +34,7 @@ workflows:
           pnpm --filter @workspace/malvinas run ios:sync
 
       - name: Apply the App Store signing profile
-        script: >-
-          xcode-project use-profiles
-          --custom-export-options='{"testFlightInternalTestingOnly": true}'
+        script: xcode-project use-profiles
 
       - name: Archive and export the signed iPhone app
         script: |
