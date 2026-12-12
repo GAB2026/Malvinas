@@ -69,8 +69,14 @@ export function arrivalPlaceLine(place: string, ios = false): string | null {
   return ios && place !== 'Puerto Argentino' ? null : `Lugar: ${place}`;
 }
 
-export function locationShareText(arrived: boolean, formattedDistance: string): string {
+export function locationShareText(
+  arrived: boolean,
+  formattedDistance: string,
+  omitDistance = false,
+): string {
   return arrived
     ? 'Estoy en las Islas Malvinas Argentina. Las Malvinas son Argentinas.'
-    : `Estoy a ${formattedDistance} km de Islas Malvinas. Las Malvinas son Argentinas.`;
+    : omitDistance
+      ? 'Las Malvinas son Argentinas.'
+      : `Estoy a ${formattedDistance} km de Islas Malvinas. Las Malvinas son Argentinas.`;
 }

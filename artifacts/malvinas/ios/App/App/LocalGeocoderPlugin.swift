@@ -101,7 +101,8 @@ class LocalGeocoderPlugin: CAPPlugin, CAPBridgedPlugin {
                     }
                     // Do not expose street addresses, placemark names or postal codes.
                     let address: JSObject = [
-                        "city": place.locality ?? place.subLocality ?? "",
+                        "town": place.subLocality ?? "",
+                        "city": place.locality ?? "",
                         "county": place.subAdministrativeArea ?? "",
                         "state": place.administrativeArea ?? "",
                         "country": place.country ?? "",

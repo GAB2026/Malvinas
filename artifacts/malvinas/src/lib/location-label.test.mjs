@@ -14,6 +14,13 @@ test('locality first, then Argentine partido, province and country', () => {
   }), 'City Bell, La Plata, Buenos Aires, Argentina');
 });
 
+test('iOS sublocality appears before its parent city without repeating the partido', () => {
+  assert.equal(locationLabel({
+    town: 'City Bell', city: 'La Plata', county: 'La Plata',
+    state: 'Buenos Aires', country: 'Argentina', country_code: 'ar',
+  }), 'City Bell, La Plata, Buenos Aires, Argentina');
+});
+
 test('city jurisdiction and country are not repeated', () => {
   assert.equal(locationLabel({
     city: 'Buenos Aires', state: 'Buenos Aires', country: 'Argentina',

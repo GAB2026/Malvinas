@@ -3,6 +3,12 @@ name: Malvinas iPhone distribution
 description: User-selected distribution route for the iPhone adaptation.
 ---
 
+El usuario confirmó el 12 de diciembre de 2026 que Apple ya publicó la app para iPhone.
+
+**Why:** La primera publicación en App Store terminó; las siguientes modificaciones pertenecen a actualizaciones de una app ya publicada.
+
+**How to apply:** No describir la app como pendiente de publicación. Preparar cada cambio posterior con una versión y compilación iOS nuevas, sin alterar por defecto la secuencia Android.
+
 La adaptación de Distancia a Las Malvinas para iPhone debe ser una app para publicar en App Store, no solamente una web para Safari.
 
 **Why:** El usuario eligió explícitamente “Como app para publicar en App Store” al consultar cómo distribuirla.

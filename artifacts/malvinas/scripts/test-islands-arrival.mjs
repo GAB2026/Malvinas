@@ -55,4 +55,5 @@ assert.equal(midnight.time, '22:30');
 assert.doesNotMatch(locationShareText(true, '0'), /\bkm\b|estoy a /i);
 assert.equal(locationShareText(false, '1.900'),
   'Estoy a 1.900 km de Islas Malvinas. Las Malvinas son Argentinas.');
+assert.equal(locationShareText(false, '1.900', true), 'Las Malvinas son Argentinas.');
 console.log('Arrival checks passed: main islands, outlying islands, outside locations, aliases, privacy of other towns, local date/time and both sharing narratives.');

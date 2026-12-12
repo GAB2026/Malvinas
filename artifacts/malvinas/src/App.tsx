@@ -311,7 +311,7 @@ async function shareStoryImage(blob: Blob, distanceKm: number) {
       await navigator.share({
         files: [file],
         title: 'Las Malvinas son Argentinas',
-        text: `Estoy a ${distText} km de Islas Malvinas. Las Malvinas son Argentinas.`,
+        text: locationShareText(false, distText, Capacitor.getPlatform() === 'ios'),
       });
     } catch {
       // User cancelled — no action needed
@@ -744,7 +744,7 @@ function MainScreen() {
         ? await generateArrivalImage(place, new Date(), isIOS)
         : await generateStoryImage(backgroundImg, distanceKm, label);
       const url = URL.createObjectURL(blob);
-      setStoryText(locationShareText(arrived, formattedDistance));
+      setStoryText(locationShareText(arrived, formattedDistance, isIOS));
       setStoryBlob(blob);
       setStoryPreviewUrl(url);
     } catch (err) {

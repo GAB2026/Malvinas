@@ -22,9 +22,15 @@ test('Apple results cross the JS boundary without invented administrative levels
   const mod = await load();
   native.reverse = async options => {
     assert.deepEqual(options, { lat: -34, lon: -58 });
-    return { lat: -34, lon: -58, address: { city: 'City Bell', country: 'Argentina' } };
+    return {
+      lat: -34, lon: -58,
+      address: {
+        town: 'City Bell', city: 'La Plata', county: 'La Plata',
+        state: 'Buenos Aires', country: 'Argentina', country_code: 'ar',
+      },
+    };
   };
-  assert.equal(await mod.reverseOnIOS(-34, -58), 'City Bell, Argentina');
+  assert.equal(await mod.reverseOnIOS(-34, -58), 'City Bell, La Plata, Buenos Aires, Argentina');
   native.search = async ({ query }) => {
     assert.equal(query, 'City Bell');
     return { lat: -34, lon: -58, address: { city: 'City Bell', country: 'Argentina' } };

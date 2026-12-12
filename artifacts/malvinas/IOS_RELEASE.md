@@ -1,5 +1,17 @@
 # Distancia Malvinas iOS
 
+## Próxima actualización para App Store — 1.0.1 (build 4)
+
+- La leyenda de compartir en iOS deja de repetir los kilómetros que ya aparecen
+  en la imagen; conserva «Las Malvinas son Argentinas».
+- La etiqueta de ubicación usa `subLocality` de Apple como localidad más precisa,
+  cuando está disponible, seguida por ciudad, partido, provincia y país. Sin ese
+  dato, conserva la localidad que devuelve Apple. La ubicación aproximada por IP
+  no gana precisión que el proveedor no ofrece.
+- Android conserva su texto, numeración y comportamiento actuales.
+- El cambio está preparado en el proyecto, pero todavía requiere compilación,
+  prueba en un iPhone y envío de esta nueva versión a App Store Connect.
+
 ## Reconocimiento de llegada para iPhone
 
 El proyecto incorpora la ilustración nueva aprobada por el usuario, con
@@ -21,12 +33,18 @@ la compilación firmada con Xcode ni las pruebas en un iPhone real.
 
 Proyecto Capacitor para iOS 15 o superior, destinado a iPhone.
 Nombre para iPhone y App Store: **Distancia Malvinas iOS**.
-Versión iOS **1.0.0**, compilación **1**, identificador `ar.malvinas.distancia`.
+Versión publicada confirmada por el usuario: **1.0.0**, build **3**.
+Próxima actualización preparada: **1.0.1**, build **4**.
+Identificador `ar.malvinas.distancia`.
 Está basada en las funciones de Android 1.2.10, pero su numeración es independiente.
 Android conserva su nombre, identidad y secuencia de versiones; no se generó
 ni se actualizó un APK/AAB como parte de esta preparación de iPhone.
 
-### Estado de envío a App Store — 10 de diciembre de 2026
+### Historial del primer envío a App Store — 10 de diciembre de 2026
+
+El usuario confirmó el 12 de diciembre de 2026 que Apple ya publicó la versión
+1.0.0. Los avisos y bloqueos siguientes describen el estado de ese primer envío,
+no el estado actual de la app.
 
 - El usuario confirmó que las pruebas de la versión para iPhone en un dispositivo
   real terminaron satisfactoriamente.
