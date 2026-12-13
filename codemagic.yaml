@@ -42,8 +42,7 @@ workflows:
           cd "$CM_BUILD_DIR/artifacts/malvinas/ios/App"
           xcode-project build-ipa \
             --project App.xcodeproj \
-            --scheme App \
-            --archive-xcargs "CURRENT_PROJECT_VERSION=$BUILD_NUMBER"
+            --scheme App
 
     artifacts:
       - artifacts/malvinas/ios/App/build/ios/ipa/*.ipa

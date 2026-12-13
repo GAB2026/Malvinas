@@ -9,8 +9,10 @@
   dato, conserva la localidad que devuelve Apple. La ubicación aproximada por IP
   no gana precisión que el proveedor no ofrece.
 - Android conserva su texto, numeración y comportamiento actuales.
-- El cambio está preparado en el proyecto, pero todavía requiere compilación,
-  prueba en un iPhone y envío de esta nueva versión a App Store Connect.
+- La compilación 4 debe conservarse también en Codemagic; el archivo Xcode es la
+  fuente del número de compilación y no debe reemplazarse por el contador del CI.
+- TypeScript, pruebas de lógica y bundle iOS pasaron localmente. Todavía requiere
+  un IPA firmado de Codemagic, prueba en un iPhone y envío a App Store Connect.
 
 ## Reconocimiento de llegada para iPhone
 
