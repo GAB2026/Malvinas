@@ -102,11 +102,14 @@ jobs:
           test -d "$APP"
           PLIST="$APP/Info.plist"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$PLIST")" = 'Distancia Malvinas iOS'
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")" = '1.0.0'
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms:0' "$PLIST")" = 'iPhoneSimulator'
-          ditto -c -k --sequesterRsrc --keepParent "$APP" "$OUTPUT/malvinas-ios-v1.0.0-build1-simulator-arm64.zip"
-          cat > "$OUTPUT/LEEME.txt" <<'EOF'
-          Distancia Malvinas iOS 1.0.0 (1)
+          VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")
+          BUILD=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST")
+          test -n "$VERSION"
+          test -n "$BUILD"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "$OUTPUT/malvinas-ios-v${VERSION}-build${BUILD}-simulator-arm64.zip"
+          cat > "$OUTPUT/LEEME.txt" <<EOF
+          Distancia Malvinas iOS ${VERSION} (${BUILD})
           Compilación sin firma para el simulador iOS de una Mac Apple Silicon.
           NO es una APK, un IPA para iPhone ni una versión para App Store.
           Para ejecutarla: descomprimir y arrastrar App.app a un simulador iPhone
@@ -116,9 +119,9 @@ jobs:
           compartir en un iPhone físico.
           EOF
           {
-            echo '## Distancia Malvinas iOS 1.0.0 (1)'
+            echo "## Distancia Malvinas iOS ${VERSION} (${BUILD})"
             echo 'Compilación de simulador ARM64 terminada sin certificados.'
-            echo 'Descargá el artefacto malvinas-ios-1.0.0-simulator-arm64.'
+            echo 'Descargá el artefacto malvinas-ios-simulator-arm64.'
             echo '**No se puede instalar en un iPhone ni subir a App Store.**'
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -212,7 +215,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: malvinas-ios-1.0.0-simulator-arm64
+          name: malvinas-ios-simulator-arm64
           path: generated-artifacts/malvinas-ios-simulator/
           if-no-files-found: warn
           retention-days: 14
