@@ -775,8 +775,6 @@ function MainScreen() {
         path, data: await blobToBase64(blob), directory: Directory.Cache,
       });
       await Share.share({
-        title: 'Las Malvinas son Argentinas',
-        text: storyText,
         files: [uri],
         dialogTitle: 'Compartir imagen',
       });

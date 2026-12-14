@@ -1,23 +1,23 @@
 # Distancia Malvinas iOS
 
-## Próxima actualización para App Store — 1.0.1 (build 4)
+## Próxima actualización para App Store — 1.0.2 (build 5)
 
-- La leyenda de compartir en iOS deja de repetir los kilómetros que ya aparecen
-  en la imagen; conserva «Las Malvinas son Argentinas».
-- La etiqueta de ubicación usa `subLocality` de Apple como localidad más precisa,
-  cuando está disponible, seguida por ciudad, partido, provincia y país. Sin ese
-  dato, conserva la localidad que devuelve Apple. La ubicación aproximada por IP
-  no gana precisión que el proveedor no ofrece.
+- El panel de compartir de iOS adjunta solamente la imagen: no envía título ni
+  texto de acompañamiento. Android conserva su comportamiento.
+- iOS sigue usando la geocodificación de Apple y prioriza `subLocality` cuando
+  Apple la devuelve. En la prueba de City Bell, Apple mostró La Plata; el usuario
+  eligió no enviar coordenadas a otro proveedor, así que no se puede garantizar
+  un nombre más preciso que el que Apple entrega.
 - Android conserva su texto, numeración y comportamiento actuales.
 - GitHub Actions ya validó la compilación y las pruebas nativas en simulador.
-- Codemagic terminó el flujo de firma, exportación y publicación desde
-  `ios/malvinas-build-4` (commit `91270cf`). Confirmar que App Store Connect
-  procesó la versión 1.0.1 (4) y añadirla al grupo interno de TestFlight.
-- Codemagic ya completó la configuración de firma de una compilación anterior;
-  no hace falta reutilizar el `.p12` externo cuya contraseña se desconoce.
+- La versión 1.0.1 (4) ya está «En pruebas» en el grupo interno Testers de
+  TestFlight, con tres testers.
+- La siguiente compilación será 1.0.2 (5), en una rama separada.
 - El flujo firmado de GitHub Actions sigue como alternativa; sus secretos Apple
   no están configurados.
-- El archivo Xcode es la fuente de `1.0.1 (4)`; ningún contador del CI debe
+- Codemagic tiene firma e integración de App Store Connect configuradas y es la
+  ruta elegida para esta distribución.
+- El archivo Xcode es la fuente de `1.0.2 (5)`; ningún contador del CI debe
   reemplazar el número de compilación.
 - La prueba del simulador no sustituye un IPA firmado ni la prueba en un iPhone.
 
@@ -43,7 +43,7 @@ la compilación firmada con Xcode ni las pruebas en un iPhone real.
 Proyecto Capacitor para iOS 15 o superior, destinado a iPhone.
 Nombre para iPhone y App Store: **Distancia Malvinas iOS**.
 Versión publicada confirmada por el usuario: **1.0.0**, build **3**.
-Próxima actualización preparada: **1.0.1**, build **4**.
+Próxima actualización preparada: **1.0.2**, build **5**.
 Identificador `ar.malvinas.distancia`.
 Está basada en las funciones de Android 1.2.10, pero su numeración es independiente.
 Android conserva su nombre, identidad y secuencia de versiones; no se generó
@@ -222,33 +222,19 @@ En el target App, sección Signing & Capabilities:
 Hace falta una membresía Apple Developer habilitada para distribuir.
 Crear el registro en App Store Connect con el identificador indicado y el nombre
 **Distancia Malvinas iOS** (sujeto a disponibilidad del nombre en Apple).
-Como el propietario solo tiene iPhone, se preparó `codemagic.yaml` para Codemagic,
-con un flujo manual de iOS que crea un IPA firmado
-para App Store y TestFlight. Usa Node 22 y Xcode 26.2 y no tiene triggers
-automáticos: cada compilación se inicia manualmente. Incluye una etapa
-`publishing.app_store_connect` que sube el IPA a App Store Connect (ver
-«Envío interno aprobado»).
+El repositorio está conectado a Codemagic y su flujo manual compila con Node 22
+y Xcode 26.2, firma para `ar.malvinas.distancia` y carga el IPA a App Store
+Connect. En una ejecución completada, Codemagic configuró la firma, aplicó el
+perfil, archivó y exportó la app, y terminó la etapa de publicación.
 
-El usuario confirmó que no tiene cuenta de Codemagic y aprobó preparar GitHub
-Actions como alternativa para build 4. Esa ruta usa el flujo descrito abajo.
+La firma y la integración de App Store Connect ya están disponibles en Codemagic.
+No hace falta reutilizar el `.p12` externo cuya contraseña se desconoce ni
+revocar certificados existentes. Antes de cada ejecución, revisar el límite y
+las condiciones vigentes del plan.
 
-Antes de iniciar el flujo, hay que añadir el repositorio a Codemagic, crear una
-clave de App Store Connect desde Users and Access > Integrations > App Store
-Connect API y guardarla directamente en la integración Developer Portal de
-Codemagic. No enviar el archivo `.p8` por chat, correo ni repositorio.
-Después, en Codemagic, crear un certificado Apple Distribution y obtener un
-perfil App Store para `ar.malvinas.distancia`; usar sus referencias de firma
-configuradas en Code signing identities. La clave y la firma se mantienen en
-Codemagic, no en GitHub ni en Replit. No revocar certificados existentes.
-
-El plan individual de Codemagic incluye 500 minutos de Mac M2 por mes; el uso
-excedente cuesta USD 0,095 por minuto si se habilita la facturación. No habilitar
-la facturación para este flujo. Consultar siempre los precios vigentes antes de
-iniciar builds.
-
-Iniciar el flujo genera el IPA **y lo sube** a App Store Connect. Por eso cada
-ejecución manual requiere aprobación explícita del usuario.
-La revisión de Apple es independiente de Google Play; no garantiza aprobación.
+La carga a App Store Connect no envía la app a revisión pública ni agrega testers
+automáticamente. Cada nueva compilación se inicia manualmente y requiere
+aprobación explícita del usuario.
 
 ### Alternativa aprobada: GitHub Actions
 
@@ -285,18 +271,19 @@ internas por TestFlight. La compilación 2 fue exportada con
 añadir a grupos internos y no se pueden enviar a clientes.
 
 La compilación 3 de la versión 1.0.0 fue la que se envió a revisión pública y Apple
-la aprobó. La siguiente actualización es la versión 1.0.1, build 4. Su firma y
-carga a App Store Connect no la envían automáticamente a revisión ni la asignan
-a un grupo de TestFlight.
+la aprobó. La versión 1.0.1, build 4, ya está «En pruebas» en el grupo interno
+Testers, con tres testers. La siguiente actualización será la versión 1.0.2,
+build 5; su carga no la enviará automáticamente a revisión ni la asignará a un
+grupo de TestFlight.
 
 Guías del proveedor: [compilar Ionic/Capacitor](https://docs.codemagic.io/yaml-quick-start/building-an-ionic-app/),
 [firma iOS](https://docs.codemagic.io/yaml-code-signing/signing-ios/) y
 [precios](https://docs.codemagic.io/billing/pricing/).
 
-La compilación no se sube automáticamente desde este repositorio. No activar
-la distribución TestFlight hasta revisar la ficha, App Privacy, la política
-pública y las pruebas del paquete. El usuario deberá aprobar explícitamente
-cualquier envío o distribución.
+La compilación no se sube automáticamente por cambios en este repositorio.
+Después de que Codemagic la cargue y Apple la procese, hay que agregarla al grupo
+interno de TestFlight. La distribución pública y la revisión de Apple son pasos
+separados y requieren aprobación explícita.
 
 Antes del envío se deben completar:
 
