@@ -27,8 +27,8 @@ La revisión de servicios y privacidad para iPhone no autoriza a trasladar los c
 
 **How to apply:** Evaluar y describir cada edición por los servicios que realmente usa. No afirmar que la revisión de iOS saneó las condiciones o la declaración de privacidad de Android.
 
-El usuario eligió Codemagic con el plan personal gratuito para compilar iOS porque solo dispone de iPhone. No habilitar facturación ni publicar en TestFlight sin aprobación explícita.
+El usuario había elegido Codemagic con el plan personal gratuito porque solo dispone de iPhone, pero confirmó que no tiene cuenta de Codemagic ni una cuenta personal de GitHub. Para el build 4 aprobó preparar una alternativa firmada en GitHub Actions. La integración de GitHub de Replit ya puede subir ramas y disparar workflows; el flujo firmado requiere que se configuren materiales de firma de Apple.
 
-**Why:** Xcode Cloud requiere una Mac para configurar el primer flujo; el usuario prefiere un servicio remoto y aprobó Codemagic usando el plan gratuito.
+**Why:** El usuario pidió evitar depender de una cuenta de Codemagic y autorizó continuar con la conexión de GitHub ya disponible en Replit.
 
-**How to apply:** Mantener la compilación manual y separada de la distribución. El usuario debe conectar el repositorio y configurar la clave/firma de Apple directamente en Codemagic; nunca pedirlas por chat ni guardarlas en el repositorio.
+**How to apply:** Usar la integración de GitHub de Replit para gestionar el repositorio y lanzar Actions; no indicar al usuario que inicie sesión en GitHub para esos pasos. Mantener la compilación separada de la subida: no cargar builds a App Store Connect ni distribuir por TestFlight sin aprobación explícita. No pedir ni guardar claves privadas, certificados o contraseñas en el chat o el repositorio; utilizar un flujo seguro para configurar la firma.

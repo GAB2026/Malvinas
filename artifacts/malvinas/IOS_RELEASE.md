@@ -9,10 +9,12 @@
   dato, conserva la localidad que devuelve Apple. La ubicación aproximada por IP
   no gana precisión que el proveedor no ofrece.
 - Android conserva su texto, numeración y comportamiento actuales.
-- La compilación 4 debe conservarse también en Codemagic; el archivo Xcode es la
-  fuente del número de compilación y no debe reemplazarse por el contador del CI.
-- TypeScript, pruebas de lógica y bundle iOS pasaron localmente. Todavía requiere
-  un IPA firmado de Codemagic, prueba en un iPhone y envío a App Store Connect.
+- GitHub Actions ya validó la compilación y las pruebas nativas en simulador.
+  El flujo firmado de GitHub Actions está preparado, pero faltan los secretos
+  de firma de Apple y la clave de App Store Connect.
+- El archivo Xcode es la fuente de `1.0.1 (4)`; ningún contador del CI debe
+  reemplazar el número de compilación.
+- La prueba del simulador no sustituye un IPA firmado ni la prueba en un iPhone.
 
 ## Reconocimiento de llegada para iPhone
 
@@ -215,12 +217,15 @@ En el target App, sección Signing & Capabilities:
 Hace falta una membresía Apple Developer habilitada para distribuir.
 Crear el registro en App Store Connect con el identificador indicado y el nombre
 **Distancia Malvinas iOS** (sujeto a disponibilidad del nombre en Apple).
-Como el propietario solo tiene iPhone y eligió un servicio en la nube, se preparó
-`codemagic.yaml` para Codemagic, con un flujo manual de iOS que crea un IPA firmado
+Como el propietario solo tiene iPhone, se preparó `codemagic.yaml` para Codemagic,
+con un flujo manual de iOS que crea un IPA firmado
 para App Store y TestFlight. Usa Node 22 y Xcode 26.2 y no tiene triggers
 automáticos: cada compilación se inicia manualmente. Incluye una etapa
 `publishing.app_store_connect` que sube el IPA a App Store Connect (ver
 «Envío interno aprobado»).
+
+El usuario confirmó que no tiene cuenta de Codemagic y aprobó preparar GitHub
+Actions como alternativa para build 4. Esa ruta usa el flujo descrito abajo.
 
 Antes de iniciar el flujo, hay que añadir el repositorio a Codemagic, crear una
 clave de App Store Connect desde Users and Access > Integrations > App Store
@@ -240,6 +245,33 @@ Iniciar el flujo genera el IPA **y lo sube** a App Store Connect. Por eso cada
 ejecución manual requiere aprobación explícita del usuario.
 La revisión de Apple es independiente de Google Play; no garantiza aprobación.
 
+### Alternativa aprobada: GitHub Actions
+
+El flujo `.github/workflows/build-malvinas-ios-signed.yml` compila en un runner
+macOS, firma el IPA con certificado y perfil de Apple, y guarda el IPA como
+artefacto de GitHub Actions. No requiere una cuenta personal de GitHub para que
+la conexión de Replit lance el flujo.
+
+Antes de ejecutarlo deben configurarse estos secretos en el repositorio:
+
+- `IOS_CERTIFICATE_P12_BASE64`: certificado Apple Distribution `.p12` codificado
+  en Base64.
+- `IOS_CERTIFICATE_PASSWORD`: contraseña del `.p12`.
+- `IOS_PROVISIONING_PROFILE_BASE64`: perfil App Store codificado en Base64.
+- `APPLE_TEAM_ID`: identificador del equipo Apple.
+- `ASC_API_KEY_ID`, `ASC_API_ISSUER_ID` y `ASC_API_PRIVATE_KEY_BASE64`: clave API
+  de App Store Connect, necesaria solo para cargar el IPA.
+
+La opción `upload_to_app_store_connect` está desactivada por defecto. Al
+activarla, Fastlane carga el build a App Store Connect sin enviarlo a revisión
+ni asignarlo a un grupo de testers. Apple debe procesarlo antes de agregarlo a
+un grupo interno de TestFlight. El flujo verifica que el IPA sea la versión
+1.0.1, build 4, y no modifica Android.
+
+Todavía no hay secretos de firma Apple configurados; el flujo no puede generar
+un IPA hasta que estén disponibles. No guardar certificados, perfiles ni claves
+privadas en el repositorio.
+
 ### Compilación interna de TestFlight
 
 El usuario autorizó subir una compilación a App Store Connect para pruebas
@@ -247,10 +279,10 @@ internas por TestFlight. La compilación 2 fue exportada con
 `testFlightInternalTestingOnly: true`; Apple indica que estos builds solo se pueden
 añadir a grupos internos y no se pueden enviar a clientes.
 
-Para el lanzamiento público, el flujo ahora usa la firma App Store sin la opción
-`testFlightInternalTestingOnly`. La próxima compilación debe tener un número de build
-superior a 2 y coincidir con la versión 1.0.0 de App Store Connect. La carga a App
-Store Connect sigue siendo manual y no envía automáticamente la app a revisión.
+La compilación 3 de la versión 1.0.0 fue la que se envió a revisión pública y Apple
+la aprobó. La siguiente actualización es la versión 1.0.1, build 4. Su firma y
+carga a App Store Connect no la envían automáticamente a revisión ni la asignan
+a un grupo de TestFlight.
 
 Guías del proveedor: [compilar Ionic/Capacitor](https://docs.codemagic.io/yaml-quick-start/building-an-ionic-app/),
 [firma iOS](https://docs.codemagic.io/yaml-code-signing/signing-ios/) y
