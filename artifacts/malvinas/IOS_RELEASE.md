@@ -10,8 +10,13 @@
   no gana precisión que el proveedor no ofrece.
 - Android conserva su texto, numeración y comportamiento actuales.
 - GitHub Actions ya validó la compilación y las pruebas nativas en simulador.
-  El flujo firmado de GitHub Actions está preparado, pero faltan los secretos
-  de firma de Apple y la clave de App Store Connect.
+- Codemagic terminó el flujo de firma, exportación y publicación desde
+  `ios/malvinas-build-4` (commit `91270cf`). Confirmar que App Store Connect
+  procesó la versión 1.0.1 (4) y añadirla al grupo interno de TestFlight.
+- Codemagic ya completó la configuración de firma de una compilación anterior;
+  no hace falta reutilizar el `.p12` externo cuya contraseña se desconoce.
+- El flujo firmado de GitHub Actions sigue como alternativa; sus secretos Apple
+  no están configurados.
 - El archivo Xcode es la fuente de `1.0.1 (4)`; ningún contador del CI debe
   reemplazar el número de compilación.
 - La prueba del simulador no sustituye un IPA firmado ni la prueba en un iPhone.

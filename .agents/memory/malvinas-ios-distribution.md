@@ -27,8 +27,8 @@ La revisión de servicios y privacidad para iPhone no autoriza a trasladar los c
 
 **How to apply:** Evaluar y describir cada edición por los servicios que realmente usa. No afirmar que la revisión de iOS saneó las condiciones o la declaración de privacidad de Android.
 
-El usuario había elegido Codemagic con el plan personal gratuito porque solo dispone de iPhone, pero confirmó que no tiene cuenta de Codemagic ni una cuenta personal de GitHub. Para el build 4 aprobó preparar una alternativa firmada en GitHub Actions. La integración de GitHub de Replit ya puede subir ramas y disparar workflows; el flujo firmado requiere que se configuren materiales de firma de Apple.
+La cuenta Codemagic de Malvinas está disponible y ya tiene la firma iOS y la integración de App Store Connect configuradas. Codemagic es la ruta preferida para compilar y subir futuras versiones iOS; el flujo firmado de GitHub Actions es una alternativa y todavía requiere sus propios secretos.
 
-**Why:** El usuario pidió evitar depender de una cuenta de Codemagic y autorizó continuar con la conexión de GitHub ya disponible en Replit.
+**Why:** El usuario mostró una compilación completada en Codemagic que configuró la firma, aplicó el perfil de App Store, exportó el IPA y ejecutó la etapa de publicación.
 
-**How to apply:** Usar la integración de GitHub de Replit para gestionar el repositorio y lanzar Actions; no indicar al usuario que inicie sesión en GitHub para esos pasos. Mantener la compilación separada de la subida: no cargar builds a App Store Connect ni distribuir por TestFlight sin aprobación explícita. No pedir ni guardar claves privadas, certificados o contraseñas en el chat o el repositorio; utilizar un flujo seguro para configurar la firma.
+**How to apply:** Preferir el flujo `codemagic.yaml` para futuras compilaciones iOS. Su publicación carga a App Store Connect pero no asigna automáticamente testers; añadir la compilación al grupo interno después del procesamiento de Apple. No depender de un `.p12` externo cuya contraseña se desconoce ni revocar certificados existentes sin autorización explícita.
